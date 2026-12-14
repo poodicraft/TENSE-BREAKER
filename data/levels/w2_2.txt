@@ -21,7 +21,7 @@ tip=16,16,Vertical lifts carry you up!
                     |                    |                                    *                                                                         f                   ====
                     |                    |                                  =====
                     |                    |
-                    |                    |                                                                  s  M------                                                  ====       =======
+                    |                    |                                                                  o  M------                                                  ====       =======
                     |                    |                            ====                                 ###                                                                                                                ooooo
      oooo           |                    |                      oooooooooooooooooooooooooooo               ###             C     T     G        B                    S    w               ?     s          C     G          w         E
   P         w       |         s       o        C    D     w                               +      M------   ###           ##########################bbbbbbbbbbbb#####################^^^^^###################################################

@@ -10,6 +10,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	add_to_group("mover")
 	collision_layer = 1 << 1
 	collision_mask = 0
 	sync_to_physics = true

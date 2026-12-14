@@ -269,9 +269,9 @@ func hurt(from_x: float, amount := 1) -> void:
 		die()
 		return
 	invuln = INVULN_TIME
-	_knock = 0.25
+	_knock = 0.2
 	var away := 1.0 if global_position.x >= from_x else -1.0
-	velocity = Vector2(away * 160.0, -220.0)
+	velocity = Vector2(away * 100.0, -190.0)
 
 
 func heal(n := 1) -> void:

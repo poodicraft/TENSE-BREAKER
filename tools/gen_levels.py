@@ -82,7 +82,7 @@ def w1_2():
     L.set(15, 17, 'j')
     L.ground(21, 24, 16)
     L.ground(25, 34, 18)
-    L.fill(27, 18, 31, 18, '^')
+    L.fill(28, 18, 30, 18, '^')
     L.fill(27, 19, 31, 22, '#')
     L.plat(27, 14, 5)
     L.coins(27, 13, 5)
@@ -185,7 +185,7 @@ def w2_1():
     L.ground(0, 22, 18)
     L.set(2, 17, 'P')
     L.coins(6, 16, 5)
-    L.set(13, 17, 'w')
+    L.set(8, 17, 'o')
     L.ground(23, 40, 17)
     L.set(26, 16, 'L')
     L.fill(26, 0, 26, 3, '#')
@@ -287,7 +287,7 @@ def w2_2():
     L.ground(93, 95, 18)
     L.mover_h(97, 17, 6)
     L.ground(107, 109, 15)
-    L.set(108, 14, 's')
+    L.set(108, 14, 'o')
     L.mover_h(111, 14, 6)
     L.ground(121, 140, 17)
     L.set(123, 16, 'C')
@@ -334,7 +334,7 @@ def w3_1():
     L.tip(17, 16, 'Cracked blocks crumble when you stand on them!')
     L.plat(21, 18, 6, 'x')
     L.ground(27, 40, 18)
-    L.set(32, 17, 's')
+    L.set(36, 17, 's')
     L.set(37, 12, 'f')
     L.plat(41, 16, 4, 'x')
     L.plat(47, 14, 4, 'x')
@@ -356,7 +356,7 @@ def w3_1():
     L.plat(109, 12, 3, 'x')
     L.ground(99, 113, 21)
     L.fill(99, 20, 113, 20, '^')
-    L.set(106, 7, 'f')
+    L.set(128, 9, 'f')
     L.ground(114, 132, 14)
     L.set(116, 13, 'C')
     L.set(121, 13, 'S')
@@ -521,7 +521,7 @@ def w4_2():
               timer=18)
     L.ground(0, 14, 18)
     L.set(2, 17, 'P')
-    L.set(13, 17, 'w')
+    L.set(8, 17, 'o')
     # floating asteroids over the void
     islands = [(19, 16, 5), (28, 13, 5), (37, 15, 4), (45, 12, 6)]
     for (x, y, n) in islands:
@@ -587,17 +587,18 @@ ALL = [w1_1, w1_2, w1_boss, w2_1, w2_2, w2_boss, w3_1, w3_2, w3_boss, w4_1, w4_2
 
 def sprinkle(L, target):
     """Top up coins: small coin rows over flat ground that is free of other objects."""
-    x = 6
     stand = L.standable()
-    while L.count('o') < target and x < L.w - 8:
-        for y in range(3, L.h - 1):
-            row = [(x + i, y) for i in range(3)]
-            if all(c in stand and L.get(*c) == ' ' and L.get(c[0], c[1] - 1) == ' ' for c in row) and \
-                    all(L.get(x + i, y) == ' ' for i in (-2, -1, 3, 4)):
-                for (cx, cy) in row:
-                    L.set(cx, cy - 1, 'o')
-                break
-        x += 11
+    for start, width in ((6, 3), (12, 3), (3, 3), (9, 2), (15, 2)):
+        x = start
+        while L.count('o') < target and x < L.w - 8:
+            for y in range(3, L.h - 1):
+                row = [(x + i, y) for i in range(width)]
+                if all(c in stand and L.get(*c) == ' ' and L.get(c[0], c[1] - 1) == ' ' for c in row) and \
+                        all(L.get(x + i, y) == ' ' and L.get(x + i, y - 1) in (' ', 'o') for i in (-2, -1, width, width + 1)):
+                    for (cx, cy) in row:
+                        L.set(cx, cy - 1, 'o')
+                    break
+            x += 11
 
 
 def main():

@@ -41,6 +41,7 @@ func setup(p_kind: String, p_world: int, p_level: Node) -> void:
 
 
 func _ready() -> void:
+	add_to_group("enemy")
 	collision_layer = 1 << 3
 	collision_mask = 1 | (1 << 1)
 	var w := clampi(world, 1, 5)

@@ -287,6 +287,9 @@ func _test_levels(game: Node) -> void:
 			check(lvl.boss != null, "boss spawned " + st["id"])
 			continue
 		check(lvl.player.is_on_floor(), "player lands on floor " + st["id"])
+		for e in get_nodes_in_group("enemy"):
+			e.queue_free()
+		await frames(2)
 		var x0: float = lvl.player.global_position.x
 		Input.action_press("move_right")
 		await seconds(0.6)

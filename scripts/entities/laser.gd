@@ -15,6 +15,7 @@ var _warn := false
 
 
 func _ready() -> void:
+	add_to_group("laser")
 	collision_layer = 1 << 4
 	monitoring = false
 	set_meta("kind", "hazard")

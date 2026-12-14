@@ -105,4 +105,31 @@ func _run(what: String) -> void:
 		lvl.show_tense_card()
 		await wait(0.4)
 		await shot("tensecard")
+		for c in lvl.overlay_layer.get_children():
+			if c is TenseCard:
+				c._close()
+		await wait(0.3)
+		lvl.correct_run = 5
+		lvl.shards_run = [true, false, true]
+		lvl.complete_stage()
+		await wait(3.5)
+		await shot("clear")
+		# game over screen
+		await scene("res://scenes/level.tscn")
+		lvl = get_tree().current_scene
+		await wait(0.8)
+		lvl._game_over()
+		await wait(1.0)
+		await shot("gameover")
+		# boss fight mid-battle
+		game.current_stage_index = 5
+		await scene("res://scenes/level.tscn")
+		lvl = get_tree().current_scene
+		await wait(6.0)
+		await shot("boss_fight")
+		var cr := get_tree().get_nodes_in_group("boss_crystal")
+		if cr.size() > 0:
+			lvl.boss_crystal_touched(cr[0])
+			await wait(0.7)
+			await shot("boss_question")
 	get_tree().quit()

@@ -16,6 +16,13 @@ var _modal: Control = null
 
 
 func _ready() -> void:
+	# Developer shortcut: "-- --stage=2-1" jumps straight into a stage.
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--stage="):
+			Game.current_stage_index = Game.stage_index(a.substr(8))
+			Game.data["worlds_seen"] = [1, 2, 3, 4]
+			get_tree().change_scene_to_file.call_deferred("res://scenes/level.tscn")
+			return
 	Game.return_scene = "res://scenes/main_menu.tscn"
 	Audio.play_music("menu")
 	_backdrop = Backdrop.new()
