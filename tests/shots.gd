@@ -1,0 +1,108 @@
+extends Node
+## Screenshot tour for visual checks. Run under a display:
+##   xvfb-run godot res://tests/shots_main.tscn -- <out_dir> [what]
+
+var out := "user://shots"
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 0:
+		out = args[0]
+	DirAccess.make_dir_recursive_absolute(out)
+	_run.call_deferred(args[1] if args.size() > 1 else "all")
+
+
+func shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(out + "/" + name + ".png")
+	print("shot ", name)
+
+
+func wait(t: float) -> void:
+	await get_tree().create_timer(t, true, false, true).timeout
+
+
+func scene(p: String) -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file(p)
+	await wait(0.6)
+
+
+func _run(what: String) -> void:
+	var game: Node = get_node("/root/Game")
+	game.new_game()
+	game.add_coins(640)
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	if what in ["all", "menus"]:
+		await scene("res://scenes/main_menu.tscn")
+		await wait(0.5)
+		await shot("menu")
+		await scene("res://scenes/world_map.tscn")
+		await shot("map")
+		for s in 6:
+			game.complete_stage(s, 100.0, false)
+		await scene("res://scenes/world_map.tscn")
+		await shot("map2")
+		get_tree().current_scene._show_world(5, false)
+		await wait(1.0)
+		await shot("map_final")
+		await scene("res://scenes/shop.tscn")
+		await shot("shop")
+		get_tree().current_scene._switch("skin")
+		await wait(0.2)
+		await shot("shop_skins")
+		await scene("res://scenes/achievements.tscn")
+		await shot("achievements")
+		game.data["pending_story"] = "intro"
+		await scene("res://scenes/story.tscn")
+		await wait(2.5)
+		await shot("story")
+		await scene("res://scenes/credits.tscn")
+		await wait(3.0)
+		await shot("credits")
+		await scene("res://scenes/ending.tscn")
+		await wait(16.5)
+		await shot("ending")
+		get_tree().current_scene.add_child(GrammarGuide.new())
+		await wait(0.3)
+		await shot("guide")
+	if what in ["all", "levels"]:
+		for i in game.STAGES.size():
+			game.current_stage_index = i
+			await scene("res://scenes/level.tscn")
+			var lvl: Node = get_tree().current_scene
+			await wait(4.5 if lvl.is_boss else 1.2)
+			await shot("level_%s" % game.STAGES[i]["id"])
+			if not lvl.is_boss:
+				# jump the player forward to see more of the stage
+				lvl.player.global_position.x += 900
+				lvl.player.camera.reset_smoothing()
+				await wait(0.8)
+				await shot("level_%s_b" % game.STAGES[i]["id"])
+	if what in ["all", "ui"]:
+		game.current_stage_index = 0
+		await scene("res://scenes/level.tscn")
+		var lvl: Node = get_tree().current_scene
+		await wait(1.0)
+		lvl.ask("GRAMMAR GATE", "", 1, 2, 20.0)
+		await wait(0.6)
+		await shot("question")
+		var p = lvl.qlayer.get_child(lvl.qlayer.get_child_count() - 1)
+		p._choose((int(p.q["correct"]) + 1) % 4)
+		await wait(0.5)
+		await shot("question_wrong")
+		p._input_delay = 0
+		p._on_continue()
+		await wait(1.0)
+		lvl.open_pause()
+		await wait(0.3)
+		await shot("pause")
+		get_tree().paused = false
+		lvl.paused_menu.queue_free()
+		lvl.show_tense_card()
+		await wait(0.4)
+		await shot("tensecard")
+	get_tree().quit()

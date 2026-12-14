@@ -1,0 +1,2310 @@
+{
+ "tenses": {
+  "present_simple": {
+   "name": "Present Simple",
+   "world": "The Daily World",
+   "color": "#3f8cff",
+   "use": "Habits, routines and facts.",
+   "rules": [
+    "I / you / we / they + verb:  They play football.",
+    "he / she / it + verb-s:  She plays football.",
+    "Add -es after -s, -sh, -ch, -x, -o:  watches, goes.",
+    "Negative: don't / doesn't + verb:  He doesn't play.",
+    "Question: Do / Does + subject + verb?  Does he play?"
+   ],
+   "signals": "every day, usually, always, often, never, on Mondays"
+  },
+  "present_progressive": {
+   "name": "Present Progressive",
+   "world": "The Now Zone",
+   "color": "#ff2bd6",
+   "use": "Actions happening right now.",
+   "rules": [
+    "am / is / are + verb-ing:  She is reading.",
+    "make -> making,  swim -> swimming,  lie -> lying",
+    "Negative: am not / isn't / aren't + verb-ing.",
+    "Question: Am / Is / Are + subject + verb-ing?",
+    "Is he sleeping?  Yes, he is."
+   ],
+   "signals": "now, right now, at the moment, Look!, Listen!"
+  },
+  "past_simple": {
+   "name": "Past Simple",
+   "world": "The Lost Kingdom",
+   "color": "#ffb347",
+   "use": "Finished actions in the past.",
+   "rules": [
+    "Regular verbs + -ed:  play -> played,  stop -> stopped.",
+    "Irregular verbs:  go -> went,  eat -> ate,  see -> saw.",
+    "Negative: didn't + base verb:  She didn't go.",
+    "Question: Did + subject + base verb?  Did you go?",
+    "be:  I / he / she / it was,  you / we / they were."
+   ],
+   "signals": "yesterday, last week, ago, in 2010, when I was young"
+  },
+  "future_simple": {
+   "name": "Future Simple",
+   "world": "Tomorrow's World",
+   "color": "#b46cff",
+   "use": "Predictions, promises, offers and quick decisions.",
+   "rules": [
+    "will + base verb for everybody:  He will help.",
+    "Never add -s or -ing after will:  will go  (not will goes).",
+    "Negative: will not = won't + verb:  I won't forget.",
+    "Question: Will + subject + verb?  Will they come?",
+    "Short answers: Yes, I will. / No, I won't."
+   ],
+   "signals": "tomorrow, next week, soon, one day, I think, I promise"
+  }
+ },
+ "type_labels": {
+  "verb_form": "Choose the correct verb form",
+  "complete": "Complete the sentence",
+  "negative": "Make it negative",
+  "question": "Complete the question",
+  "fix": "Fix the mistake",
+  "choose": "Choose the right answer"
+ },
+ "questions": [
+  {
+   "id": "prsi_00",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "She ___ to school every day.",
+   "answer": "goes",
+   "wrong": [
+    "go",
+    "going",
+    "is go"
+   ],
+   "explain": "With he / she / it we add -s or -es: she goes."
+  },
+  {
+   "id": "prsi_01",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "He doesn't ___ football.",
+   "answer": "play",
+   "wrong": [
+    "plays",
+    "playing",
+    "played"
+   ],
+   "explain": "After doesn't we always use the base verb: doesn't play."
+  },
+  {
+   "id": "prsi_02",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ they play basketball?",
+   "answer": "Do",
+   "wrong": [
+    "Does",
+    "Are",
+    "Is"
+   ],
+   "explain": "Questions with I / you / we / they start with Do."
+  },
+  {
+   "id": "prsi_03",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "My cat ___ milk every morning.",
+   "answer": "drinks",
+   "wrong": [
+    "drink",
+    "drinking",
+    "is drink"
+   ],
+   "explain": "My cat = it, so we add -s: drinks."
+  },
+  {
+   "id": "prsi_04",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "I ___ breakfast at 7 o'clock.",
+   "answer": "eat",
+   "wrong": [
+    "eats",
+    "eating",
+    "am eat"
+   ],
+   "explain": "With I / you / we / they we use the base verb: I eat."
+  },
+  {
+   "id": "prsi_05",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ your brother like pizza?",
+   "answer": "Does",
+   "wrong": [
+    "Do",
+    "Is",
+    "Are"
+   ],
+   "explain": "Your brother = he, so the question starts with Does."
+  },
+  {
+   "id": "prsi_06",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "The sun ___ in the east.",
+   "answer": "rises",
+   "wrong": [
+    "rise",
+    "rising",
+    "is rise"
+   ],
+   "explain": "Facts use the present simple. The sun = it, so: rises."
+  },
+  {
+   "id": "prsi_07",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "We ___ watch TV in the morning.",
+   "answer": "don't",
+   "wrong": [
+    "doesn't",
+    "aren't",
+    "not"
+   ],
+   "explain": "With we we use don't + base verb: we don't watch."
+  },
+  {
+   "id": "prsi_08",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Tom ___ his teeth twice a day.",
+   "answer": "brushes",
+   "wrong": [
+    "brush",
+    "brushs",
+    "brushing"
+   ],
+   "explain": "Verbs ending in -sh add -es: brush -> brushes."
+  },
+  {
+   "id": "prsi_09",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Water ___ at 100 degrees Celsius.",
+   "answer": "boils",
+   "wrong": [
+    "boil",
+    "is boil",
+    "boiling"
+   ],
+   "explain": "Scientific facts use the present simple: water boils."
+  },
+  {
+   "id": "prsi_10",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "She ___ like spiders.",
+   "answer": "doesn't",
+   "wrong": [
+    "don't",
+    "isn't",
+    "not"
+   ],
+   "explain": "With he / she / it the negative is doesn't + verb."
+  },
+  {
+   "id": "prsi_11",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "Where ___ you live?",
+   "answer": "do",
+   "wrong": [
+    "does",
+    "are",
+    "is"
+   ],
+   "explain": "Wh- question + do + you + base verb: Where do you live?"
+  },
+  {
+   "id": "prsi_12",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "My mother ___ TV in the evening.",
+   "answer": "watches",
+   "wrong": [
+    "watch",
+    "watchs",
+    "watching"
+   ],
+   "explain": "Verbs ending in -ch add -es: watch -> watches."
+  },
+  {
+   "id": "prsi_13",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "The baby ___ a lot at night.",
+   "answer": "cries",
+   "wrong": [
+    "crys",
+    "cry",
+    "crying"
+   ],
+   "explain": "Consonant + y changes to -ies: cry -> cries."
+  },
+  {
+   "id": "prsi_14",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "He go to the park on Sundays.",
+   "answer": "He goes to the park on Sundays.",
+   "wrong": [
+    "He going to the park on Sundays.",
+    "He is go to the park on Sundays.",
+    "He goed to the park on Sundays."
+   ],
+   "explain": "He + goes. The verb go takes -es with he / she / it."
+  },
+  {
+   "id": "prsi_15",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "Does she plays the piano?",
+   "answer": "Does she play the piano?",
+   "wrong": [
+    "Do she plays the piano?",
+    "Does she playing the piano?",
+    "Is she play the piano?"
+   ],
+   "explain": "Does already shows he / she / it, so the verb stays in the base form."
+  },
+  {
+   "id": "prsi_16",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "My friends usually ___ the bus to school.",
+   "answer": "take",
+   "wrong": [
+    "takes",
+    "taking",
+    "to take"
+   ],
+   "explain": "My friends = they, so no -s: they take."
+  },
+  {
+   "id": "prsi_17",
+   "tense": "present_simple",
+   "type": "choose",
+   "difficulty": 2,
+   "prompt": "Which sentence is correct?",
+   "answer": "Birds fly south in winter.",
+   "wrong": [
+    "Birds flies south in winter.",
+    "Birds flying south in winter.",
+    "Birds does fly south in winter."
+   ],
+   "explain": "Birds = they, so we use the base verb: birds fly."
+  },
+  {
+   "id": "prsi_18",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "___ Maria speak French?",
+   "answer": "Does",
+   "wrong": [
+    "Do",
+    "Is",
+    "Are"
+   ],
+   "explain": "Maria = she, so the question starts with Does."
+  },
+  {
+   "id": "prsi_19",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "My dad ___ coffee in the evening.",
+   "answer": "doesn't drink",
+   "wrong": [
+    "don't drink",
+    "doesn't drinks",
+    "not drinks"
+   ],
+   "explain": "He -> doesn't + base verb: doesn't drink (no -s on drink)."
+  },
+  {
+   "id": "prsi_20",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "Lisa and Ben ___ in the same class.",
+   "answer": "are",
+   "wrong": [
+    "is",
+    "am",
+    "be"
+   ],
+   "explain": "Lisa and Ben = they, so we use are."
+  },
+  {
+   "id": "prsi_21",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "How often ___ he clean his room?",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "He -> does: How often does he clean...?"
+  },
+  {
+   "id": "prsi_22",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "My sister don't eat meat.",
+   "answer": "My sister doesn't eat meat.",
+   "wrong": [
+    "My sister doesn't eats meat.",
+    "My sister not eat meat.",
+    "My sister isn't eat meat."
+   ],
+   "explain": "My sister = she, so we need doesn't + base verb."
+  },
+  {
+   "id": "prsi_23",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "They doesn't live here.",
+   "answer": "They don't live here.",
+   "wrong": [
+    "They don't lives here.",
+    "They not live here.",
+    "They aren't live here."
+   ],
+   "explain": "They takes don't, not doesn't."
+  },
+  {
+   "id": "prsi_24",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "What time ___ the film start?",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "The film = it, so we use does + base verb."
+  },
+  {
+   "id": "prsi_25",
+   "tense": "present_simple",
+   "type": "choose",
+   "difficulty": 3,
+   "prompt": "Which sentence describes a habit?",
+   "answer": "I walk my dog every evening.",
+   "wrong": [
+    "I am walking my dog now.",
+    "I walked my dog yesterday.",
+    "I will walk my dog tomorrow."
+   ],
+   "explain": "Habits use the present simple with words like every evening."
+  },
+  {
+   "id": "prsi_26",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Everybody ___ the new teacher.",
+   "answer": "likes",
+   "wrong": [
+    "like",
+    "liking",
+    "are like"
+   ],
+   "explain": "Everybody is singular, so it takes -s: everybody likes."
+  },
+  {
+   "id": "prsi_27",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "Ice ___ when it gets warm.",
+   "answer": "melts",
+   "wrong": [
+    "melt",
+    "is melt",
+    "melting"
+   ],
+   "explain": "A general fact about ice (it): melts."
+  },
+  {
+   "id": "prsi_28",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "___ your parents work on Saturdays?",
+   "answer": "Do",
+   "wrong": [
+    "Does",
+    "Are",
+    "Is"
+   ],
+   "explain": "Your parents = they, so the question starts with Do."
+  },
+  {
+   "id": "prsi_29",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "It ___ snow in the desert very often.",
+   "answer": "doesn't",
+   "wrong": [
+    "don't",
+    "isn't",
+    "not"
+   ],
+   "explain": "It -> doesn't + base verb: it doesn't snow."
+  },
+  {
+   "id": "prsi_30",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Mr. Lee ___ Maths at our school.",
+   "answer": "teaches",
+   "wrong": [
+    "teach",
+    "teachs",
+    "teaching"
+   ],
+   "explain": "Teach ends in -ch, so with he it becomes teaches."
+  },
+  {
+   "id": "prsi_31",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Do he have a bike?",
+   "answer": "Does he have a bike?",
+   "wrong": [
+    "Does he has a bike?",
+    "Do he has a bike?",
+    "Is he have a bike?"
+   ],
+   "explain": "He -> Does, and after Does we use have (not has)."
+  },
+  {
+   "id": "prsi_32",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "She never ___ late for class.",
+   "answer": "is",
+   "wrong": [
+    "are",
+    "be",
+    "am"
+   ],
+   "explain": "She + is. Never goes before most verbs but after be."
+  },
+  {
+   "id": "prsi_33",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "How many languages ___ your teacher speak?",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "Your teacher = he / she, so we use does."
+  },
+  {
+   "id": "prsi_34",
+   "tense": "present_simple",
+   "type": "choose",
+   "difficulty": 3,
+   "prompt": "'Does Sam like apples?' - 'Yes, he ___.'",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "likes"
+   ],
+   "explain": "Short answers repeat the helper verb: Yes, he does."
+  },
+  {
+   "id": "prsi_35",
+   "tense": "present_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "The shop ___ at 9 a.m. and closes at 6 p.m.",
+   "answer": "opens",
+   "wrong": [
+    "open",
+    "opening",
+    "to open"
+   ],
+   "explain": "Timetables use the present simple: the shop opens."
+  },
+  {
+   "id": "prsi_36",
+   "tense": "present_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "I ___ understand this word.",
+   "answer": "don't",
+   "wrong": [
+    "doesn't",
+    "am not",
+    "not"
+   ],
+   "explain": "With I we use don't + base verb."
+  },
+  {
+   "id": "prsi_37",
+   "tense": "present_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "The bus leave at eight o'clock.",
+   "answer": "The bus leaves at eight o'clock.",
+   "wrong": [
+    "The bus leaving at eight o'clock.",
+    "The bus is leave at eight o'clock.",
+    "The bus do leave at eight o'clock."
+   ],
+   "explain": "The bus = it, so the verb needs -s: leaves."
+  },
+  {
+   "id": "prsi_38",
+   "tense": "present_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "My grandparents ___ in a small village.",
+   "answer": "live",
+   "wrong": [
+    "lives",
+    "living",
+    "is living"
+   ],
+   "explain": "My grandparents = they, so no -s: they live."
+  },
+  {
+   "id": "prsi_39",
+   "tense": "present_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "Why ___ she always smile?",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "She -> does + base verb: Why does she smile?"
+  },
+  {
+   "id": "prpr_00",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "They ___ watching TV right now.",
+   "answer": "are",
+   "wrong": [
+    "is",
+    "am",
+    "be"
+   ],
+   "explain": "They + are + verb-ing: they are watching."
+  },
+  {
+   "id": "prpr_01",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "She is not ___ at the moment.",
+   "answer": "sleeping",
+   "wrong": [
+    "sleep",
+    "sleeps",
+    "slept"
+   ],
+   "explain": "Present progressive = am / is / are + verb-ing."
+  },
+  {
+   "id": "prpr_02",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ he sleeping?",
+   "answer": "Is",
+   "wrong": [
+    "Are",
+    "Do",
+    "Does"
+   ],
+   "explain": "He -> Is: Is he sleeping?"
+  },
+  {
+   "id": "prpr_03",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Look! The dog ___ in the garden.",
+   "answer": "is running",
+   "wrong": [
+    "run",
+    "running",
+    "are running"
+   ],
+   "explain": "Look! shows it is happening now: the dog is running."
+  },
+  {
+   "id": "prpr_04",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "I ___ reading a book at the moment.",
+   "answer": "am",
+   "wrong": [
+    "is",
+    "are",
+    "be"
+   ],
+   "explain": "I always goes with am: I am reading."
+  },
+  {
+   "id": "prpr_05",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "We are ___ lunch now.",
+   "answer": "having",
+   "wrong": [
+    "have",
+    "has",
+    "haved"
+   ],
+   "explain": "After are we need the -ing form: having."
+  },
+  {
+   "id": "prpr_06",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ you listening to me?",
+   "answer": "Are",
+   "wrong": [
+    "Is",
+    "Do",
+    "Am"
+   ],
+   "explain": "You -> Are: Are you listening?"
+  },
+  {
+   "id": "prpr_07",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Listen! Somebody ___ the piano.",
+   "answer": "is playing",
+   "wrong": [
+    "play",
+    "playing",
+    "are playing"
+   ],
+   "explain": "Somebody is singular: somebody is playing."
+  },
+  {
+   "id": "prpr_08",
+   "tense": "present_progressive",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "He ___ doing his homework now.",
+   "answer": "isn't",
+   "wrong": [
+    "aren't",
+    "don't",
+    "doesn't"
+   ],
+   "explain": "He -> isn't + verb-ing."
+  },
+  {
+   "id": "prpr_09",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "The children are ___ in the pool.",
+   "answer": "swimming",
+   "wrong": [
+    "swiming",
+    "swim",
+    "swims"
+   ],
+   "explain": "Short verbs like swim double the last letter: swimming."
+  },
+  {
+   "id": "prpr_10",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "My mom is ___ a cake right now.",
+   "answer": "making",
+   "wrong": [
+    "makeing",
+    "make",
+    "makes"
+   ],
+   "explain": "Verbs ending in -e drop the e: make -> making."
+  },
+  {
+   "id": "prpr_11",
+   "tense": "present_progressive",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "We ___ playing football today. It's raining.",
+   "answer": "aren't",
+   "wrong": [
+    "isn't",
+    "don't",
+    "not"
+   ],
+   "explain": "We -> aren't + verb-ing."
+  },
+  {
+   "id": "prpr_12",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "What ___ you doing?",
+   "answer": "are",
+   "wrong": [
+    "is",
+    "do",
+    "does"
+   ],
+   "explain": "What + are + you + verb-ing?"
+  },
+  {
+   "id": "prpr_13",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "She are dancing now.",
+   "answer": "She is dancing now.",
+   "wrong": [
+    "She is dance now.",
+    "She dancing now.",
+    "She are dance now."
+   ],
+   "explain": "She takes is, and the verb needs -ing."
+  },
+  {
+   "id": "prpr_14",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "I am write an email.",
+   "answer": "I am writing an email.",
+   "wrong": [
+    "I am writeing an email.",
+    "I writing an email.",
+    "I is writing an email."
+   ],
+   "explain": "am + verb-ing. Write drops the e: writing."
+  },
+  {
+   "id": "prpr_15",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "Be quiet! The baby ___.",
+   "answer": "is sleeping",
+   "wrong": [
+    "sleep",
+    "sleeping",
+    "are sleeping"
+   ],
+   "explain": "Be quiet! means right now: the baby is sleeping."
+  },
+  {
+   "id": "prpr_16",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "Why are you ___?",
+   "answer": "crying",
+   "wrong": [
+    "cry",
+    "cries",
+    "cryed"
+   ],
+   "explain": "We just add -ing to cry: crying."
+  },
+  {
+   "id": "prpr_17",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "___ it raining outside?",
+   "answer": "Is",
+   "wrong": [
+    "Are",
+    "Does",
+    "Do"
+   ],
+   "explain": "It -> Is: Is it raining?"
+  },
+  {
+   "id": "prpr_18",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "The students ___ a test at the moment.",
+   "answer": "are taking",
+   "wrong": [
+    "takes",
+    "is taking",
+    "taking"
+   ],
+   "explain": "The students = they -> are taking."
+  },
+  {
+   "id": "prpr_19",
+   "tense": "present_progressive",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "I ___ not feeling well today.",
+   "answer": "am",
+   "wrong": [
+    "is",
+    "are",
+    "do"
+   ],
+   "explain": "I -> am not + verb-ing."
+  },
+  {
+   "id": "prpr_20",
+   "tense": "present_progressive",
+   "type": "choose",
+   "difficulty": 2,
+   "prompt": "Which sentence is about right now?",
+   "answer": "Tom is playing a video game.",
+   "wrong": [
+    "Tom plays video games every day.",
+    "Tom played a video game yesterday.",
+    "Tom will play a video game later."
+   ],
+   "explain": "Actions happening now use am / is / are + verb-ing."
+  },
+  {
+   "id": "prpr_21",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "Look at that cat! It ___ on the roof.",
+   "answer": "is lying",
+   "wrong": [
+    "is lieing",
+    "lying",
+    "are lying"
+   ],
+   "explain": "Verbs ending in -ie change to -y: lie -> lying."
+  },
+  {
+   "id": "prpr_22",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Is they coming to the party?",
+   "answer": "Are they coming to the party?",
+   "wrong": [
+    "Are they come to the party?",
+    "Do they coming to the party?",
+    "Is they come to the party?"
+   ],
+   "explain": "They -> Are, plus verb-ing."
+  },
+  {
+   "id": "prpr_23",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "He isn't play the guitar now.",
+   "answer": "He isn't playing the guitar now.",
+   "wrong": [
+    "He doesn't playing the guitar now.",
+    "He not playing the guitar now.",
+    "He aren't playing the guitar now."
+   ],
+   "explain": "isn't + verb-ing: isn't playing."
+  },
+  {
+   "id": "prpr_24",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "Who ___ you waiting for?",
+   "answer": "are",
+   "wrong": [
+    "is",
+    "do",
+    "does"
+   ],
+   "explain": "You -> are: Who are you waiting for?"
+  },
+  {
+   "id": "prpr_25",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "The plane is ___ right now.",
+   "answer": "taking off",
+   "wrong": [
+    "take off",
+    "takes off",
+    "took off"
+   ],
+   "explain": "is + verb-ing. Only the verb gets -ing: taking off."
+  },
+  {
+   "id": "prpr_26",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "Hurry up! Everybody ___ for us.",
+   "answer": "is waiting",
+   "wrong": [
+    "are waiting",
+    "waiting",
+    "wait"
+   ],
+   "explain": "Everybody is singular: everybody is waiting."
+  },
+  {
+   "id": "prpr_27",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "Why ___ the cat hiding under the bed?",
+   "answer": "is",
+   "wrong": [
+    "are",
+    "does",
+    "do"
+   ],
+   "explain": "The cat = it -> is: Why is the cat hiding?"
+  },
+  {
+   "id": "prpr_28",
+   "tense": "present_progressive",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "My friends ___ studying right now; they are at the beach.",
+   "answer": "aren't",
+   "wrong": [
+    "isn't",
+    "don't",
+    "doesn't"
+   ],
+   "explain": "My friends = they -> aren't + verb-ing."
+  },
+  {
+   "id": "prpr_29",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Listen! The birds sings.",
+   "answer": "Listen! The birds are singing.",
+   "wrong": [
+    "Listen! The birds is singing.",
+    "Listen! The birds singing.",
+    "Listen! The birds are sing."
+   ],
+   "explain": "Listen! means now: the birds are singing."
+  },
+  {
+   "id": "prpr_30",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Prices ___ every month this year.",
+   "answer": "are rising",
+   "wrong": [
+    "is rising",
+    "rises",
+    "rising"
+   ],
+   "explain": "Changing situations around now use the present progressive: are rising."
+  },
+  {
+   "id": "prpr_31",
+   "tense": "present_progressive",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "___ your sister still working at the bank?",
+   "answer": "Is",
+   "wrong": [
+    "Are",
+    "Does",
+    "Do"
+   ],
+   "explain": "Your sister = she -> Is she working?"
+  },
+  {
+   "id": "prpr_32",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "I can't talk now. I ___ my bike.",
+   "answer": "am fixing",
+   "wrong": [
+    "fixes",
+    "is fixing",
+    "fixing"
+   ],
+   "explain": "I -> am + verb-ing: I am fixing."
+  },
+  {
+   "id": "prpr_33",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "Shh! The teacher ___ an important lesson.",
+   "answer": "is explaining",
+   "wrong": [
+    "explain",
+    "explaining",
+    "are explaining"
+   ],
+   "explain": "Shh! means right now: the teacher is explaining."
+  },
+  {
+   "id": "prpr_34",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "The kids are ___ a sandcastle on the beach.",
+   "answer": "building",
+   "wrong": [
+    "build",
+    "builds",
+    "builded"
+   ],
+   "explain": "are + verb-ing: building."
+  },
+  {
+   "id": "prpr_35",
+   "tense": "present_progressive",
+   "type": "choose",
+   "difficulty": 3,
+   "prompt": "'Are you having fun?' - 'Yes, I ___.'",
+   "answer": "am",
+   "wrong": [
+    "are",
+    "do",
+    "is"
+   ],
+   "explain": "Short answer with I: Yes, I am."
+  },
+  {
+   "id": "prpr_36",
+   "tense": "present_progressive",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "Sam ___ wearing his glasses today.",
+   "answer": "isn't",
+   "wrong": [
+    "aren't",
+    "doesn't",
+    "don't"
+   ],
+   "explain": "Sam = he -> isn't + verb-ing."
+  },
+  {
+   "id": "prpr_37",
+   "tense": "present_progressive",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "She is ___ her friends right now.",
+   "answer": "texting",
+   "wrong": [
+    "text",
+    "texts",
+    "texted"
+   ],
+   "explain": "is + verb-ing: texting."
+  },
+  {
+   "id": "prpr_38",
+   "tense": "present_progressive",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "What do you doing now?",
+   "answer": "What are you doing now?",
+   "wrong": [
+    "What are you do now?",
+    "What is you doing now?",
+    "What does you doing now?"
+   ],
+   "explain": "For actions happening now we ask with are + verb-ing."
+  },
+  {
+   "id": "prpr_39",
+   "tense": "present_progressive",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "It's 8 p.m. My family ___ dinner right now.",
+   "answer": "is having",
+   "wrong": [
+    "has having",
+    "having",
+    "are have"
+   ],
+   "explain": "My family (it) -> is having."
+  },
+  {
+   "id": "pasi_00",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "We ___ a movie yesterday.",
+   "answer": "watched",
+   "wrong": [
+    "watch",
+    "watches",
+    "watching"
+   ],
+   "explain": "Yesterday = finished past. Regular verbs add -ed: watched."
+  },
+  {
+   "id": "pasi_01",
+   "tense": "past_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "She didn't ___ to school yesterday.",
+   "answer": "go",
+   "wrong": [
+    "went",
+    "goes",
+    "going"
+   ],
+   "explain": "After didn't we use the base verb: didn't go."
+  },
+  {
+   "id": "pasi_02",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ you visit your grandmother last weekend?",
+   "answer": "Did",
+   "wrong": [
+    "Do",
+    "Were",
+    "Does"
+   ],
+   "explain": "Questions in the past start with Did + base verb."
+  },
+  {
+   "id": "pasi_03",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "I ___ pizza last night.",
+   "answer": "ate",
+   "wrong": [
+    "eat",
+    "eated",
+    "eaten"
+   ],
+   "explain": "Eat is irregular: eat -> ate."
+  },
+  {
+   "id": "pasi_04",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "They ___ to the beach last summer.",
+   "answer": "went",
+   "wrong": [
+    "goed",
+    "go",
+    "goes"
+   ],
+   "explain": "Go is irregular: go -> went."
+  },
+  {
+   "id": "pasi_05",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "He ___ his homework two hours ago.",
+   "answer": "finished",
+   "wrong": [
+    "finish",
+    "finishes",
+    "finishing"
+   ],
+   "explain": "Ago shows the past: finished."
+  },
+  {
+   "id": "pasi_06",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "My dad ___ a new car last month.",
+   "answer": "bought",
+   "wrong": [
+    "buyed",
+    "buy",
+    "buys"
+   ],
+   "explain": "Buy is irregular: buy -> bought."
+  },
+  {
+   "id": "pasi_07",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ she call you yesterday?",
+   "answer": "Did",
+   "wrong": [
+    "Does",
+    "Was",
+    "Do"
+   ],
+   "explain": "Past questions: Did + subject + base verb."
+  },
+  {
+   "id": "pasi_08",
+   "tense": "past_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "I ___ see the game last night.",
+   "answer": "didn't",
+   "wrong": [
+    "don't",
+    "wasn't",
+    "doesn't"
+   ],
+   "explain": "Past negative: didn't + base verb."
+  },
+  {
+   "id": "pasi_09",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "Yesterday ___ a beautiful day.",
+   "answer": "was",
+   "wrong": [
+    "were",
+    "is",
+    "be"
+   ],
+   "explain": "Past of is = was."
+  },
+  {
+   "id": "pasi_10",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "She ___ a letter to her friend last week.",
+   "answer": "wrote",
+   "wrong": [
+    "writed",
+    "write",
+    "writes"
+   ],
+   "explain": "Write is irregular: write -> wrote."
+  },
+  {
+   "id": "pasi_11",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "We ___ at home last Sunday.",
+   "answer": "were",
+   "wrong": [
+    "was",
+    "are",
+    "be"
+   ],
+   "explain": "We / you / they -> were."
+  },
+  {
+   "id": "pasi_12",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "The baby ___ for an hour last night.",
+   "answer": "cried",
+   "wrong": [
+    "cryed",
+    "cry",
+    "cries"
+   ],
+   "explain": "Consonant + y -> -ied: cry -> cried."
+  },
+  {
+   "id": "pasi_13",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "I goed to the zoo last Saturday.",
+   "answer": "I went to the zoo last Saturday.",
+   "wrong": [
+    "I go to the zoo last Saturday.",
+    "I wented to the zoo last Saturday.",
+    "I did went to the zoo last Saturday."
+   ],
+   "explain": "Go is irregular: the past is went."
+  },
+  {
+   "id": "pasi_14",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "Did you saw the rainbow?",
+   "answer": "Did you see the rainbow?",
+   "wrong": [
+    "Do you saw the rainbow?",
+    "Did you seen the rainbow?",
+    "Were you see the rainbow?"
+   ],
+   "explain": "Did already shows the past, so the verb stays in the base form."
+  },
+  {
+   "id": "pasi_15",
+   "tense": "past_simple",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "They didn't ___ the bus this morning.",
+   "answer": "catch",
+   "wrong": [
+    "caught",
+    "catches",
+    "catching"
+   ],
+   "explain": "didn't + base verb: didn't catch."
+  },
+  {
+   "id": "pasi_16",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "Where ___ you go on holiday last year?",
+   "answer": "did",
+   "wrong": [
+    "do",
+    "were",
+    "are"
+   ],
+   "explain": "Wh- + did + subject + base verb."
+  },
+  {
+   "id": "pasi_17",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "The train ___ at 6 o'clock yesterday evening.",
+   "answer": "left",
+   "wrong": [
+    "leaved",
+    "leave",
+    "leaves"
+   ],
+   "explain": "Leave is irregular: leave -> left."
+  },
+  {
+   "id": "pasi_18",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "___ you tired after the race yesterday?",
+   "answer": "Were",
+   "wrong": [
+    "Was",
+    "Did",
+    "Are"
+   ],
+   "explain": "You -> were: Were you tired?"
+  },
+  {
+   "id": "pasi_19",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "He ___ the ball over the fence an hour ago.",
+   "answer": "kicked",
+   "wrong": [
+    "kick",
+    "kicks",
+    "kickt"
+   ],
+   "explain": "Regular verb + -ed: kicked."
+  },
+  {
+   "id": "pasi_20",
+   "tense": "past_simple",
+   "type": "choose",
+   "difficulty": 2,
+   "prompt": "Which sentence is about a finished action in the past?",
+   "answer": "I cleaned my room on Saturday.",
+   "wrong": [
+    "I clean my room every Saturday.",
+    "I am cleaning my room now.",
+    "I will clean my room on Saturday."
+   ],
+   "explain": "Finished past actions use the past simple: cleaned."
+  },
+  {
+   "id": "pasi_21",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "We ___ in the park two days ago.",
+   "answer": "played",
+   "wrong": [
+    "plaied",
+    "play",
+    "plays"
+   ],
+   "explain": "Vowel + y just adds -ed: played."
+  },
+  {
+   "id": "pasi_22",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "She didn't went to the party.",
+   "answer": "She didn't go to the party.",
+   "wrong": [
+    "She didn't goes to the party.",
+    "She not went to the party.",
+    "She wasn't go to the party."
+   ],
+   "explain": "didn't + base verb, never didn't + past form."
+  },
+  {
+   "id": "pasi_23",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Was you at school yesterday?",
+   "answer": "Were you at school yesterday?",
+   "wrong": [
+    "Did you at school yesterday?",
+    "Was you be at school yesterday?",
+    "Are you at school yesterday?"
+   ],
+   "explain": "You always takes were in the past."
+  },
+  {
+   "id": "pasi_24",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "2,000 years ago, the Romans ___ many roads.",
+   "answer": "built",
+   "wrong": [
+    "builded",
+    "build",
+    "builds"
+   ],
+   "explain": "Build is irregular: build -> built."
+  },
+  {
+   "id": "pasi_25",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "What time ___ you get up this morning?",
+   "answer": "did",
+   "wrong": [
+    "do",
+    "were",
+    "does"
+   ],
+   "explain": "This morning is finished: What time did you get up?"
+  },
+  {
+   "id": "pasi_26",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "I ___ my keys yesterday, but I found them today.",
+   "answer": "lost",
+   "wrong": [
+    "losed",
+    "lose",
+    "loses"
+   ],
+   "explain": "Lose is irregular: lose -> lost."
+  },
+  {
+   "id": "pasi_27",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "When I was young, I ___ in a small town.",
+   "answer": "lived",
+   "wrong": [
+    "live",
+    "lives",
+    "living"
+   ],
+   "explain": "When I was young = past: lived."
+  },
+  {
+   "id": "pasi_28",
+   "tense": "past_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "My sister ___ at home last night; she was at the cinema.",
+   "answer": "wasn't",
+   "wrong": [
+    "weren't",
+    "didn't",
+    "isn't"
+   ],
+   "explain": "She -> wasn't."
+  },
+  {
+   "id": "pasi_29",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Columbus ___ to America in 1492.",
+   "answer": "sailed",
+   "wrong": [
+    "sail",
+    "sails",
+    "sailing"
+   ],
+   "explain": "A date in the past -> past simple: sailed."
+  },
+  {
+   "id": "pasi_30",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "How ___ you break your arm?",
+   "answer": "did",
+   "wrong": [
+    "do",
+    "were",
+    "was"
+   ],
+   "explain": "How + did + you + base verb?"
+  },
+  {
+   "id": "pasi_31",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "She ___ me a beautiful story last night.",
+   "answer": "told",
+   "wrong": [
+    "telled",
+    "tell",
+    "tells"
+   ],
+   "explain": "Tell is irregular: tell -> told."
+  },
+  {
+   "id": "pasi_32",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "We was very happy yesterday.",
+   "answer": "We were very happy yesterday.",
+   "wrong": [
+    "We are very happy yesterday.",
+    "We did very happy yesterday.",
+    "We was be very happy yesterday."
+   ],
+   "explain": "We -> were."
+  },
+  {
+   "id": "pasi_33",
+   "tense": "past_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "The children ___ a snowman last winter.",
+   "answer": "made",
+   "wrong": [
+    "maked",
+    "make",
+    "makes"
+   ],
+   "explain": "Make is irregular: make -> made."
+  },
+  {
+   "id": "pasi_34",
+   "tense": "past_simple",
+   "type": "choose",
+   "difficulty": 3,
+   "prompt": "'Did you enjoy the concert?' - 'Yes, I ___.'",
+   "answer": "did",
+   "wrong": [
+    "do",
+    "was",
+    "enjoyed"
+   ],
+   "explain": "Short answer: Yes, I did."
+  },
+  {
+   "id": "pasi_35",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "He ___ his phone and ran to the door.",
+   "answer": "dropped",
+   "wrong": [
+    "droped",
+    "drop",
+    "drops"
+   ],
+   "explain": "Short verbs double the last letter: drop -> dropped."
+  },
+  {
+   "id": "pasi_36",
+   "tense": "past_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "We ___ have any homework last Friday.",
+   "answer": "didn't",
+   "wrong": [
+    "don't",
+    "weren't",
+    "wasn't"
+   ],
+   "explain": "didn't + base verb: didn't have."
+  },
+  {
+   "id": "pasi_37",
+   "tense": "past_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Shakespeare ___ many famous plays about 400 years ago.",
+   "answer": "wrote",
+   "wrong": [
+    "writed",
+    "writes",
+    "write"
+   ],
+   "explain": "Write is irregular: wrote."
+  },
+  {
+   "id": "pasi_38",
+   "tense": "past_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "I seen a shooting star last night.",
+   "answer": "I saw a shooting star last night.",
+   "wrong": [
+    "I see a shooting star last night.",
+    "I did saw a shooting star last night.",
+    "I seed a shooting star last night."
+   ],
+   "explain": "See is irregular: see -> saw."
+  },
+  {
+   "id": "pasi_39",
+   "tense": "past_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "___ the students pass the exam last week?",
+   "answer": "Did",
+   "wrong": [
+    "Do",
+    "Were",
+    "Does"
+   ],
+   "explain": "Last week -> Did + subject + base verb."
+  },
+  {
+   "id": "fusi_00",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "I think it ___ rain tomorrow.",
+   "answer": "will",
+   "wrong": [
+    "is",
+    "does",
+    "was"
+   ],
+   "explain": "Predictions use will + base verb: it will rain."
+  },
+  {
+   "id": "fusi_01",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "She won't ___ late.",
+   "answer": "be",
+   "wrong": [
+    "is",
+    "being",
+    "was"
+   ],
+   "explain": "won't + base verb: won't be."
+  },
+  {
+   "id": "fusi_02",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ they come tomorrow?",
+   "answer": "Will",
+   "wrong": [
+    "Do",
+    "Are",
+    "Did"
+   ],
+   "explain": "Future questions: Will + subject + base verb?"
+  },
+  {
+   "id": "fusi_03",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "I ___ you with your homework later.",
+   "answer": "will help",
+   "wrong": [
+    "will helps",
+    "helping",
+    "will helping"
+   ],
+   "explain": "will + base verb: will help."
+  },
+  {
+   "id": "fusi_04",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "Don't worry, I ___ tell anyone your secret.",
+   "answer": "won't",
+   "wrong": [
+    "don't will",
+    "willn't",
+    "not will"
+   ],
+   "explain": "The negative of will is will not = won't."
+  },
+  {
+   "id": "fusi_05",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Tomorrow we ___ to the museum.",
+   "answer": "will go",
+   "wrong": [
+    "went",
+    "will going",
+    "goes"
+   ],
+   "explain": "Tomorrow -> will + base verb: will go."
+  },
+  {
+   "id": "fusi_06",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 1,
+   "prompt": "___ you open the window, please?",
+   "answer": "Will",
+   "wrong": [
+    "Do",
+    "Did",
+    "Are"
+   ],
+   "explain": "Requests can use Will you...?"
+  },
+  {
+   "id": "fusi_07",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 1,
+   "prompt": "Next year my brother ___ ten years old.",
+   "answer": "will be",
+   "wrong": [
+    "will is",
+    "was",
+    "be"
+   ],
+   "explain": "will + be (never will is)."
+  },
+  {
+   "id": "fusi_08",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 1,
+   "prompt": "It ___ be cold tomorrow. It will be sunny.",
+   "answer": "won't",
+   "wrong": [
+    "doesn't",
+    "isn't",
+    "didn't"
+   ],
+   "explain": "won't + base verb: won't be."
+  },
+  {
+   "id": "fusi_09",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 1,
+   "prompt": "Maybe she ___ a doctor one day.",
+   "answer": "will become",
+   "wrong": [
+    "will becomes",
+    "becoming",
+    "will became"
+   ],
+   "explain": "will + base verb: will become."
+  },
+  {
+   "id": "fusi_10",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "I promise I ___ my room tonight.",
+   "answer": "will clean",
+   "wrong": [
+    "will cleaning",
+    "cleans",
+    "will cleaned"
+   ],
+   "explain": "Promises use will + base verb."
+  },
+  {
+   "id": "fusi_11",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "She will goes to the party.",
+   "answer": "She will go to the party.",
+   "wrong": [
+    "She will going to the party.",
+    "She wills go to the party.",
+    "She will to go to the party."
+   ],
+   "explain": "After will we never add -s: will go."
+  },
+  {
+   "id": "fusi_12",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 2,
+   "prompt": "I will to call you tomorrow.",
+   "answer": "I will call you tomorrow.",
+   "wrong": [
+    "I will calling you tomorrow.",
+    "I will calls you tomorrow.",
+    "I wills call you tomorrow."
+   ],
+   "explain": "No \"to\" after will: will call."
+  },
+  {
+   "id": "fusi_13",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "What ___ you do after school tomorrow?",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "do",
+    "are"
+   ],
+   "explain": "Tomorrow -> What will you do?"
+  },
+  {
+   "id": "fusi_14",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "They will not ___ the game next week.",
+   "answer": "lose",
+   "wrong": [
+    "lost",
+    "losing",
+    "loses"
+   ],
+   "explain": "will not + base verb."
+  },
+  {
+   "id": "fusi_15",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "In the future, people ___ on Mars.",
+   "answer": "will live",
+   "wrong": [
+    "will lives",
+    "will living",
+    "lived"
+   ],
+   "explain": "Predictions: will + base verb."
+  },
+  {
+   "id": "fusi_16",
+   "tense": "future_simple",
+   "type": "choose",
+   "difficulty": 2,
+   "prompt": "Which sentence is about the future?",
+   "answer": "We will visit our aunt next week.",
+   "wrong": [
+    "We visited our aunt last week.",
+    "We visit our aunt every week.",
+    "We are visiting our aunt now."
+   ],
+   "explain": "will + verb talks about the future."
+  },
+  {
+   "id": "fusi_17",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "The phone is ringing. I ___ it!",
+   "answer": "will answer",
+   "wrong": [
+    "will answers",
+    "answering",
+    "will answered"
+   ],
+   "explain": "Quick decisions use will + base verb."
+  },
+  {
+   "id": "fusi_18",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 2,
+   "prompt": "___ it be sunny tomorrow?",
+   "answer": "Will",
+   "wrong": [
+    "Does",
+    "Is",
+    "Did"
+   ],
+   "explain": "Will + it + be...?"
+  },
+  {
+   "id": "fusi_19",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 2,
+   "prompt": "I'm hungry. - I ___ make you a sandwich.",
+   "answer": "will",
+   "wrong": [
+    "am",
+    "do",
+    "did"
+   ],
+   "explain": "Offers use will: I will make you a sandwich."
+  },
+  {
+   "id": "fusi_20",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 2,
+   "prompt": "My parents ___ let me stay up late tonight.",
+   "answer": "won't",
+   "wrong": [
+    "don't will",
+    "aren't",
+    "willn't"
+   ],
+   "explain": "Negative future: won't + base verb."
+  },
+  {
+   "id": "fusi_21",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 2,
+   "prompt": "Robots ___ many jobs in the future.",
+   "answer": "will do",
+   "wrong": [
+    "will does",
+    "doing",
+    "will doing"
+   ],
+   "explain": "will + base verb: will do."
+  },
+  {
+   "id": "fusi_22",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Will they comes to the wedding?",
+   "answer": "Will they come to the wedding?",
+   "wrong": [
+    "Will they coming to the wedding?",
+    "Do they will come to the wedding?",
+    "Will they to come to the wedding?"
+   ],
+   "explain": "Will + subject + base verb."
+  },
+  {
+   "id": "fusi_23",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "He won't is at home tonight.",
+   "answer": "He won't be at home tonight.",
+   "wrong": [
+    "He won't being at home tonight.",
+    "He isn't will be at home tonight.",
+    "He willn't be at home tonight."
+   ],
+   "explain": "won't + be."
+  },
+  {
+   "id": "fusi_24",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "How ___ we get to the airport tomorrow?",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "are",
+    "does"
+   ],
+   "explain": "Tomorrow -> How will we get...?"
+  },
+  {
+   "id": "fusi_25",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "I'm sure you ___ the test next week.",
+   "answer": "will pass",
+   "wrong": [
+    "will passing",
+    "will passes",
+    "passing"
+   ],
+   "explain": "I'm sure -> prediction: will pass."
+  },
+  {
+   "id": "fusi_26",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "If you study hard, you ___ good grades.",
+   "answer": "will get",
+   "wrong": [
+    "got",
+    "will got",
+    "getting"
+   ],
+   "explain": "If + present, will + base verb."
+  },
+  {
+   "id": "fusi_27",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "I ___ forget your birthday, I promise!",
+   "answer": "won't",
+   "wrong": [
+    "don't",
+    "didn't",
+    "am not"
+   ],
+   "explain": "Promises: I won't forget."
+  },
+  {
+   "id": "fusi_28",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "Scientists think the sea level ___ in the next 50 years.",
+   "answer": "will rise",
+   "wrong": [
+    "rose",
+    "will rises",
+    "rising"
+   ],
+   "explain": "Predictions: will + base verb."
+  },
+  {
+   "id": "fusi_29",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "___ you be at the party on Saturday?",
+   "answer": "Will",
+   "wrong": [
+    "Are",
+    "Do",
+    "Did"
+   ],
+   "explain": "Will + you + be...?"
+  },
+  {
+   "id": "fusi_30",
+   "tense": "future_simple",
+   "type": "choose",
+   "difficulty": 3,
+   "prompt": "'Will you help me?' - 'Yes, I ___.'",
+   "answer": "will",
+   "wrong": [
+    "do",
+    "am",
+    "help"
+   ],
+   "explain": "Short answer: Yes, I will."
+  },
+  {
+   "id": "fusi_31",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "I think it rains tomorrow.",
+   "answer": "I think it will rain tomorrow.",
+   "wrong": [
+    "I think it rained tomorrow.",
+    "I think it will rains tomorrow.",
+    "I think it will raining tomorrow."
+   ],
+   "explain": "I think + prediction -> will + base verb."
+  },
+  {
+   "id": "fusi_32",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "The concert ___ start at 8 p.m. tomorrow.",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "was",
+    "is"
+   ],
+   "explain": "Tomorrow -> will start."
+  },
+  {
+   "id": "fusi_33",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "One day, I ___ around the world.",
+   "answer": "will travel",
+   "wrong": [
+    "will travels",
+    "will traveling",
+    "travelling"
+   ],
+   "explain": "will + base verb: will travel."
+  },
+  {
+   "id": "fusi_34",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "Don't worry, the dog ___ bite you.",
+   "answer": "won't",
+   "wrong": [
+    "doesn't will",
+    "didn't",
+    "isn't"
+   ],
+   "explain": "won't + base verb: won't bite."
+  },
+  {
+   "id": "fusi_35",
+   "tense": "future_simple",
+   "type": "question",
+   "difficulty": 3,
+   "prompt": "Who ___ win the match tonight?",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "does",
+    "is"
+   ],
+   "explain": "Tonight is still to come -> Who will win?"
+  },
+  {
+   "id": "fusi_36",
+   "tense": "future_simple",
+   "type": "verb_form",
+   "difficulty": 3,
+   "prompt": "It's cold. I think I ___ my jacket.",
+   "answer": "will take",
+   "wrong": [
+    "will took",
+    "will takes",
+    "taking"
+   ],
+   "explain": "Decisions: will + base verb."
+  },
+  {
+   "id": "fusi_37",
+   "tense": "future_simple",
+   "type": "complete",
+   "difficulty": 3,
+   "prompt": "Some experts say that by 2050 cars ___ fly.",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "are",
+    "were"
+   ],
+   "explain": "Predictions about the future: will fly."
+  },
+  {
+   "id": "fusi_38",
+   "tense": "future_simple",
+   "type": "fix",
+   "difficulty": 3,
+   "prompt": "Will you to help me tomorrow?",
+   "answer": "Will you help me tomorrow?",
+   "wrong": [
+    "Will you helping me tomorrow?",
+    "Do you will help me tomorrow?",
+    "Will you helps me tomorrow?"
+   ],
+   "explain": "Will + subject + base verb (no \"to\")."
+  },
+  {
+   "id": "fusi_39",
+   "tense": "future_simple",
+   "type": "negative",
+   "difficulty": 3,
+   "prompt": "They ___ finish the project today; they need more time.",
+   "answer": "won't",
+   "wrong": [
+    "don't will",
+    "willn't",
+    "aren't"
+   ],
+   "explain": "won't + base verb."
+  }
+ ]
+}

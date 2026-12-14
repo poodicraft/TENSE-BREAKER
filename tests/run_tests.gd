@@ -1,0 +1,440 @@
+extends Node
+## Automated test suite. Run with:
+##   godot --headless res://tests/test_main.tscn
+## Exits with the number of failed checks as the process exit code.
+## (Created by test_main.gd as a child of the root so it survives scene changes.)
+
+var failures := 0
+var passes := 0
+var _backup := ""
+var _had_save := false
+var answer_mode := "correct"     # auto-answer behaviour for question panels
+var answered := 0
+
+
+func check(cond: bool, what: String) -> void:
+	if cond:
+		passes += 1
+	else:
+		failures += 1
+		printerr("FAIL: " + what)
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+
+var current_scene: Node:
+	get: return get_tree().current_scene
+var paused: bool:
+	get: return get_tree().paused
+	set(v): get_tree().paused = v
+var root: Window:
+	get: return get_tree().root
+
+
+func change_scene_to_file(p: String) -> void:
+	get_tree().change_scene_to_file(p)
+
+
+func get_nodes_in_group(g: String) -> Array:
+	return get_tree().get_nodes_in_group(g)
+
+
+func quit(code: int) -> void:
+	get_tree().quit(code)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func seconds(t: float) -> void:
+	await get_tree().create_timer(t, true, false, true).timeout
+
+
+func _process(_delta: float) -> void:
+	_auto_answer()
+
+
+func _auto_answer() -> void:
+	for p in _panels(root):
+		if p._buttons.is_empty():
+			continue
+		if not p._done and p._input_delay <= 0.0:
+			var idx: int = int(p.q["correct"])
+			if answer_mode == "wrong":
+				idx = (idx + 1) % p._buttons.size()
+			p._choose(idx)
+			answered += 1
+		elif p._done and p._input_delay <= 0.0 and p._continue and not p._continue.disabled:
+			p._on_continue()
+
+
+func _panels(n: Node) -> Array:
+	var out := []
+	for c in n.get_children():
+		if c is QuestionPanel:
+			out.append(c)
+		else:
+			out.append_array(_panels(c))
+	return out
+
+
+func _find(n: Node, cls) -> Array:
+	var out := []
+	for c in n.get_children():
+		if is_instance_of(c, cls):
+			out.append(c)
+		out.append_array(_find(c, cls))
+	return out
+
+
+func _run() -> void:
+	print("=== TENSE BREAKER TESTS ===")
+	var game: Node = root.get_node("Game")
+	_had_save = FileAccess.file_exists(game.SAVE_PATH)
+	if _had_save:
+		_backup = FileAccess.get_file_as_string(game.SAVE_PATH)
+	await frames(2)
+	_test_scripts()
+	_test_questions()
+	_test_save(game)
+	await _test_screens(game)
+	await _test_levels(game)
+	await _test_challenges(game)
+	await _test_bosses(game)
+	await _test_death(game)
+	# restore save
+	if _had_save:
+		var f := FileAccess.open(game.SAVE_PATH, FileAccess.WRITE)
+		f.store_string(_backup)
+		f.close()
+	else:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(game.SAVE_PATH))
+	print("=== RESULT: %d passed, %d failed ===" % [passes, failures])
+	paused = false
+	quit(failures)
+
+
+# ------------------------------------------------------------------ scripts
+func _test_scripts() -> void:
+	var files := _list("res://scripts", ".gd")
+	check(files.size() > 30, "found scripts")
+	for f in files:
+		var s: Script = load(f)
+		check(s != null and s.can_instantiate(), "script compiles: " + f)
+	print("scripts: %d checked" % files.size())
+
+
+func _list(dir: String, ext: String) -> Array:
+	var out := []
+	var d := DirAccess.open(dir)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if f.ends_with(ext):
+			out.append(dir + "/" + f)
+	for sub in d.get_directories():
+		out.append_array(_list(dir + "/" + sub, ext))
+	return out
+
+
+# ------------------------------------------------------------------ questions
+func _test_questions() -> void:
+	var qs: Node = root.get_node("Questions")
+	var tenses := ["present_simple", "present_progressive", "past_simple", "future_simple"]
+	var total := 0
+	for t in tenses:
+		var n := 0
+		var types := {}
+		for q in qs.by_tense.get(t, []):
+			n += 1
+			types[q["type"]] = true
+		total += n
+		check(n >= 30, "at least 30 questions for " + t + " (got %d)" % n)
+		check(types.size() >= 5, "question variety for " + t)
+		var seen := {}
+		var positions := {}
+		for i in 40:
+			var q: Dictionary = qs.get_question(t, 1, 3)
+			check(q["options"].size() == 4, "4 options")
+			check(q["options"][q["correct"]] == q["answer"], "correct index points to answer: " + q["id"])
+			positions[q["correct"]] = true
+			seen[q["id"]] = true
+		check(seen.size() >= 35, "few repeats in 40 draws for %s (%d unique)" % [t, seen.size()])
+		check(positions.size() >= 3, "answer positions are randomized")
+	var mixed: Dictionary = qs.get_question("mixed", 2, 3)
+	check(not mixed.is_empty(), "mixed question")
+	print("questions: %d total" % total)
+
+
+# ------------------------------------------------------------------ save
+func _test_save(game: Node) -> void:
+	game.new_game()
+	game.add_coins(123)
+	game.add_xp(130)
+	game.collect_shard("1-1", 1)
+	game.add_coins(52)
+	game.save_game()
+	game.data = game._default_data()
+	game.load_game()
+	check(int(game.data["coins"]) == 123 + 25 + 52, "coins persisted (level-up bonus included): %d" % int(game.data["coins"]))
+	check(int(game.data["level"]) == 2, "level persisted")
+	check(game.stage_record("1-1")["shards"][1] == true, "shard persisted")
+	check(game.has_save(), "has_save")
+	check(game.buy_upgrade("heart"), "buy heart upgrade")
+	check(game.max_hearts() == 4, "max hearts after upgrade")
+	check(not game.buy_upgrade("double_jump"), "cannot afford double jump")
+	check(game.buy_skin("crimson") == false, "cannot afford crimson skin (coins left %d)" % int(game.data["coins"]))
+	game.add_coins(1000)
+	check(game.buy_skin("crimson"), "buy crimson")
+	game.set_skin("crimson")
+	check(game.is_unlocked("shopper"), "shopper achievement")
+	check(not game.is_stage_unlocked(1), "1-2 locked initially")
+	game.complete_stage(0, 60.0, true)
+	check(game.is_stage_unlocked(1), "1-2 unlocked after 1-1")
+	print("save: ok")
+
+
+# ------------------------------------------------------------------ screens
+func _test_screens(game: Node) -> void:
+	game.new_game()
+	game.add_coins(900)
+	var scenes := ["main_menu", "world_map", "shop", "achievements", "credits", "ending"]
+	for s in scenes:
+		paused = false
+		change_scene_to_file("res://scenes/%s.tscn" % s)
+		await frames(30)
+		check(current_scene != null and current_scene.scene_file_path.ends_with(s + ".tscn"), "scene loads: " + s)
+	for story in ["intro", "world_1", "world_2", "world_3", "world_4"]:
+		game.data["pending_story"] = story
+		change_scene_to_file("res://scenes/story.tscn")
+		await frames(20)
+		check(current_scene != null and current_scene._pages.size() > 0, "story pages: " + story)
+		# advance through all pages
+		for i in 20:
+			if current_scene == null or not current_scene.scene_file_path.ends_with("story.tscn"):
+				break
+			current_scene._advance()
+			current_scene._advance()
+			await frames(2)
+		await seconds(1.2)
+		check(current_scene != null and current_scene.scene_file_path.ends_with("world_map.tscn"), "story %s leads to map" % story)
+	# shop interactions
+	change_scene_to_file("res://scenes/shop.tscn")
+	await frames(10)
+	var shop := current_scene
+	shop._switch("skin")
+	await frames(5)
+	shop._switch("up")
+	await frames(5)
+	var before := int(game.data["coins"])
+	game.buy_upgrade("magnet")
+	check(int(game.data["coins"]) == before - 200, "magnet bought")
+	shop._rebuild()
+	await frames(5)
+	# world map: switch worlds and settings
+	change_scene_to_file("res://scenes/world_map.tscn")
+	await frames(10)
+	var wm := current_scene
+	for w in [2, 3, 4, 5, 1]:
+		wm._show_world(w, false)
+		await frames(3)
+	wm._open_guide()
+	await frames(5)
+	var guides := _find(root, GrammarGuide)
+	check(guides.size() == 1, "grammar guide opens")
+	for g in guides:
+		for t in GrammarGuide.ORDER:
+			g._show(t)
+			await frames(1)
+		g._close()
+	await frames(3)
+	wm._open_settings()
+	await frames(5)
+	var sp := _find(root, SettingsPanel)
+	check(sp.size() == 1, "settings opens")
+	for p in sp:
+		p._close()
+	await frames(3)
+	print("screens: ok")
+
+
+# ------------------------------------------------------------------ levels
+func _load_stage(game: Node, i: int) -> Node:
+	game.current_stage_index = i
+	paused = false
+	change_scene_to_file("res://scenes/level.tscn")
+	await frames(3)
+	return current_scene
+
+
+func _test_levels(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	for i in game.STAGES.size():
+		var st: Dictionary = game.STAGES[i]
+		var lvl := await _load_stage(game, i)
+		check(lvl is Level, "level node for " + st["id"])
+		if not (lvl is Level):
+			continue
+		await seconds(1.0)
+		check(lvl.player != null, "player exists " + st["id"])
+		if st["boss"]:
+			check(lvl.boss != null, "boss spawned " + st["id"])
+			continue
+		check(lvl.player.is_on_floor(), "player lands on floor " + st["id"])
+		var x0: float = lvl.player.global_position.x
+		Input.action_press("move_right")
+		await seconds(0.6)
+		Input.action_release("move_right")
+		check(lvl.player.global_position.x > x0 + 30, "player runs right " + st["id"])
+		Input.action_press("jump")
+		await frames(3)
+		Input.action_release("jump")
+		await frames(10)
+		check(not lvl.player.is_on_floor(), "player jumps " + st["id"])
+		check(lvl.shard_total == 3, "3 shards in " + st["id"])
+		# complete
+		lvl.complete_stage()
+		await seconds(2.5)
+		check(_find(root, StageOverlay).size() == 1, "clear overlay " + st["id"])
+		check(game.is_stage_done(i), "stage recorded done " + st["id"])
+	# tense card on first visit
+	game.data["worlds_seen"] = []
+	var l2 := await _load_stage(game, 0)
+	await seconds(1.0)
+	var cards := _find(root, TenseCard)
+	check(cards.size() == 1, "tense card on first visit")
+	check(paused, "game paused under tense card")
+	for c in cards:
+		c._close()
+	await frames(5)
+	check(not paused, "unpaused after card")
+	# pause menu
+	l2.open_pause()
+	await frames(5)
+	check(_find(root, PauseMenu).size() == 1, "pause menu opens")
+	for p in _find(root, PauseMenu):
+		p._on_resume()
+	await frames(5)
+	check(not paused, "resume unpauses")
+	print("levels: ok")
+
+
+# ------------------------------------------------------------------ challenges
+func _test_challenges(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	var gates_tested := 0
+	var bridges_tested := 0
+	var chests_tested := 0
+	var scrolls_tested := 0
+	var guardians_tested := 0
+	for i in game.STAGES.size():
+		if game.STAGES[i]["boss"]:
+			continue
+		var lvl := await _load_stage(game, i)
+		await seconds(0.5)
+		for g in _find(lvl, GrammarGate):
+			answer_mode = "wrong"
+			lvl.gate_challenge(g)
+			await seconds(2.0)
+			check(not g.opened, "gate stays closed on wrong answer")
+			answer_mode = "correct"
+			lvl.gate_challenge(g)
+			await seconds(2.5)
+			check(g.opened, "gate opens on right answer")
+			gates_tested += 1
+		for s in _find(lvl, BridgeSwitch):
+			lvl.bridge_challenge(s)
+			await seconds(2.5)
+			check(s.used, "bridge switch used")
+			bridges_tested += 1
+		for c in _find(lvl, QuestionChest):
+			var coins := int(game.data["coins"])
+			lvl.chest_challenge(c)
+			await seconds(2.5)
+			check(c.opened and int(game.data["coins"]) >= coins + 15, "chest pays out")
+			chests_tested += 1
+		for s in _find(lvl, GoldenScroll):
+			s.touched(lvl.player)
+			await seconds(10.0)
+			check(not lvl.busy, "scroll challenge finishes")
+			scrolls_tested += 1
+		for e in _find(lvl, Enemy):
+			if e.kind == "guardian":
+				lvl.player.invuln = 0.0
+				lvl.guardian_challenge(e)
+				await seconds(2.5)
+				check(not is_instance_valid(e) or not e.alive, "guardian defeated")
+				guardians_tested += 1
+				break
+	check(gates_tested > 3, "gates tested %d" % gates_tested)
+	check(bridges_tested > 0, "bridges tested %d" % bridges_tested)
+	check(chests_tested > 0, "chests tested %d" % chests_tested)
+	check(scrolls_tested > 0, "scrolls tested %d" % scrolls_tested)
+	check(guardians_tested > 0, "guardians tested %d" % guardians_tested)
+	print("challenges: gates %d bridges %d chests %d scrolls %d guardians %d" % [gates_tested, bridges_tested, chests_tested, scrolls_tested, guardians_tested])
+
+
+# ------------------------------------------------------------------ bosses
+func _test_bosses(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	answer_mode = "correct"
+	Engine.time_scale = 2.0
+	for i in game.STAGES.size():
+		if not game.STAGES[i]["boss"]:
+			continue
+		var lvl := await _load_stage(game, i)
+		await seconds(5.0)
+		var boss: Node = lvl.boss
+		check(boss != null and boss._running, "boss running " + game.STAGES[i]["id"])
+		var guard := 0
+		while is_instance_valid(boss) and not boss.defeated and guard < 120:
+			guard += 1
+			lvl.lives = 9
+			lvl.player.hp = lvl.player.max_hp
+			var crystals := get_nodes_in_group("boss_crystal")
+			if crystals.size() > 0 and not lvl.busy:
+				lvl.boss_crystal_touched(crystals[0])
+			await seconds(0.5)
+		check(is_instance_valid(boss) and boss.defeated, "boss defeated " + game.STAGES[i]["id"] + " after %d steps" % guard)
+		await seconds(6.0)
+		check(_find(root, StageOverlay).size() == 1, "boss clear overlay " + game.STAGES[i]["id"])
+		check(game.is_stage_done(i), "boss stage done")
+	Engine.time_scale = 1.0
+	check(game.data["game_completed"], "game completed flag")
+	check(game.skin_unlocked("shadow"), "shadow skin unlocked")
+	print("bosses: ok")
+
+
+# ------------------------------------------------------------------ death
+func _test_death(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	var lvl := await _load_stage(game, 0)
+	await seconds(0.5)
+	var lives0: int = lvl.lives
+	lvl.player.invuln = 0.0
+	for k in 3:
+		lvl.player.invuln = 0.0
+		lvl.player.hurt(lvl.player.global_position.x - 10)
+		await frames(2)
+	check(lvl.player.dead, "player dies after 3 hits")
+	await seconds(2.0)
+	check(lvl.lives == lives0 - 1, "life lost")
+	check(not lvl.player.dead, "player respawned")
+	lvl.lives = 1
+	lvl.player.invuln = 0.0
+	for k in 3:
+		lvl.player.invuln = 0.0
+		lvl.player.hurt(lvl.player.global_position.x - 10)
+		await frames(2)
+	await seconds(2.0)
+	check(_find(root, StageOverlay).size() == 1, "game over overlay")
+	print("death: ok")
