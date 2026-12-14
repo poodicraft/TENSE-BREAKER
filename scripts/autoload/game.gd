@@ -477,6 +477,17 @@ func unlock(id: String) -> void:
 	save_game()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F11:
+		set_setting("fullscreen", not bool(setting("fullscreen")))
+		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and data.get("started", false):
+		save_game()
+
+
 func _process(delta: float) -> void:
 	if data.get("started", false) and not get_tree().paused:
 		data["stats"]["play_time"] = float(data["stats"]["play_time"]) + delta

@@ -55,7 +55,7 @@ func _ready() -> void:
 		grid.add_child(pct)
 		if _first == null:
 			_first = s
-	for pair in [["Fullscreen", "fullscreen"], ["Screen Shake", "shake"], ["Relaxed Timers (+50% time)", "relaxed_timer"]]:
+	for pair in [["Fullscreen (F11)", "fullscreen"], ["Screen Shake", "shake"], ["Relaxed Timers (+50% time)", "relaxed_timer"]]:
 		var cb := CheckButton.new()
 		cb.text = pair[0]
 		cb.button_pressed = bool(Game.setting(pair[1]))

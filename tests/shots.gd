@@ -132,4 +132,41 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "portal":
+		game.current_stage_index = 0
+		await scene("res://scenes/level.tscn")
+		var lvl: Node = get_tree().current_scene
+		await wait(1.0)
+		for n in lvl.entities.get_children():
+			if n is ExitPortal:
+				print("portal at ", n.global_position)
+				lvl.player.global_position = n.global_position + Vector2(-90, -2)
+				lvl.player.camera.reset_smoothing()
+		await wait(0.8)
+		await shot("portal")
+	if what == "entities":
+		var targets := {"1-2": ["ExitPortal", "Checkpoint", "QuestionChest", "GoldenScroll", "BridgeSwitch", "GrammarGate", "Spring"],
+			"2-1": ["Laser", "MovingPlatform", "Enemy"], "3-1": ["CrumbleBlock", "Enemy"], "4-1": ["Enemy", "GrammarGate"]}
+		for sid in targets:
+			game.current_stage_index = game.stage_index(sid)
+			await scene("res://scenes/level.tscn")
+			var lvl: Node = get_tree().current_scene
+			await wait(1.0)
+			for cls_name in targets[sid]:
+				var found: Node = null
+				for n in lvl.entities.get_children():
+					var sc: Script = n.get_script()
+					if sc and sc.get_global_name() == cls_name:
+						if cls_name == "Enemy" and n.kind != "guardian":
+							continue
+						found = n
+						break
+				if found == null:
+					print("no ", cls_name)
+					continue
+				lvl.player.global_position = found.global_position + Vector2(-40, -4)
+				lvl.player.velocity = Vector2.ZERO
+				lvl.player.camera.reset_smoothing()
+				await wait(0.6)
+				await shot("ent_%s_%s" % [sid, cls_name])
 	get_tree().quit()
