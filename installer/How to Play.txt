@@ -1,0 +1,32 @@
+TENSE BREAKER v1.1 - A Grammar Adventure Through Time
+======================================================
+
+Start: use the Tense Breaker icon on your desktop or in the Start menu
+(or double-click TenseBreaker.exe).
+
+Controls
+  Move ................ A / D or Left / Right arrows
+  Jump ................ Space, W or Up (hold for a higher jump)
+  Drop down ........... Down + Jump (on thin platforms)
+  Interact ............ E (gates, crystals, chests)
+  Answer questions .... 1, 2, 3, 4 or click
+  Hint token .......... H
+  Pause ............... Esc
+  Fullscreen .......... F11
+
+Goal
+  Travel through four worlds of time and fix the broken tenses:
+    World 1  The Daily World    - Present Simple
+    World 2  The Now Zone       - Present Progressive
+    World 3  The Lost Kingdom   - Past Simple
+    World 4  Tomorrow's World   - Future Simple
+    Final    The Timeline Core  - all four tenses vs. PARADOX
+
+  Answer grammar challenges to open gates, build bridges and beat guardians.
+  Some challenges are real Wh- and Yes / No questions: fill the gap,
+  pick the question that fits an answer, or put the words in order.
+  In boss fights, touch the glowing Grammar Crystal and answer correctly to
+  hit the boss. Find 3 Time Shards in every stage, collect coins and spend
+  them in the shop on upgrades and skins.
+
+Your progress is saved automatically.

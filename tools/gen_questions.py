@@ -160,6 +160,35 @@ PS = [
      'My grandparents = they, so no -s: they live.'),
     ('question', 3, 'Why ___ she always smile?', 'does', ['do', 'is', 'are'],
      'She -> does + base verb: Why does she smile?'),
+    # --- Wh- and Yes/No questions ---
+    ('wh_question', 1, '___ do you live?\nIn a small flat near the park.', 'Where', ['When', 'Who', 'How many'],
+     'The answer is a place, so we ask with Where.'),
+    ('wh_question', 2, 'What ___ your dad do?\nHe is a bus driver.', 'does', ['do', 'is', 'are'],
+     'Your dad = he, so the question uses does: What does he do?'),
+    ('wh_question', 2, 'How often do you ___ your teeth?\nTwice a day.', 'brush', ['brushes', 'brushing', 'brushed'],
+     'After do / does in a question we use the base verb: do you brush.'),
+    ('wh_question', 3, '___ does the museum open?\nAt nine o\'clock.', 'What time', ['How much', 'Where', 'Who'],
+     'The answer is a time on the clock, so we ask What time.'),
+    ('yn_question', 1, 'Do you have a pet?\nYes, I ___.', 'do', ['does', 'am', 'did'],
+     'Short answers repeat the helper verb: Do you...? Yes, I do.'),
+    ('yn_question', 2, 'Does your little brother ___ to music?\nNo, he doesn\'t.', 'listen', ['listens', 'listening', 'listened'],
+     'Does already has the -s, so the main verb stays in the base form: does he listen.'),
+    ('yn_question', 2, 'Does this bus go to the city centre?\nNo, it ___.', "doesn't", ["don't", "isn't", "didn't"],
+     "Does...? is answered with does / doesn't: No, it doesn't."),
+    ('yn_question', 3, '___ your cousins live in London?\nYes, they do.', 'Do', ['Does', 'Are', 'Is'],
+     'Your cousins = they, so the question starts with Do.'),
+    ('ask', 2, 'I usually get up at seven.', 'What time do you usually get up?',
+     ['What time are you usually getting up?', 'What time did you usually get up?', 'What time will you usually get up?'],
+     'Usually = a habit, so we use the Present Simple: do you get up?'),
+    ('ask', 3, 'Yes, she does. She loves spicy food.', 'Does your mum like spicy food?',
+     ['Is your mum liking spicy food?', 'Did your mum like spicy food?', 'Will your mum like spicy food?'],
+     'The short answer is "Yes, she does", so the question starts with Does.'),
+    ('order', 2, 'you / do / where / play / tennis', 'Where do you play tennis?',
+     ['Where you do play tennis?', 'Do where you play tennis?', 'Where do play you tennis?'],
+     'Wh- word + do / does + subject + verb: Where do you play...?'),
+    ('order', 3, 'brother / does / your / speak / English', 'Does your brother speak English?',
+     ['Your brother does speak English?', 'Does speak your brother English?', 'Does your brother English speak?'],
+     'Does + subject + base verb + the rest: Does your brother speak English?'),
 ]
 
 PP = [
@@ -250,6 +279,35 @@ PP = [
      'For actions happening now we ask with are + verb-ing.'),
     ('complete', 3, "It's 8 p.m. My family ___ dinner right now.", 'is having', ['has having', 'having', 'are have'],
      'My family (it) -> is having.'),
+    # --- Wh- and Yes/No questions ---
+    ('wh_question', 1, 'What are you ___ right now?\nA comic about superheroes.', 'reading', ['read', 'reads', 'to read'],
+     'am / is / are + verb-ing: What are you reading?'),
+    ('wh_question', 2, '___ is your sister crying?\nBecause she lost her phone.', 'Why', ['Where', 'What', 'How many'],
+     'The answer starts with Because, so we ask Why.'),
+    ('wh_question', 2, 'Where ___ the children playing?\nIn the garden.', 'are', ['is', 'do', 'does'],
+     'The children = they, so: Where are they playing?'),
+    ('wh_question', 3, 'Who ___ Dad talking to on the phone?\nTo Grandma.', 'is', ['are', 'does', 'do'],
+     'Dad = he, so: Who is he talking to?'),
+    ('yn_question', 1, 'Are you watching the match?\nYes, I ___.', 'am', ['do', 'is', 'are'],
+     'Are you...? is answered with I am: Yes, I am.'),
+    ('yn_question', 2, 'Is your mum ___ dinner now?\nNo, she\'s at work.', 'cooking', ['cook', 'cooks', 'cooked'],
+     'Is + subject + verb-ing: Is your mum cooking?'),
+    ('yn_question', 2, 'Are the boys swimming in the lake?\nNo, they ___.', "aren't", ["don't", "isn't", "didn't"],
+     "The boys = they, so the short answer is No, they aren't."),
+    ('yn_question', 3, '___ Lily and Ben studying for the test?\nYes, they are.', 'Are', ['Is', 'Do', 'Does'],
+     'Lily and Ben = they, so the question starts with Are.'),
+    ('ask', 2, "I'm making a cake for Mum.", 'What are you making?',
+     ['What do you make?', 'What did you make?', 'What will you make?'],
+     "I'm making = right now, so we ask with are you + verb-ing."),
+    ('ask', 3, "No, he isn't. He's sleeping.", 'Is your brother playing computer games?',
+     ['Does your brother play computer games?', 'Did your brother play computer games?', 'Will your brother play computer games?'],
+     "The short answer is \"No, he isn't\", so the question starts with Is."),
+    ('order', 2, 'are / what / wearing / you', 'What are you wearing?',
+     ['What you are wearing?', 'Are what you wearing?', 'What wearing are you?'],
+     'Wh- word + am / is / are + subject + verb-ing.'),
+    ('order', 3, 'the baby / sleeping / is / now', 'Is the baby sleeping now?',
+     ['The baby is sleeping now?', 'Is sleeping the baby now?', 'Sleeping is the baby now?'],
+     'Is + subject + verb-ing: Is the baby sleeping now?'),
 ]
 
 PAST = [
@@ -340,6 +398,35 @@ PAST = [
      'See is irregular: see -> saw.'),
     ('question', 3, '___ the students pass the exam last week?', 'Did', ['Do', 'Were', 'Does'],
      'Last week -> Did + subject + base verb.'),
+    # --- Wh- and Yes/No questions ---
+    ('wh_question', 1, '___ did you meet at the party?\nMy new neighbour, Sara.', 'Who', ['Where', 'When', 'How'],
+     'The answer is a person, so we ask Who.'),
+    ('wh_question', 2, 'Where did you ___ your keys?\nOn the kitchen table.', 'find', ['found', 'finding', 'finds'],
+     'After did we use the base verb: Where did you find...?'),
+    ('wh_question', 2, 'How ___ your trip to Spain?\nIt was amazing!', 'was', ['were', 'did', 'is'],
+     'Your trip = it, and it is in the past: How was your trip?'),
+    ('wh_question', 3, 'Why ___ you late for school this morning?\nI missed the bus.', 'were', ['did', 'was', 'are'],
+     'late is not a verb, so we use be: you -> were. Why were you late?'),
+    ('yn_question', 1, 'Did you enjoy the film?\nYes, I ___.', 'did', ['do', 'was', 'enjoyed'],
+     'Did you...? is answered with did: Yes, I did.'),
+    ('yn_question', 2, 'Did Tom ___ the bus this morning?\nNo, he walked.', 'take', ['took', 'takes', 'taking'],
+     'After did we use the base verb: Did Tom take...? (not took)'),
+    ('yn_question', 2, 'Was the test difficult?\nNo, it ___.', "wasn't", ["didn't", "isn't", "weren't"],
+     "Was...? is answered with was / wasn't: No, it wasn't."),
+    ('yn_question', 3, '___ your parents at home yesterday evening?\nNo, they were at the cinema.', 'Were', ['Was', 'Did', 'Are'],
+     'Your parents = they and at home has no verb, so: Were they at home?'),
+    ('ask', 2, 'We went to the beach.', 'Where did you go last weekend?',
+     ['Where do you go last weekend?', 'Where are you going last weekend?', 'Where did you went last weekend?'],
+     'Last weekend is finished: Where did you go? (did + base verb)'),
+    ('ask', 3, "No, I didn't. I left it at home.", 'Did you bring your homework?',
+     ['Do you bring your homework?', 'Were you bring your homework?', 'Will you bring your homework?'],
+     "The short answer is \"No, I didn't\", so the question starts with Did."),
+    ('order', 2, 'did / you / what / eat / for lunch', 'What did you eat for lunch?',
+     ['What you did eat for lunch?', 'Did what you eat for lunch?', 'What did eat you for lunch?'],
+     'Wh- word + did + subject + base verb.'),
+    ('order', 3, 'she / did / the / win / race', 'Did she win the race?',
+     ['She did win the race?', 'Did win she the race?', 'Did she the race win?'],
+     'Did + subject + base verb + the rest: Did she win the race?'),
 ]
 
 FUT = [
@@ -430,6 +517,35 @@ FUT = [
      'Will + subject + base verb (no "to").'),
     ('negative', 3, 'They ___ finish the project today; they need more time.', "won't",
      ["don't will", "willn't", "aren't"], "won't + base verb."),
+    # --- Wh- and Yes/No questions ---
+    ('wh_question', 1, '___ will you invite to your party?\nAll my classmates.', 'Who', ['Where', 'When', 'How much'],
+     'The answer is people, so we ask Who.'),
+    ('wh_question', 2, 'What will you ___ your mum for her birthday?\nSome flowers.', 'give', ['gives', 'giving', 'gave'],
+     'will + base verb: What will you give...?'),
+    ('wh_question', 2, 'Where ___ we meet tomorrow?\nOutside the cinema.', 'will', ['did', 'are', 'were'],
+     'Tomorrow = future: Where will we meet?'),
+    ('wh_question', 3, 'How long will the journey ___?\nAbout three hours.', 'take', ['takes', 'taking', 'took'],
+     'will + base verb, even with it: will take.'),
+    ('yn_question', 1, 'Will you help me with my homework?\nYes, I ___.', 'will', ['do', 'am', 'help'],
+     'Will you...? is answered with will: Yes, I will.'),
+    ('yn_question', 2, 'Will it ___ cold tomorrow?\nYes, so wear a jacket.', 'be', ['is', 'being', 'was'],
+     'will + be: Will it be cold?'),
+    ('yn_question', 2, 'Will your friends come to the concert?\nNo, they ___.', "won't", ["don't", "aren't", "didn't"],
+     "Will...? is answered with will / won't: No, they won't."),
+    ('yn_question', 3, '___ Grandpa visit us next summer?\nYes, he will.', 'Will', ['Does', 'Did', 'Is'],
+     'The short answer is "Yes, he will", so the question starts with Will.'),
+    ('ask', 2, "I'll be a vet when I grow up.", 'What will you be when you grow up?',
+     ['What are you when you grow up?', 'What were you when you grew up?', 'What will you are when you grow up?'],
+     'The future: What will you be...?'),
+    ('ask', 3, 'Yes, I will. I promise!', 'Will you call me tonight?',
+     ['Do you call me tonight?', 'Did you call me tonight?', 'Are you call me tonight?'],
+     'The short answer is "Yes, I will", so the question starts with Will.'),
+    ('order', 2, 'will / what / do / you / on Saturday', 'What will you do on Saturday?',
+     ['What you will do on Saturday?', 'Will what you do on Saturday?', 'What will do you on Saturday?'],
+     'Wh- word + will + subject + base verb.'),
+    ('order', 3, 'the / will / train / be / late', 'Will the train be late?',
+     ['The train will be late?', 'Will be the train late?', 'Will the train late be?'],
+     'Will + subject + base verb + the rest: Will the train be late?'),
 ]
 
 TYPE_LABELS = {
@@ -439,6 +555,10 @@ TYPE_LABELS = {
     'question': 'Complete the question',
     'fix': 'Fix the mistake',
     'choose': 'Choose the right answer',
+    'wh_question': 'Wh- question: fill the gap',
+    'yn_question': 'Yes / No question: fill the gap',
+    'ask': 'Which question fits the answer?',
+    'order': 'Put the question in order',
 }
 
 
@@ -453,7 +573,11 @@ def main():
             opts = [ans] + wrong
             assert len(set(o.lower() for o in opts)) == 4, ('duplicate option', prompt, opts)
             assert prompt not in seen, ('duplicate prompt', prompt)
-            if typ != 'fix' and typ != 'choose':
+            if typ in ('wh_question', 'yn_question'):
+                assert '\n' in prompt, ('answer line missing', prompt)
+            if typ in ('ask', 'order'):
+                assert all(o.endswith('?') for o in opts), ('options must be questions', prompt)
+            if typ not in ('fix', 'choose', 'ask', 'order'):
                 assert '___' in prompt, ('blank missing', prompt)
             seen.add(prompt)
             out['questions'].append({

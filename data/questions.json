@@ -63,7 +63,11 @@
   "negative": "Make it negative",
   "question": "Complete the question",
   "fix": "Fix the mistake",
-  "choose": "Choose the right answer"
+  "choose": "Choose the right answer",
+  "wh_question": "Wh- question: fill the gap",
+  "yn_question": "Yes / No question: fill the gap",
+  "ask": "Which question fits the answer?",
+  "order": "Put the question in order"
  },
  "questions": [
   {
@@ -627,6 +631,174 @@
    "explain": "She -> does + base verb: Why does she smile?"
   },
   {
+   "id": "prsi_40",
+   "tense": "present_simple",
+   "type": "wh_question",
+   "difficulty": 1,
+   "prompt": "___ do you live?\nIn a small flat near the park.",
+   "answer": "Where",
+   "wrong": [
+    "When",
+    "Who",
+    "How many"
+   ],
+   "explain": "The answer is a place, so we ask with Where."
+  },
+  {
+   "id": "prsi_41",
+   "tense": "present_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "What ___ your dad do?\nHe is a bus driver.",
+   "answer": "does",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "Your dad = he, so the question uses does: What does he do?"
+  },
+  {
+   "id": "prsi_42",
+   "tense": "present_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "How often do you ___ your teeth?\nTwice a day.",
+   "answer": "brush",
+   "wrong": [
+    "brushes",
+    "brushing",
+    "brushed"
+   ],
+   "explain": "After do / does in a question we use the base verb: do you brush."
+  },
+  {
+   "id": "prsi_43",
+   "tense": "present_simple",
+   "type": "wh_question",
+   "difficulty": 3,
+   "prompt": "___ does the museum open?\nAt nine o'clock.",
+   "answer": "What time",
+   "wrong": [
+    "How much",
+    "Where",
+    "Who"
+   ],
+   "explain": "The answer is a time on the clock, so we ask What time."
+  },
+  {
+   "id": "prsi_44",
+   "tense": "present_simple",
+   "type": "yn_question",
+   "difficulty": 1,
+   "prompt": "Do you have a pet?\nYes, I ___.",
+   "answer": "do",
+   "wrong": [
+    "does",
+    "am",
+    "did"
+   ],
+   "explain": "Short answers repeat the helper verb: Do you...? Yes, I do."
+  },
+  {
+   "id": "prsi_45",
+   "tense": "present_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Does your little brother ___ to music?\nNo, he doesn't.",
+   "answer": "listen",
+   "wrong": [
+    "listens",
+    "listening",
+    "listened"
+   ],
+   "explain": "Does already has the -s, so the main verb stays in the base form: does he listen."
+  },
+  {
+   "id": "prsi_46",
+   "tense": "present_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Does this bus go to the city centre?\nNo, it ___.",
+   "answer": "doesn't",
+   "wrong": [
+    "don't",
+    "isn't",
+    "didn't"
+   ],
+   "explain": "Does...? is answered with does / doesn't: No, it doesn't."
+  },
+  {
+   "id": "prsi_47",
+   "tense": "present_simple",
+   "type": "yn_question",
+   "difficulty": 3,
+   "prompt": "___ your cousins live in London?\nYes, they do.",
+   "answer": "Do",
+   "wrong": [
+    "Does",
+    "Are",
+    "Is"
+   ],
+   "explain": "Your cousins = they, so the question starts with Do."
+  },
+  {
+   "id": "prsi_48",
+   "tense": "present_simple",
+   "type": "ask",
+   "difficulty": 2,
+   "prompt": "I usually get up at seven.",
+   "answer": "What time do you usually get up?",
+   "wrong": [
+    "What time are you usually getting up?",
+    "What time did you usually get up?",
+    "What time will you usually get up?"
+   ],
+   "explain": "Usually = a habit, so we use the Present Simple: do you get up?"
+  },
+  {
+   "id": "prsi_49",
+   "tense": "present_simple",
+   "type": "ask",
+   "difficulty": 3,
+   "prompt": "Yes, she does. She loves spicy food.",
+   "answer": "Does your mum like spicy food?",
+   "wrong": [
+    "Is your mum liking spicy food?",
+    "Did your mum like spicy food?",
+    "Will your mum like spicy food?"
+   ],
+   "explain": "The short answer is \"Yes, she does\", so the question starts with Does."
+  },
+  {
+   "id": "prsi_50",
+   "tense": "present_simple",
+   "type": "order",
+   "difficulty": 2,
+   "prompt": "you / do / where / play / tennis",
+   "answer": "Where do you play tennis?",
+   "wrong": [
+    "Where you do play tennis?",
+    "Do where you play tennis?",
+    "Where do play you tennis?"
+   ],
+   "explain": "Wh- word + do / does + subject + verb: Where do you play...?"
+  },
+  {
+   "id": "prsi_51",
+   "tense": "present_simple",
+   "type": "order",
+   "difficulty": 3,
+   "prompt": "brother / does / your / speak / English",
+   "answer": "Does your brother speak English?",
+   "wrong": [
+    "Your brother does speak English?",
+    "Does speak your brother English?",
+    "Does your brother English speak?"
+   ],
+   "explain": "Does + subject + base verb + the rest: Does your brother speak English?"
+  },
+  {
    "id": "prpr_00",
    "tense": "present_progressive",
    "type": "complete",
@@ -1185,6 +1357,174 @@
     "are have"
    ],
    "explain": "My family (it) -> is having."
+  },
+  {
+   "id": "prpr_40",
+   "tense": "present_progressive",
+   "type": "wh_question",
+   "difficulty": 1,
+   "prompt": "What are you ___ right now?\nA comic about superheroes.",
+   "answer": "reading",
+   "wrong": [
+    "read",
+    "reads",
+    "to read"
+   ],
+   "explain": "am / is / are + verb-ing: What are you reading?"
+  },
+  {
+   "id": "prpr_41",
+   "tense": "present_progressive",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "___ is your sister crying?\nBecause she lost her phone.",
+   "answer": "Why",
+   "wrong": [
+    "Where",
+    "What",
+    "How many"
+   ],
+   "explain": "The answer starts with Because, so we ask Why."
+  },
+  {
+   "id": "prpr_42",
+   "tense": "present_progressive",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "Where ___ the children playing?\nIn the garden.",
+   "answer": "are",
+   "wrong": [
+    "is",
+    "do",
+    "does"
+   ],
+   "explain": "The children = they, so: Where are they playing?"
+  },
+  {
+   "id": "prpr_43",
+   "tense": "present_progressive",
+   "type": "wh_question",
+   "difficulty": 3,
+   "prompt": "Who ___ Dad talking to on the phone?\nTo Grandma.",
+   "answer": "is",
+   "wrong": [
+    "are",
+    "does",
+    "do"
+   ],
+   "explain": "Dad = he, so: Who is he talking to?"
+  },
+  {
+   "id": "prpr_44",
+   "tense": "present_progressive",
+   "type": "yn_question",
+   "difficulty": 1,
+   "prompt": "Are you watching the match?\nYes, I ___.",
+   "answer": "am",
+   "wrong": [
+    "do",
+    "is",
+    "are"
+   ],
+   "explain": "Are you...? is answered with I am: Yes, I am."
+  },
+  {
+   "id": "prpr_45",
+   "tense": "present_progressive",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Is your mum ___ dinner now?\nNo, she's at work.",
+   "answer": "cooking",
+   "wrong": [
+    "cook",
+    "cooks",
+    "cooked"
+   ],
+   "explain": "Is + subject + verb-ing: Is your mum cooking?"
+  },
+  {
+   "id": "prpr_46",
+   "tense": "present_progressive",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Are the boys swimming in the lake?\nNo, they ___.",
+   "answer": "aren't",
+   "wrong": [
+    "don't",
+    "isn't",
+    "didn't"
+   ],
+   "explain": "The boys = they, so the short answer is No, they aren't."
+  },
+  {
+   "id": "prpr_47",
+   "tense": "present_progressive",
+   "type": "yn_question",
+   "difficulty": 3,
+   "prompt": "___ Lily and Ben studying for the test?\nYes, they are.",
+   "answer": "Are",
+   "wrong": [
+    "Is",
+    "Do",
+    "Does"
+   ],
+   "explain": "Lily and Ben = they, so the question starts with Are."
+  },
+  {
+   "id": "prpr_48",
+   "tense": "present_progressive",
+   "type": "ask",
+   "difficulty": 2,
+   "prompt": "I'm making a cake for Mum.",
+   "answer": "What are you making?",
+   "wrong": [
+    "What do you make?",
+    "What did you make?",
+    "What will you make?"
+   ],
+   "explain": "I'm making = right now, so we ask with are you + verb-ing."
+  },
+  {
+   "id": "prpr_49",
+   "tense": "present_progressive",
+   "type": "ask",
+   "difficulty": 3,
+   "prompt": "No, he isn't. He's sleeping.",
+   "answer": "Is your brother playing computer games?",
+   "wrong": [
+    "Does your brother play computer games?",
+    "Did your brother play computer games?",
+    "Will your brother play computer games?"
+   ],
+   "explain": "The short answer is \"No, he isn't\", so the question starts with Is."
+  },
+  {
+   "id": "prpr_50",
+   "tense": "present_progressive",
+   "type": "order",
+   "difficulty": 2,
+   "prompt": "are / what / wearing / you",
+   "answer": "What are you wearing?",
+   "wrong": [
+    "What you are wearing?",
+    "Are what you wearing?",
+    "What wearing are you?"
+   ],
+   "explain": "Wh- word + am / is / are + subject + verb-ing."
+  },
+  {
+   "id": "prpr_51",
+   "tense": "present_progressive",
+   "type": "order",
+   "difficulty": 3,
+   "prompt": "the baby / sleeping / is / now",
+   "answer": "Is the baby sleeping now?",
+   "wrong": [
+    "The baby is sleeping now?",
+    "Is sleeping the baby now?",
+    "Sleeping is the baby now?"
+   ],
+   "explain": "Is + subject + verb-ing: Is the baby sleeping now?"
   },
   {
    "id": "pasi_00",
@@ -1747,6 +2087,174 @@
    "explain": "Last week -> Did + subject + base verb."
   },
   {
+   "id": "pasi_40",
+   "tense": "past_simple",
+   "type": "wh_question",
+   "difficulty": 1,
+   "prompt": "___ did you meet at the party?\nMy new neighbour, Sara.",
+   "answer": "Who",
+   "wrong": [
+    "Where",
+    "When",
+    "How"
+   ],
+   "explain": "The answer is a person, so we ask Who."
+  },
+  {
+   "id": "pasi_41",
+   "tense": "past_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "Where did you ___ your keys?\nOn the kitchen table.",
+   "answer": "find",
+   "wrong": [
+    "found",
+    "finding",
+    "finds"
+   ],
+   "explain": "After did we use the base verb: Where did you find...?"
+  },
+  {
+   "id": "pasi_42",
+   "tense": "past_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "How ___ your trip to Spain?\nIt was amazing!",
+   "answer": "was",
+   "wrong": [
+    "were",
+    "did",
+    "is"
+   ],
+   "explain": "Your trip = it, and it is in the past: How was your trip?"
+  },
+  {
+   "id": "pasi_43",
+   "tense": "past_simple",
+   "type": "wh_question",
+   "difficulty": 3,
+   "prompt": "Why ___ you late for school this morning?\nI missed the bus.",
+   "answer": "were",
+   "wrong": [
+    "did",
+    "was",
+    "are"
+   ],
+   "explain": "late is not a verb, so we use be: you -> were. Why were you late?"
+  },
+  {
+   "id": "pasi_44",
+   "tense": "past_simple",
+   "type": "yn_question",
+   "difficulty": 1,
+   "prompt": "Did you enjoy the film?\nYes, I ___.",
+   "answer": "did",
+   "wrong": [
+    "do",
+    "was",
+    "enjoyed"
+   ],
+   "explain": "Did you...? is answered with did: Yes, I did."
+  },
+  {
+   "id": "pasi_45",
+   "tense": "past_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Did Tom ___ the bus this morning?\nNo, he walked.",
+   "answer": "take",
+   "wrong": [
+    "took",
+    "takes",
+    "taking"
+   ],
+   "explain": "After did we use the base verb: Did Tom take...? (not took)"
+  },
+  {
+   "id": "pasi_46",
+   "tense": "past_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Was the test difficult?\nNo, it ___.",
+   "answer": "wasn't",
+   "wrong": [
+    "didn't",
+    "isn't",
+    "weren't"
+   ],
+   "explain": "Was...? is answered with was / wasn't: No, it wasn't."
+  },
+  {
+   "id": "pasi_47",
+   "tense": "past_simple",
+   "type": "yn_question",
+   "difficulty": 3,
+   "prompt": "___ your parents at home yesterday evening?\nNo, they were at the cinema.",
+   "answer": "Were",
+   "wrong": [
+    "Was",
+    "Did",
+    "Are"
+   ],
+   "explain": "Your parents = they and at home has no verb, so: Were they at home?"
+  },
+  {
+   "id": "pasi_48",
+   "tense": "past_simple",
+   "type": "ask",
+   "difficulty": 2,
+   "prompt": "We went to the beach.",
+   "answer": "Where did you go last weekend?",
+   "wrong": [
+    "Where do you go last weekend?",
+    "Where are you going last weekend?",
+    "Where did you went last weekend?"
+   ],
+   "explain": "Last weekend is finished: Where did you go? (did + base verb)"
+  },
+  {
+   "id": "pasi_49",
+   "tense": "past_simple",
+   "type": "ask",
+   "difficulty": 3,
+   "prompt": "No, I didn't. I left it at home.",
+   "answer": "Did you bring your homework?",
+   "wrong": [
+    "Do you bring your homework?",
+    "Were you bring your homework?",
+    "Will you bring your homework?"
+   ],
+   "explain": "The short answer is \"No, I didn't\", so the question starts with Did."
+  },
+  {
+   "id": "pasi_50",
+   "tense": "past_simple",
+   "type": "order",
+   "difficulty": 2,
+   "prompt": "did / you / what / eat / for lunch",
+   "answer": "What did you eat for lunch?",
+   "wrong": [
+    "What you did eat for lunch?",
+    "Did what you eat for lunch?",
+    "What did eat you for lunch?"
+   ],
+   "explain": "Wh- word + did + subject + base verb."
+  },
+  {
+   "id": "pasi_51",
+   "tense": "past_simple",
+   "type": "order",
+   "difficulty": 3,
+   "prompt": "she / did / the / win / race",
+   "answer": "Did she win the race?",
+   "wrong": [
+    "She did win the race?",
+    "Did win she the race?",
+    "Did she the race win?"
+   ],
+   "explain": "Did + subject + base verb + the rest: Did she win the race?"
+  },
+  {
    "id": "fusi_00",
    "tense": "future_simple",
    "type": "complete",
@@ -2305,6 +2813,174 @@
     "aren't"
    ],
    "explain": "won't + base verb."
+  },
+  {
+   "id": "fusi_40",
+   "tense": "future_simple",
+   "type": "wh_question",
+   "difficulty": 1,
+   "prompt": "___ will you invite to your party?\nAll my classmates.",
+   "answer": "Who",
+   "wrong": [
+    "Where",
+    "When",
+    "How much"
+   ],
+   "explain": "The answer is people, so we ask Who."
+  },
+  {
+   "id": "fusi_41",
+   "tense": "future_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "What will you ___ your mum for her birthday?\nSome flowers.",
+   "answer": "give",
+   "wrong": [
+    "gives",
+    "giving",
+    "gave"
+   ],
+   "explain": "will + base verb: What will you give...?"
+  },
+  {
+   "id": "fusi_42",
+   "tense": "future_simple",
+   "type": "wh_question",
+   "difficulty": 2,
+   "prompt": "Where ___ we meet tomorrow?\nOutside the cinema.",
+   "answer": "will",
+   "wrong": [
+    "did",
+    "are",
+    "were"
+   ],
+   "explain": "Tomorrow = future: Where will we meet?"
+  },
+  {
+   "id": "fusi_43",
+   "tense": "future_simple",
+   "type": "wh_question",
+   "difficulty": 3,
+   "prompt": "How long will the journey ___?\nAbout three hours.",
+   "answer": "take",
+   "wrong": [
+    "takes",
+    "taking",
+    "took"
+   ],
+   "explain": "will + base verb, even with it: will take."
+  },
+  {
+   "id": "fusi_44",
+   "tense": "future_simple",
+   "type": "yn_question",
+   "difficulty": 1,
+   "prompt": "Will you help me with my homework?\nYes, I ___.",
+   "answer": "will",
+   "wrong": [
+    "do",
+    "am",
+    "help"
+   ],
+   "explain": "Will you...? is answered with will: Yes, I will."
+  },
+  {
+   "id": "fusi_45",
+   "tense": "future_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Will it ___ cold tomorrow?\nYes, so wear a jacket.",
+   "answer": "be",
+   "wrong": [
+    "is",
+    "being",
+    "was"
+   ],
+   "explain": "will + be: Will it be cold?"
+  },
+  {
+   "id": "fusi_46",
+   "tense": "future_simple",
+   "type": "yn_question",
+   "difficulty": 2,
+   "prompt": "Will your friends come to the concert?\nNo, they ___.",
+   "answer": "won't",
+   "wrong": [
+    "don't",
+    "aren't",
+    "didn't"
+   ],
+   "explain": "Will...? is answered with will / won't: No, they won't."
+  },
+  {
+   "id": "fusi_47",
+   "tense": "future_simple",
+   "type": "yn_question",
+   "difficulty": 3,
+   "prompt": "___ Grandpa visit us next summer?\nYes, he will.",
+   "answer": "Will",
+   "wrong": [
+    "Does",
+    "Did",
+    "Is"
+   ],
+   "explain": "The short answer is \"Yes, he will\", so the question starts with Will."
+  },
+  {
+   "id": "fusi_48",
+   "tense": "future_simple",
+   "type": "ask",
+   "difficulty": 2,
+   "prompt": "I'll be a vet when I grow up.",
+   "answer": "What will you be when you grow up?",
+   "wrong": [
+    "What are you when you grow up?",
+    "What were you when you grew up?",
+    "What will you are when you grow up?"
+   ],
+   "explain": "The future: What will you be...?"
+  },
+  {
+   "id": "fusi_49",
+   "tense": "future_simple",
+   "type": "ask",
+   "difficulty": 3,
+   "prompt": "Yes, I will. I promise!",
+   "answer": "Will you call me tonight?",
+   "wrong": [
+    "Do you call me tonight?",
+    "Did you call me tonight?",
+    "Are you call me tonight?"
+   ],
+   "explain": "The short answer is \"Yes, I will\", so the question starts with Will."
+  },
+  {
+   "id": "fusi_50",
+   "tense": "future_simple",
+   "type": "order",
+   "difficulty": 2,
+   "prompt": "will / what / do / you / on Saturday",
+   "answer": "What will you do on Saturday?",
+   "wrong": [
+    "What you will do on Saturday?",
+    "Will what you do on Saturday?",
+    "What will do you on Saturday?"
+   ],
+   "explain": "Wh- word + will + subject + base verb."
+  },
+  {
+   "id": "fusi_51",
+   "tense": "future_simple",
+   "type": "order",
+   "difficulty": 3,
+   "prompt": "the / will / train / be / late",
+   "answer": "Will the train be late?",
+   "wrong": [
+    "The train will be late?",
+    "Will be the train late?",
+    "Will the train late be?"
+   ],
+   "explain": "Will + subject + base verb + the rest: Will the train be late?"
   }
  ]
 }

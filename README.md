@@ -41,8 +41,10 @@ Progress is saved automatically (in `%APPDATA%\Godot\app_userdata\Tense Breaker`
   - The Lost Kingdom (Past Simple) — ruined castles and dark caves
   - Tomorrow's World (Future Simple) — space stations with low gravity
   - The Timeline Core — the final battle against PARADOX, using all four tenses
-- **160 questions** (40 per tense, three difficulty levels): multiple choice, complete
-  the sentence, verb forms, fix the mistake, negatives and questions. Order and answer
+- **208 questions** (52 per tense, three difficulty levels): multiple choice, complete
+  the sentence, verb forms, fix the mistake, negatives and questions, plus real
+  **Wh- and Yes / No questions** (fill the gap in the question or its short answer,
+  pick the question that fits an answer, put the words in order). Order and answer
   positions are randomised, repeats are avoided, and every wrong answer explains the
   rule.
 - **Grammar is the gameplay**: Grammar Gates and timed gates, bridge crystals that

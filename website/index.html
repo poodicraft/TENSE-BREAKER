@@ -154,6 +154,15 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .boss h3 { font-family: var(--px); font-size: 10px; line-height: 1.6; margin: 14px 0 6px; }
 .boss p { color: var(--dim); font-size: 17px; }
 .boss.final { border-color: var(--gold); background: linear-gradient(180deg, #3a2a66, var(--panel)); }
+.newtag { display: inline-block; font-family: var(--px); font-size: 10px; color: #120f26; background: var(--ok); padding: 6px 8px; margin-bottom: 16px; }
+.qgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.qcard { background: var(--panel); border: 3px solid #000; box-shadow: 8px 8px 0 rgba(0,0,0,.45); overflow: hidden; }
+.qcard .screen { border: 0; outline: 0; box-shadow: none; border-bottom: 3px solid #000; }
+.qcard .body { padding: 18px 22px 22px; }
+.qcard h3 { font-family: var(--px); font-size: 13px; margin-bottom: 10px; line-height: 1.5; }
+.qcard p { color: var(--dim); font-size: 20px; }
+.qcard .ex { margin-top: 12px; font-size: 20px; background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid var(--ok); color: var(--ink); }
+.qcard .ex span { color: var(--ok); }
 .fights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
 
 /* features */
@@ -207,7 +216,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 }
 @media (max-width: 600px) {
   body { font-size: 20px; }
-  .worlds, .feats, .gallery, .fights { grid-template-columns: 1fr; }
+  .worlds, .feats, .gallery, .fights, .qgrid { grid-template-columns: 1fr; }
   .bosses { grid-template-columns: 1fr 1fr; }
   .strip { grid-template-columns: 1fr 1fr; }
   .btn { font-size: 13px; padding: 18px 20px; }
@@ -229,6 +238,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     <nav>
       <a href="#worlds">Worlds</a>
       <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
       <a href="#bosses">Bosses</a>
       <a href="#screens">Screenshots</a>
       <a href="#controls">Controls</a>
@@ -249,7 +259,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v7h3l-4 5-4-5h3zM1 13h14v2H1z"/></svg>
         DOWNLOAD FOR WINDOWS
       </a>
-      <div class="meta"><b>Version 1.0</b> &middot; Setup file, 27 MB &middot; Windows 10 / 11</div>
+      <div class="meta"><b>Version 1.1</b> &middot; Setup file, 27 MB &middot; Windows 10 / 11</div>
     </div>
     <div class="shotbox">
       <img class="screen" src="/img/title.png" width="1280" height="720" alt="Tense Breaker title screen">
@@ -330,7 +340,49 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   </div>
 </section>
 
-<section id="bosses">
+<section id="questions">
+  <div class="wrap">
+    <span class="newtag">NEW IN 1.1</span>
+    <h2>Wh- and Yes / No questions</h2>
+    <p class="sub">Asking questions is half of every conversation. 48 new challenges use real questions in all four tenses, from "Where do you live?" to "Will the train be late?"</p>
+    <div class="qgrid">
+      <article class="qcard">
+        <img class="screen" src="/img/q-wh.png" width="1280" height="720" alt="A Wh- question challenge" loading="lazy">
+        <div class="body">
+          <h3>Fill the gap in a Wh- question</h3>
+          <p>Pick the question word, the helper verb or the main verb. The reply under the question shows what is being asked.</p>
+          <div class="ex">Why ___ you late this morning? <span>- I missed the bus.</span></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <img class="screen" src="/img/q-yesno.png" width="1280" height="720" alt="A Yes / No question challenge" loading="lazy">
+        <div class="body">
+          <h3>Yes / No questions and short answers</h3>
+          <p>Start the question the right way, or finish the short answer with do, is, did, will and their negatives.</p>
+          <div class="ex">Was the test difficult? <span>- No, it ___.</span></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <img class="screen" src="/img/q-ask.png" width="1280" height="720" alt="Choose the question that fits the answer" loading="lazy">
+        <div class="body">
+          <h3>Ask the right question</h3>
+          <p>You see the answer. Which question gets it? Only one of them is in the right tense.</p>
+          <div class="ex">"I'm making a cake for Mum." <span>- What are you making?</span></div>
+        </div>
+      </article>
+      <article class="qcard">
+        <img class="screen" src="/img/q-order.png" width="1280" height="720" alt="Put the question words in order" loading="lazy">
+        <div class="body">
+          <h3>Put the words in order</h3>
+          <p>Build the question from mixed-up words and learn where the helper verb goes.</p>
+          <div class="ex">did / you / what / eat <span>- What did you eat?</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="bosses" class="alt">
   <div class="wrap">
     <h2>Five bosses</h2>
     <p class="sub">Each boss fights with the tense of its world. PARADOX, the final boss, uses all four.</p>
@@ -344,13 +396,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Everything you need</h2>
     <p class="sub">A full game, not a quiz with pictures.</p>
     <div class="feats">
       <div class="feat"><div class="ico">13</div><h3>Stages</h3><p>Four worlds with two levels and a boss each, plus the final stage.</p></div>
-      <div class="feat"><div class="ico">160</div><h3>Questions</h3><p>40 for each tense: fill the gap, choose the form, spot the mistake, and more.</p></div>
+      <div class="feat"><div class="ico">208</div><h3>Questions</h3><p>52 for each tense: fill the gap, choose the form, fix the mistake, Wh- and Yes / No questions, and more.</p></div>
       <div class="feat"><div class="ico">XP</div><h3>Level up</h3><p>Earn XP and coins. Your player level goes up as you learn.</p></div>
       <div class="feat"><div class="ico">$</div><h3>Shop and skins</h3><p>Buy extra hearts, double jump, a coin magnet, hint tokens and seven skins.</p></div>
       <div class="feat"><div class="ico">22</div><h3>Achievements</h3><p>Answer streaks, perfect stages, secret chests and more.</p></div>
@@ -359,7 +411,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   </div>
 </section>
 
-<section id="screens">
+<section id="screens" class="alt">
   <div class="wrap">
     <h2>Screenshots</h2>
     <p class="sub">Click a picture to see it bigger.</p>
@@ -374,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   </div>
 </section>
 
-<section id="controls" class="alt">
+<section id="controls">
   <div class="wrap two">
     <div class="card">
       <h3>CONTROLS</h3>
@@ -434,7 +486,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 
 <footer>
   <div class="wrap">
-    <span>TENSE BREAKER &middot; v1.0 &middot; Made with Godot</span>
+    <span>TENSE BREAKER &middot; v1.1 &middot; Made with Godot</span>
     <span><a href="https://github.com/poodicraft/tense-breaker">Source code on GitHub</a></span>
   </div>
 </footer>

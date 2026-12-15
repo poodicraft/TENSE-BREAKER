@@ -200,9 +200,20 @@ func _build() -> void:
 
 func _format_prompt() -> String:
 	var p: String = q["prompt"]
-	if q["type"] == "fix":
-		return "Which sentence fixes the mistake?\n[color=#ff8a9a]\"%s\"[/color]" % p
-	return p.replace("___", "[color=#ffd23f]_____[/color]")
+	match q["type"]:
+		"fix":
+			return "Which sentence fixes the mistake?\n[color=#ff8a9a]\"%s\"[/color]" % p
+		"ask":
+			return "Which question gets this answer?\n[color=#7ff0b0]\"%s\"[/color]" % p
+		"order":
+			return "Put the words in the right order:\n[color=#7fd4ff]%s[/color]" % p
+	# a second line is the reply to the question (Wh- and Yes / No questions)
+	var parts := p.split("\n", true, 1)
+	var text := parts[0].replace("___", "[color=#ffd23f]_____[/color]")
+	if parts.size() > 1:
+		var reply := parts[1].replace("___", "[color=#ffd23f]_____[/color]")
+		text += "\n[font_size=16][color=#7ff0b0]- %s[/color][/font_size]" % reply
+	return text
 
 
 func _update_hint_label() -> void:

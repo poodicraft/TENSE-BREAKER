@@ -156,6 +156,13 @@ func _test_questions() -> void:
 		total += n
 		check(n >= 30, "at least 30 questions for " + t + " (got %d)" % n)
 		check(types.size() >= 5, "question variety for " + t)
+		for wt in ["wh_question", "yn_question", "ask", "order"]:
+			check(types.has(wt), "%s has %s questions" % [t, wt])
+		for q in qs.by_tense.get(t, []):
+			if q["type"] in ["wh_question", "yn_question"]:
+				check("___" in q["prompt"] and "\n" in q["prompt"], "Wh / Yes-No prompt has a gap and a reply: " + q["id"])
+			if q["type"] in ["ask", "order"]:
+				check(String(q["answer"]).ends_with("?"), "answer is a question: " + q["id"])
 		var seen := {}
 		var positions := {}
 		for i in 40:

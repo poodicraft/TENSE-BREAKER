@@ -132,6 +132,38 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "qtypes":
+		# one screenshot per Wh- / Yes-No question type, at the hardest prompt length
+		var qs: Node = get_node("/root/Questions")
+		var full: Dictionary = qs.by_tense.duplicate(true)
+		game.current_stage_index = 0
+		await scene("res://scenes/level.tscn")
+		var lq: Node = get_tree().current_scene
+		get_node("/root/Transition")._toast_box.visible = false
+		await wait(1.0)
+		var k := 0
+		for typ in ["wh_question", "yn_question", "ask", "order"]:
+			for t in full:
+				qs.by_tense[t] = full[t].filter(func(q): return q["type"] == typ)
+			for n in 2:
+				lq.ask("GRAMMAR GATE", "", 1, 3, 20.0)
+				await wait(0.6)
+				var pq = lq.qlayer.get_child(lq.qlayer.get_child_count() - 1)
+				await shot("qtype_%s_%d" % [typ, n])
+				if n == 1:
+					pq._choose((int(pq.q["correct"]) + 1) % 4)
+					await wait(0.4)
+					await shot("qtype_%s_wrong" % typ)
+				else:
+					pq._choose(int(pq.q["correct"]))
+				await wait(0.3)
+				pq._input_delay = 0
+				pq._on_continue()
+				await wait(0.8)
+				k += 1
+		qs.by_tense = full
+		get_tree().quit()
+		return
 	if what == "site":
 		get_node("/root/Transition")._toast_box.visible = false
 		game.new_game()
