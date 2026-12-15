@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tense Breaker: a grammar platformer for Windows</title>
+<meta name="description" content="Tense Breaker is a free pixel-art platformer for Windows. Jump through four worlds, beat five bosses and master Present Simple, Present Progressive, Past Simple and Future Simple.">
+<meta property="og:title" content="Tense Breaker">
+<meta property="og:description" content="A pixel-art platformer where grammar is your superpower. Free download for Windows.">
+<meta property="og:image" content="/img/title.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14122b">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<style>
+@font-face { font-family: "Press Start 2P"; src: url("/PressStart2P-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiny5"; src: url("/Tiny5-Regular.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --bg: #14122b;
+  --bg2: #1d1a3d;
+  --panel: #262250;
+  --line: #3b3577;
+  --ink: #f4f1ff;
+  --dim: #b7b0e0;
+  --gold: #ffd23f;
+  --gold-dark: #c9961a;
+  --ps: #3f8cff;
+  --pp: #ff2bd6;
+  --past: #ffb347;
+  --fut: #b46cff;
+  --ok: #4ade80;
+  --px: "Press Start 2P", monospace;
+  --body: "Tiny5", "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 22px;
+  line-height: 1.45;
+  -webkit-font-smoothing: none;
+}
+img { image-rendering: pixelated; display: block; max-width: 100%; height: auto; }
+a { color: var(--gold); }
+.wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+/* ---------- top bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(20, 18, 43, .92);
+  backdrop-filter: blur(6px);
+  border-bottom: 3px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-family: var(--px); font-size: 14px; }
+.brand img { width: 32px; height: 32px; }
+.bar nav { margin-left: auto; display: flex; gap: 22px; }
+.bar nav a { color: var(--dim); text-decoration: none; font-size: 20px; }
+.bar nav a:hover { color: var(--ink); }
+.bar .mini-dl { font-family: var(--px); font-size: 10px; padding: 10px 14px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--px); font-size: 16px; text-decoration: none;
+  color: #2a1c00; background: var(--gold);
+  padding: 20px 28px;
+  border: 0;
+  box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 6px 0 #000;
+  transition: transform .08s, box-shadow .08s;
+  cursor: pointer;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 8px 0 #000; }
+.btn:active { transform: translateY(4px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 2px 0 #000; }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn.ghost { background: var(--panel); color: var(--ink); box-shadow: inset -4px -4px 0 #17143a, inset 4px 4px 0 #463f8a, 0 6px 0 #000; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 72px 0 96px;
+  background:
+    radial-gradient(1200px 500px at 70% 20%, rgba(180,108,255,.25), transparent 60%),
+    radial-gradient(900px 400px at 10% 90%, rgba(63,140,255,.22), transparent 60%),
+    var(--bg);
+}
+.stars { position: absolute; inset: 0; pointer-events: none; opacity: .6;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 140px 80px, #ffd23f, transparent),
+    radial-gradient(2px 2px at 260px 160px, #fff, transparent),
+    radial-gradient(2px 2px at 380px 40px, #b46cff, transparent),
+    radial-gradient(2px 2px at 90px 210px, #fff, transparent);
+  background-size: 420px 260px;
+  animation: drift 60s linear infinite;
+}
+@keyframes drift { to { background-position: 420px 260px; } }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.tag { font-family: var(--px); font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 18px; }
+h1 { font-family: var(--px); font-size: clamp(34px, 5vw, 58px); line-height: 1.15; margin-bottom: 22px;
+  text-shadow: 4px 4px 0 #000, -2px 0 0 var(--pp), 2px 0 0 var(--ps); }
+.hero p.lead { font-size: 26px; color: var(--dim); margin-bottom: 34px; max-width: 30ch; }
+.hero .meta { margin-top: 18px; color: var(--dim); font-size: 18px; }
+.hero .meta b { color: var(--ink); font-weight: normal; }
+.screen {
+  border: 4px solid #000; outline: 4px solid var(--line);
+  box-shadow: 12px 12px 0 rgba(0,0,0,.55);
+  background: #000;
+}
+.hero .screen { transform: rotate(-1.2deg); }
+.tempo { position: absolute; width: 64px; left: -20px; bottom: -36px; animation: hop 1.4s ease-in-out infinite; filter: drop-shadow(3px 3px 0 #000); }
+@keyframes hop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-28px); } 60% { transform: translateY(-28px); } }
+.hero .shotbox { position: relative; }
+
+/* ---------- tense strip ---------- */
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid #000; border-bottom: 3px solid #000; }
+.strip div { padding: 16px 10px; text-align: center; font-family: var(--px); font-size: 11px; color: #120f26; }
+
+/* ---------- sections ---------- */
+section { padding: 96px 0; }
+section.alt { background: var(--bg2); }
+h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom: 16px; text-shadow: 3px 3px 0 #000; }
+.sub { color: var(--dim); max-width: 60ch; margin-bottom: 48px; font-size: 24px; }
+
+/* worlds */
+.worlds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.world { background: var(--panel); border: 3px solid #000; box-shadow: 8px 8px 0 rgba(0,0,0,.45); overflow: hidden; }
+.world .screen { border: 0; outline: 0; box-shadow: none; border-bottom: 3px solid #000; }
+.world .body { padding: 20px 22px 24px; }
+.world .num { font-family: var(--px); font-size: 10px; color: var(--dim); }
+.world h3 { font-family: var(--px); font-size: 16px; margin: 10px 0 8px; }
+.pill { display: inline-block; font-family: var(--px); font-size: 9px; color: #120f26; padding: 6px 8px; margin-bottom: 12px; }
+.world p { color: var(--dim); font-size: 20px; }
+.world .ex { margin-top: 12px; font-size: 20px; color: var(--ink); background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid currentColor; }
+.world .ex em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
+
+/* how */
+.how { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.steps { list-style: none; counter-reset: s; display: grid; gap: 22px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+.steps li::before { content: counter(s); font-family: var(--px); font-size: 16px; width: 48px; height: 48px; display: grid; place-items: center; background: var(--gold); color: #2a1c00; box-shadow: inset -3px -3px 0 var(--gold-dark); }
+.steps b { display: block; font-family: var(--px); font-size: 12px; margin: 6px 0 6px; font-weight: normal; }
+.steps span { color: var(--dim); font-size: 20px; }
+
+/* bosses */
+.bosses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.boss { background: var(--panel); border: 3px solid #000; padding: 22px 12px 18px; text-align: center; box-shadow: 6px 6px 0 rgba(0,0,0,.45); transition: transform .15s; }
+.boss:hover { transform: translateY(-6px); }
+.boss .art { height: 150px; display: grid; place-items: center; }
+.boss img { height: 128px; width: auto; }
+.boss.final img { height: 150px; }
+.boss h3 { font-family: var(--px); font-size: 10px; line-height: 1.6; margin: 14px 0 6px; }
+.boss p { color: var(--dim); font-size: 17px; }
+.boss.final { border-color: var(--gold); background: linear-gradient(180deg, #3a2a66, var(--panel)); }
+.fights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+
+/* features */
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.feat { background: var(--panel); border: 3px solid #000; padding: 24px; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
+.feat .ico { font-family: var(--px); font-size: 22px; color: var(--gold); margin-bottom: 14px; }
+.feat h3 { font-family: var(--px); font-size: 12px; margin-bottom: 10px; line-height: 1.5; }
+.feat p { color: var(--dim); font-size: 19px; }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery button { border: 0; padding: 0; background: none; cursor: zoom-in; }
+.gallery .screen { outline-width: 3px; box-shadow: 6px 6px 0 rgba(0,0,0,.5); transition: transform .15s; }
+.gallery button:hover .screen { transform: scale(1.02); }
+.lightbox { position: fixed; inset: 0; background: rgba(5,4,15,.92); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 4vw; }
+.lightbox.open { display: grid; }
+.lightbox img { max-height: 90vh; width: auto; border: 4px solid #000; outline: 4px solid var(--line); }
+
+/* controls + reqs */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.card { background: var(--panel); border: 3px solid #000; padding: 26px; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
+.card h3 { font-family: var(--px); font-size: 14px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 20px; }
+td { padding: 9px 0; border-bottom: 2px dashed var(--line); vertical-align: top; }
+td:first-child { color: var(--dim); padding-right: 16px; width: 44%; }
+kbd .ar { font-family: system-ui, sans-serif; font-size: 13px; line-height: 1; }
+kbd { font-family: var(--px); font-size: 10px; background: #0f0d22; border: 2px solid var(--line); border-bottom-width: 4px; padding: 3px 6px; margin: 2px 1px; display: inline-block; color: var(--ink); }
+
+/* download */
+.download { text-align: center; background:
+  radial-gradient(700px 300px at 50% 0%, rgba(255,210,63,.18), transparent 70%), var(--bg2); }
+.download .sub { margin-left: auto; margin-right: auto; }
+.dlbox { display: inline-grid; gap: 18px; justify-items: center; background: var(--panel); border: 4px solid #000; padding: 40px 44px; box-shadow: 10px 10px 0 rgba(0,0,0,.5); }
+.dlbox .fine { color: var(--dim); font-size: 18px; }
+.install { text-align: left; max-width: 760px; margin: 48px auto 0; }
+.install ol { padding-left: 28px; display: grid; gap: 10px; color: var(--dim); font-size: 20px; }
+.install ol b { color: var(--ink); font-weight: normal; }
+.note { margin-top: 22px; background: rgba(255,210,63,.08); border: 2px solid var(--gold-dark); padding: 16px 18px; font-size: 19px; color: var(--dim); }
+.note b { color: var(--gold); font-weight: normal; }
+
+footer { padding: 40px 0 56px; color: var(--dim); font-size: 18px; border-top: 3px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+@media (max-width: 900px) {
+  .hero .wrap, .how, .two { grid-template-columns: 1fr; }
+  .hero { padding-top: 48px; }
+  .worlds, .feats, .gallery, .fights { grid-template-columns: 1fr 1fr; }
+  .bosses { grid-template-columns: repeat(3, 1fr); }
+  .bar nav { display: none; }
+  .bar .mini-dl { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  body { font-size: 20px; }
+  .worlds, .feats, .gallery, .fights { grid-template-columns: 1fr; }
+  .bosses { grid-template-columns: 1fr 1fr; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .btn { font-size: 13px; padding: 18px 20px; }
+  .dlbox { padding: 28px 20px; }
+  .hero .screen { transform: none; }
+  .tempo { left: 6px; width: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars, .tempo { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/img/favicon.png" alt="">TENSE BREAKER</a>
+    <nav>
+      <a href="#worlds">Worlds</a>
+      <a href="#how">How it works</a>
+      <a href="#bosses">Bosses</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#controls">Controls</a>
+    </nav>
+    <a class="btn mini-dl" href="#download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <div class="tag">FREE GAME FOR WINDOWS</div>
+      <h1>TENSE<br>BREAKER</h1>
+      <p class="lead">A pixel-art platformer where grammar is your superpower. Run, jump and answer your way through time to fix the broken timeline.</p>
+      <a class="btn dl" href="/TenseBreaker-Setup.exe" download>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v7h3l-4 5-4-5h3zM1 13h14v2H1z"/></svg>
+        DOWNLOAD FOR WINDOWS
+      </a>
+      <div class="meta"><b>Version 1.0</b> &middot; Setup file, 27 MB &middot; Windows 10 / 11</div>
+    </div>
+    <div class="shotbox">
+      <img class="screen" src="/img/title.png" width="1280" height="720" alt="Tense Breaker title screen">
+      <img class="tempo" src="/img/tempo.png" width="16" height="20" alt="">
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div style="background:var(--ps)">PRESENT SIMPLE</div>
+  <div style="background:var(--pp)">PRESENT PROGRESSIVE</div>
+  <div style="background:var(--past)">PAST SIMPLE</div>
+  <div style="background:var(--fut)">FUTURE SIMPLE</div>
+</div>
+
+<section id="worlds">
+  <div class="wrap">
+    <h2>Four worlds. Four tenses.</h2>
+    <p class="sub">Every world is built around one English tense, with its own look, music, enemies and puzzles. Then the Timeline Core mixes all four.</p>
+    <div class="worlds">
+      <article class="world">
+        <img class="screen" src="/img/daily-world.png" width="1280" height="720" alt="The Daily World" loading="lazy">
+        <div class="body">
+          <div class="num">WORLD 1</div>
+          <h3>The Daily World</h3>
+          <span class="pill" style="background:var(--ps)">PRESENT SIMPLE</span>
+          <p>Habits, routines and facts. Gears turn and bells ring on a sunny town street.</p>
+          <div class="ex" style="color:var(--ps)">She <em>walks</em> to school every day.</div>
+        </div>
+      </article>
+      <article class="world">
+        <img class="screen" src="/img/now-zone.png" width="1280" height="720" alt="The Now Zone" loading="lazy">
+        <div class="body">
+          <div class="num">WORLD 2</div>
+          <h3>The Now Zone</h3>
+          <span class="pill" style="background:var(--pp)">PRESENT PROGRESSIVE</span>
+          <p>Things happening right now. A neon city of lasers and blinking blocks.</p>
+          <div class="ex" style="color:var(--pp)">They <em>are playing</em> football at the moment.</div>
+        </div>
+      </article>
+      <article class="world">
+        <img class="screen" src="/img/lost-kingdom.png" width="1280" height="720" alt="The Lost Kingdom" loading="lazy">
+        <div class="body">
+          <div class="num">WORLD 3</div>
+          <h3>The Lost Kingdom</h3>
+          <span class="pill" style="background:var(--past)">PAST SIMPLE</span>
+          <p>Finished actions. Crumbling castle walls, torch-lit caves and irregular verbs.</p>
+          <div class="ex" style="color:var(--past)">We <em>went</em> to the museum yesterday.</div>
+        </div>
+      </article>
+      <article class="world">
+        <img class="screen" src="/img/tomorrows-world.png" width="1280" height="720" alt="Tomorrow's World" loading="lazy">
+        <div class="body">
+          <div class="num">WORLD 4</div>
+          <h3>Tomorrow's World</h3>
+          <span class="pill" style="background:var(--fut)">FUTURE SIMPLE</span>
+          <p>Predictions and promises. Space stations, meteors and missiles.</p>
+          <div class="ex" style="color:var(--fut)">I <em>will help</em> you tomorrow.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap how">
+    <div>
+      <h2>Grammar is the gameplay</h2>
+      <p class="sub" style="margin-bottom:36px">No boring worksheets. Every right answer does something in the world.</p>
+      <ol class="steps">
+        <li><div><b>Open gates</b><span>Locked gates ask a question. Answer right and the path opens.</span></div></li>
+        <li><div><b>Build bridges</b><span>Switches over big gaps only work when you pick the correct verb form.</span></div></li>
+        <li><div><b>Break bosses</b><span>Every boss has a shield. Correct answers crack it and let you strike.</span></div></li>
+        <li><div><b>Learn from mistakes</b><span>A wrong answer shows the rule and the right form, so you know why.</span></div></li>
+      </ol>
+    </div>
+    <img class="screen" src="/img/question.png" width="1280" height="720" alt="A grammar question in the game" loading="lazy">
+  </div>
+</section>
+
+<section id="bosses">
+  <div class="wrap">
+    <h2>Five bosses</h2>
+    <p class="sub">Each boss fights with the tense of its world. PARADOX, the final boss, uses all four.</p>
+    <div class="bosses">
+      <div class="boss"><div class="art"><img src="/img/boss_routine.png" width="64" height="64" alt="Mr. Routine"></div><h3>MR. ROUTINE</h3><p>The Daily World</p></div>
+      <div class="boss"><div class="art"><img src="/img/boss_glitch.png" width="64" height="64" alt="Glitch the Livestreamer"></div><h3>GLITCH THE LIVESTREAMER</h3><p>The Now Zone</p></div>
+      <div class="boss"><div class="art"><img src="/img/boss_king.png" width="64" height="72" alt="King Yesterday"></div><h3>KING YESTERDAY</h3><p>The Lost Kingdom</p></div>
+      <div class="boss"><div class="art"><img src="/img/boss_will.png" width="80" height="64" alt="Commander Will"></div><h3>COMMANDER WILL</h3><p>Tomorrow's World</p></div>
+      <div class="boss final"><div class="art"><img src="/img/boss_paradox.png" width="64" height="80" alt="PARADOX"></div><h3>PARADOX</h3><p>The Timeline Core</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Everything you need</h2>
+    <p class="sub">A full game, not a quiz with pictures.</p>
+    <div class="feats">
+      <div class="feat"><div class="ico">13</div><h3>Stages</h3><p>Four worlds with two levels and a boss each, plus the final stage.</p></div>
+      <div class="feat"><div class="ico">160</div><h3>Questions</h3><p>40 for each tense: fill the gap, choose the form, spot the mistake, and more.</p></div>
+      <div class="feat"><div class="ico">XP</div><h3>Level up</h3><p>Earn XP and coins. Your player level goes up as you learn.</p></div>
+      <div class="feat"><div class="ico">$</div><h3>Shop and skins</h3><p>Buy extra hearts, double jump, a coin magnet, hint tokens and seven skins.</p></div>
+      <div class="feat"><div class="ico">22</div><h3>Achievements</h3><p>Answer streaks, perfect stages, secret chests and more.</p></div>
+      <div class="feat"><div class="ico">?</div><h3>Grammar guide</h3><p>A tense card before each world and a guide you can open any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Click a picture to see it bigger.</p>
+    <div class="gallery">
+      <button><img class="screen" src="/img/world-map.png" width="1280" height="720" alt="World map" loading="lazy"></button>
+      <button><img class="screen" src="/img/shop.png" width="1280" height="720" alt="Skin shop" loading="lazy"></button>
+      <button><img class="screen" src="/img/question.png" width="1280" height="720" alt="Grammar question" loading="lazy"></button>
+      <button><img class="screen" src="/img/daily-world.png" width="1280" height="720" alt="The Daily World" loading="lazy"></button>
+      <button><img class="screen" src="/img/lost-kingdom.png" width="1280" height="720" alt="The Lost Kingdom" loading="lazy"></button>
+      <button><img class="screen" src="/img/tomorrows-world.png" width="1280" height="720" alt="Tomorrow's World" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section id="controls" class="alt">
+  <div class="wrap two">
+    <div class="card">
+      <h3>CONTROLS</h3>
+      <table>
+        <tr><td>Move</td><td><kbd>A</kbd><kbd>D</kbd> or <kbd><span class="ar">&larr;</span></kbd><kbd><span class="ar">&rarr;</span></kbd></td></tr>
+        <tr><td>Jump (hold for higher)</td><td><kbd>SPACE</kbd> <kbd>W</kbd> <kbd><span class="ar">&uarr;</span></kbd></td></tr>
+        <tr><td>Drop through a platform</td><td><kbd><span class="ar">&darr;</span></kbd> + jump</td></tr>
+        <tr><td>Use gates and switches</td><td><kbd>E</kbd> or <kbd>ENTER</kbd></td></tr>
+        <tr><td>Answer a question</td><td><kbd>1</kbd>&ndash;<kbd>4</kbd> or mouse</td></tr>
+        <tr><td>Use a hint</td><td><kbd>H</kbd></td></tr>
+        <tr><td>Pause</td><td><kbd>ESC</kbd></td></tr>
+        <tr><td>Fullscreen</td><td><kbd>F11</kbd></td></tr>
+      </table>
+      <p style="color:var(--dim);font-size:18px;margin-top:14px">Gamepads work too.</p>
+    </div>
+    <div class="card">
+      <h3>SYSTEM REQUIREMENTS</h3>
+      <table>
+        <tr><td>System</td><td>Windows 10 or 11 (64-bit)</td></tr>
+        <tr><td>Graphics</td><td>Any card with OpenGL 3.3</td></tr>
+        <tr><td>Memory</td><td>2 GB RAM</td></tr>
+        <tr><td>Disk space</td><td>120 MB</td></tr>
+        <tr><td>Internet</td><td>Not needed to play</td></tr>
+        <tr><td>Admin rights</td><td>Not needed to install</td></tr>
+        <tr><td>Language</td><td>English</td></tr>
+        <tr><td>Age</td><td>Made for grade 8 (13+), fun for anyone</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <h2>Ready to break some tenses?</h2>
+    <p class="sub">Free to download. No account, no ads. Your progress saves automatically.</p>
+    <div class="dlbox">
+      <img src="/img/tempo.png" width="64" height="80" alt="" style="width:64px">
+      <a class="btn dl" href="/TenseBreaker-Setup.exe" download>
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v7h3l-4 5-4-5h3zM1 13h14v2H1z"/></svg>
+        DOWNLOAD SETUP
+      </a>
+      <div class="fine">TenseBreaker-Setup.exe &middot; 27 MB &middot; Windows 10 / 11, 64-bit</div>
+    </div>
+    <div class="install">
+      <h3 style="font-family:var(--px);font-size:14px;margin-bottom:18px">HOW TO INSTALL</h3>
+      <ol>
+        <li><b>Download</b> TenseBreaker-Setup.exe and open it.</li>
+        <li><b>Click Next</b> and then <b>Install</b>. It only takes a few seconds.</li>
+        <li><b>Play</b> from the desktop icon or the Start menu.</li>
+        <li>To remove the game, use <b>Settings &rarr; Apps</b> like any other program.</li>
+      </ol>
+      <div class="note"><b>Blue "Windows protected your PC" window?</b> That shows for new programs from small creators. Click <b>More info</b> and then <b>Run anyway</b>.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TENSE BREAKER &middot; v1.0 &middot; Made with Godot</span>
+    <span><a href="https://github.com/poodicraft/tense-breaker">Source code on GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => {
+    const i = b.querySelector("img"); lbImg.src = i.src; lbImg.alt = i.alt; lb.classList.add("open");
+  }));
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+</script>
+</body>
+</html>

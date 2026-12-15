@@ -9,8 +9,14 @@ build bridges, defeat guardians and break the bosses' power.
 
 ## Play on Windows
 
-1. Download `release/TenseBreaker-Windows.zip` and unzip it anywhere.
-2. Double-click **TenseBreaker.exe**. No installation needed.
+**Website:** https://tense-breaker.vercel.app
+
+1. Download **TenseBreaker-Setup.exe** from the website (also in `release/`).
+2. Run it and click *Next* and *Install*. No admin rights needed; it adds a desktop
+   and Start menu shortcut and can be removed from *Settings > Apps*.
+
+No installer wanted? Unzip `release/TenseBreaker-Windows.zip` anywhere and run
+**TenseBreaker.exe**.
 
 Progress is saved automatically (in `%APPDATA%\Godot\app_userdata\Tense Breaker`).
 
@@ -60,6 +66,15 @@ godot --headless --import                              # first time only
 godot --headless --export-release "Windows Desktop" build/windows/TenseBreaker.exe
 ```
 
+Installer (needs NSIS) and website:
+
+```sh
+cd installer && makensis setup.nsi                     # -> release/TenseBreaker-Setup.exe
+godot res://tests/shots_main.tscn -- <out_dir> site     # fresh website screenshots
+```
+
+The download site lives in `website/` (static HTML, deployed to Vercel).
+
 Tests and tools:
 
 ```sh
@@ -82,6 +97,9 @@ data/          questions.json and the level files
 assets/        sprites, tiles, backgrounds, UI, fonts, music and sound effects
 tools/         Python generators for art, audio, questions and levels
 tests/         automated tests, screenshot tour and auto-play bot
+installer/     NSIS script for the Windows setup file
+website/       download website (tense-breaker.vercel.app)
+release/       ready-to-share setup file and zip
 ```
 
 ## Credits

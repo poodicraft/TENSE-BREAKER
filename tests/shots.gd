@@ -132,6 +132,46 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "site":
+		get_node("/root/Transition")._toast_box.visible = false
+		game.new_game()
+		game.data["worlds_seen"] = [1, 2, 3, 4]
+		await scene("res://scenes/main_menu.tscn")
+		await wait(1.0)
+		await shot("site_menu")
+		for sid in ["1-1", "2-1", "3-1", "4-1", "3-2"]:
+			game.current_stage_index = game.stage_index(sid)
+			await scene("res://scenes/level.tscn")
+			var lvl: Node = get_tree().current_scene
+			await wait(3.8)
+			lvl.player.global_position.x += 260
+			lvl.player.camera.reset_smoothing()
+			await wait(0.6)
+			await shot("site_level_" + sid)
+		for sid in ["1-3", "3-3", "5-1"]:
+			game.current_stage_index = game.stage_index(sid)
+			await scene("res://scenes/level.tscn")
+			await wait(7.0)
+			await shot("site_boss_" + sid)
+		game.current_stage_index = 0
+		await scene("res://scenes/level.tscn")
+		var l2: Node = get_tree().current_scene
+		await wait(3.5)
+		l2.ask("GRAMMAR GATE", "", 2, 2, 20.0)
+		await wait(0.8)
+		await shot("site_question")
+		get_tree().paused = false
+		for s2 in 4:
+			game.complete_stage(s2, 100.0, false)
+		await scene("res://scenes/world_map.tscn")
+		get_tree().current_scene._show_world(2, false)
+		await wait(1.2)
+		await shot("site_map")
+		game.add_coins(300)
+		await scene("res://scenes/shop.tscn")
+		get_tree().current_scene._switch("skin")
+		await wait(0.3)
+		await shot("site_shop")
 	if what == "portal":
 		game.current_stage_index = 0
 		await scene("res://scenes/level.tscn")
