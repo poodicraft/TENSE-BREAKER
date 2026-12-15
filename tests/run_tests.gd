@@ -103,6 +103,7 @@ func _run() -> void:
 	_test_questions()
 	_test_save(game)
 	await _test_screens(game)
+	await _test_home(game)
 	await _test_levels(game)
 	await _test_challenges(game)
 	await _test_bosses(game)
@@ -204,6 +205,148 @@ func _test_save(game: Node) -> void:
 	game.complete_stage(0, 60.0, true)
 	check(game.is_stage_unlocked(1), "1-2 unlocked after 1-1")
 	print("save: ok")
+
+
+# ------------------------------------------------------------------ home + group chat
+func _test_home(game: Node) -> void:
+	var qs: Node = root.get_node("Questions")
+	# --- chat data
+	check(qs.chats.size() == 5, "5 group chats (got %d)" % qs.chats.size())
+	var friends: Dictionary = qs.chat_friends
+	check(friends.size() == 4, "4 friends")
+	var tenses := ["present_simple", "present_progressive", "past_simple", "future_simple"]
+	for w in [1, 2, 3, 4, 5]:
+		var c: Dictionary = qs.chats.get(str(w), {})
+		check(not c.is_empty(), "chat for world %d" % w)
+		if c.is_empty():
+			continue
+		if w <= 4:
+			check(c["tense"] == game.WORLDS[w]["tense"], "chat %d uses the world's tense" % w)
+		var n := 0
+		var mixed_tenses := {}
+		for st in c["steps"]:
+			if st.has("from"):
+				check(friends.has(st["from"]), "chat %d sender exists: %s" % [w, st["from"]])
+				check(String(st["text"]).length() > 0, "chat %d message text" % w)
+			elif st.has("choice"):
+				n += 1
+				var ch: Dictionary = st["choice"]
+				check(ch["wrong"].size() == 2, "chat %d choice has 2 wrong replies" % w)
+				check(not (ch["answer"] in ch["wrong"]), "chat %d answer is not a wrong reply" % w)
+				check(ch["wrong"][0] != ch["wrong"][1], "chat %d wrong replies differ" % w)
+				check(String(ch["explain"]).length() > 10, "chat %d choice explains the rule" % w)
+				check(String(ch["situation"]).length() > 5, "chat %d choice has a situation" % w)
+				check(ch["tense"] in tenses, "chat %d choice tense tag" % w)
+				mixed_tenses[ch["tense"]] = true
+			else:
+				check(st.has("system"), "chat %d step kind" % w)
+		check(n == 6, "chat %d has 6 replies (got %d)" % [w, n])
+		if w == 5:
+			check(mixed_tenses.size() == 4, "final chat mixes all 4 tenses")
+	# --- unlock / rewards logic
+	game.new_game()
+	check(not game.is_home_unlocked(1), "home 1 locked at start")
+	check(game.home_due_after("1-2") == 0, "no home visit before 1-2 is cleared")
+	game.complete_stage(game.stage_index("1-1"), 60.0, false)
+	game.complete_stage(game.stage_index("1-2"), 60.0, false)
+	check(game.is_home_unlocked(1), "home 1 unlocked after 1-2")
+	check(not game.is_home_unlocked(2), "home 2 still locked")
+	check(game.home_due_after("1-2") == 1, "home visit due after 1-2")
+	check(game.home_due_after("1-1") == 0, "no home visit after 1-1")
+	var coins := int(game.data["coins"])
+	var xp_before := int(game.data["xp"]) + int(game.data["level"]) * 100000
+	var r: Dictionary = game.complete_home(1, 6, 6)
+	check(r["first"] and int(r["coins"]) == 30 and int(r["xp"]) == 80, "first chat rewards %s" % str(r))
+	check(int(game.data["coins"]) >= coins + 30, "chat coins paid")
+	check(int(game.data["xp"]) + int(game.data["level"]) * 100000 > xp_before, "chat xp paid")
+	check(game.is_home_done(1) and game.home_record(1)["perfect"], "home 1 done and perfect")
+	check(game.is_unlocked("chatty") and game.is_unlocked("chat_star"), "chat achievements")
+	check(game.home_due_after("1-2") == 0, "no second automatic visit")
+	var r2: Dictionary = game.complete_home(1, 2, 6)
+	check(not r2["first"] and int(r2["coins"]) == 0, "replay gives no coins")
+	check(game.home_record(1)["best"] == 6 and game.home_record(1)["perfect"], "replay keeps best result")
+	for w in [2, 3, 4, 5]:
+		game.complete_home(w, 3, 6)
+	check(game.is_unlocked("best_friends"), "best friends after all 5 chats")
+	# --- old save without "homes"
+	game.new_game()
+	game.data.erase("homes")
+	game.save_game()
+	game.load_game()
+	check(game.data.has("homes") and not game.is_home_done(1), "old saves get an empty homes record")
+	# --- the house scene and a full chat
+	game.new_game()
+	for id in ["1-1", "1-2", "2-1", "2-2"]:
+		game.complete_stage(game.stage_index(id), 60.0, false)
+	game.home_world = 2
+	paused = false
+	change_scene_to_file("res://scenes/home.tscn")
+	await seconds(2.5)
+	var h := current_scene
+	check(h != null and h.scene_file_path.ends_with("home.tscn"), "home scene loads")
+	check(h._state == "walk", "player walked in (state %s)" % h._state)
+	var x0: float = h._player.position.x
+	Input.action_press("move_right")
+	await seconds(0.4)
+	Input.action_release("move_right")
+	check(h._player.position.x > x0 + 20, "player walks in the house")
+	h._player.position.x = h.PC_X
+	await frames(3)
+	check(h._prompt.text.contains("TimeTalk"), "prompt near the computer")
+	h._open_chat()
+	await seconds(0.8)
+	var chat: Node = h._chat
+	check(chat is ChatApp, "chat app opens")
+	var picks := 0
+	var wrong_done := false
+	var guard := 0
+	while is_instance_valid(chat) and not chat._done and guard < 3000:
+		guard += 1
+		if not chat._choice.is_empty():
+			await frames(2)
+			if not wrong_done:
+				var wi := -1
+				for i in chat._opts.size():
+					if chat._opts[i] != chat._choice["answer"]:
+						wi = i
+				chat._pick(wi)
+				wrong_done = true
+				await frames(2)
+				check(not chat._choice.is_empty(), "wrong reply keeps the question open")
+				check(chat._buttons[wi].disabled, "wrong reply is crossed out")
+			chat._pick(chat._opts.find(chat._choice["answer"]))
+			picks += 1
+		else:
+			chat._skip = true
+		await frames(1)
+	check(picks == 6, "answered 6 chat replies (got %d)" % picks)
+	check(is_instance_valid(chat) and chat._done, "chat finishes")
+	await seconds(1.0)
+	check(game.is_home_done(2), "home 2 recorded done")
+	check(chat._first_try == 5 and chat._total == 6, "first-try count %d/%d" % [chat._first_try, chat._total])
+	check(not game.home_record(2)["perfect"], "a wrong reply means no perfect chat")
+	chat.finished.emit({"completed": true, "first_try": 5, "total": 6})
+	await seconds(3.0)
+	check(current_scene != null and current_scene.scene_file_path.ends_with("world_map.tscn"), "leaving the house returns to the map")
+	check(game.current_stage_index == game.stage_index("2-3"), "map points at the boss after the chat")
+	var wm := current_scene
+	check(wm._home_btn != null, "map shows the house")
+	wm._home_btn.grab_focus()
+	await frames(3)
+	check(wm._home_sel and not wm._play.disabled, "house can be selected on the map")
+	wm._show_world(3, false)
+	await frames(3)
+	check(wm._home_btn != null, "world 3 map has a house")
+	wm._home_btn.grab_focus()
+	await frames(3)
+	check(wm._play.disabled, "world 3 house is locked")
+	# routing: story after world 4 goes to the final chat
+	game.new_game()
+	for i in game.STAGES.size():
+		if String(game.STAGES[i]["id"]) != "5-1":
+			game.complete_stage(i, 60.0, false)
+	check(game.home_due_after("4-3") == 5, "final chat due after the world 4 boss")
+	print("home: ok")
 
 
 # ------------------------------------------------------------------ screens

@@ -47,6 +47,12 @@ Progress is saved automatically (in `%APPDATA%\Godot\app_userdata\Tense Breaker`
   pick the question that fits an answer, put the words in order). Order and answer
   positions are randomised, repeats are avoided, and every wrong answer explains the
   rule.
+- **Tempo's House and the TimeTalk group chat** (new in 1.2): in every world, after
+  the second stage, Tempo goes home, walks to the computer and opens TimeTalk, a group
+  chat with friends Mia, Leo, Zoe and Max. They chat about weekends, games, a school
+  trip, a party and a grammar test, and you choose how to reply: three options, only
+  one uses the tense correctly. Wrong replies get a private tip from GrammarBot. The
+  final chat mixes all four tenses. Chats can be replayed from the house on the map.
 - **Grammar is the gameplay**: Grammar Gates and timed gates, bridge crystals that
   build platforms, bonus chests, Golden Scroll speed challenges and Grammar Guardians
   that can only be beaten with a correct answer.
@@ -55,7 +61,7 @@ Progress is saved automatically (in `%APPDATA%\Godot\app_userdata\Tense Breaker`
   the fight and answer correctly to land a hit; wrong answers make the boss angrier.
 - **Progression**: XP and player levels, coins, an upgrade shop (extra hearts, double
   jump, coin magnet, more time, extra lives, hint tokens), seven skins, 3 Time Shards
-  hidden in every stage, 22 achievements and autosave.
+  hidden in every stage, 25 achievements and autosave.
 - Tense Tip cards, a Grammar Guide with rules, examples and common mistakes, settings
   for volume, fullscreen, screen shake and relaxed timers.
 

@@ -34,6 +34,11 @@ const STAGES := [
 	{"id": "5-1", "world": 5, "file": "final", "name": "PARADOX", "boss": true},
 ]
 
+## Tempo's house in every world: the group chat unlocks after this stage.
+const HOME_UNLOCK := {1: "1-2", 2: "2-2", 3: "3-2", 4: "4-2", 5: "4-3"}
+## ...and leads on to this stage.
+const HOME_NEXT := {1: "1-3", 2: "2-3", 3: "3-3", 4: "4-3", 5: "5-1"}
+
 const SKINS := {
 	"tempo": {"name": "Tempo", "price": 0, "desc": "The classic Time Keeper look."},
 	"crimson": {"name": "Crimson", "price": 150, "desc": "Bold and red."},
@@ -78,15 +83,20 @@ const ACHIEVEMENTS := {
 	"shopper": ["New Look", "Wear a new skin."],
 	"level10": ["Rising Star", "Reach player level 10."],
 	"perfect_stage": ["Perfect Grammar", "Finish a stage without a wrong answer."],
+	"chatty": ["Group Chat", "Finish a group chat with your friends at home."],
+	"chat_star": ["Chat Star", "Finish a group chat with every reply right the first time."],
+	"best_friends": ["Best Friends", "Finish the group chat in every world."],
 }
 const ACHIEVEMENT_ORDER := ["first_steps", "rookie", "scholar", "master", "streak5", "streak10", "speed",
 	"stomper", "guardian", "collector", "shard_world", "all_shards", "scroll", "boss1", "boss2", "boss3",
-	"boss4", "final", "flawless", "shopper", "level10", "perfect_stage"]
+	"boss4", "final", "flawless", "shopper", "level10", "perfect_stage", "chatty", "chat_star", "best_friends"]
 
 var data: Dictionary = {}
 var current_stage_index: int = 0
 var streak: int = 0
 var theme_res: Theme
+## Which world's house the home scene shows.
+var home_world := 1
 ## Where Shop / Achievements / Settings screens return to.
 var return_scene := "res://scenes/main_menu.tscn"
 
@@ -160,6 +170,7 @@ func _default_data() -> Dictionary:
 		"skins": ["tempo"],
 		"skin": "tempo",
 		"stages": {},
+		"homes": {},
 		"worlds_seen": [],
 		"achievements": {},
 		"stats": {"correct": 0, "wrong": 0, "enemies": 0, "guardians": 0, "coins_total": 0,
@@ -325,6 +336,63 @@ func collect_shard(stage_id: String, idx: int) -> void:
 	var rec := stage_record(stage_id)
 	if idx >= 0 and idx < 3:
 		rec["shards"][idx] = true
+
+
+# ------------------------------------------------------------------ home / group chats
+func home_record(world: int) -> Dictionary:
+	var key := str(world)
+	if not data["homes"].has(key):
+		data["homes"][key] = {"done": false, "perfect": false, "best": 0}
+	return data["homes"][key]
+
+
+func is_home_unlocked(world: int) -> bool:
+	if not HOME_UNLOCK.has(world):
+		return false
+	return is_stage_done(stage_index(HOME_UNLOCK[world]))
+
+
+func is_home_done(world: int) -> bool:
+	return bool(home_record(world).get("done", false))
+
+
+## Called when a group chat ends. Returns {"xp", "coins", "first"}.
+func complete_home(world: int, first_try: int, total: int) -> Dictionary:
+	var rec := home_record(world)
+	var first := not bool(rec.get("done", false))
+	var perfect := total > 0 and first_try >= total
+	rec["done"] = true
+	rec["best"] = max(int(rec.get("best", 0)), first_try)
+	if perfect:
+		rec["perfect"] = true
+	var coins := 30 if first else 0
+	var bonus := 20 if first else 5
+	if coins > 0:
+		add_coins(coins)
+	add_xp(bonus)
+	unlock("chatty")
+	if perfect:
+		unlock("chat_star")
+	var all_done := true
+	for w in HOME_UNLOCK:
+		if not is_home_done(w):
+			all_done = false
+	if all_done:
+		unlock("best_friends")
+	save_game()
+	# xp from the replies themselves (10 each) was already given while chatting
+	return {"xp": bonus + first_try * 10, "coins": coins, "first": first}
+
+
+## True when the game should take the player home right after `stage_id`.
+func home_due_after(stage_id: String) -> int:
+	var si := stage_index(stage_id)
+	if si < 0 or not is_stage_done(si):
+		return 0
+	for w in HOME_UNLOCK:
+		if HOME_UNLOCK[w] == stage_id and not is_home_done(w):
+			return w
+	return 0
 
 
 # ------------------------------------------------------------------ economy

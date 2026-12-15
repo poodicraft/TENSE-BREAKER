@@ -1,0 +1,696 @@
+{
+ "friends": {
+  "mia": {
+   "name": "Mia",
+   "color": "#ff6fd8",
+   "status": "doing homework"
+  },
+  "leo": {
+   "name": "Leo",
+   "color": "#5effa0",
+   "status": "playing Space Farmers 3"
+  },
+  "zoe": {
+   "name": "Zoe",
+   "color": "#ffb347",
+   "status": "drawing"
+  },
+  "max": {
+   "name": "Max",
+   "color": "#7fb8ff",
+   "status": "eating snacks"
+  }
+ },
+ "chats": {
+  "1": {
+   "tense": "present_simple",
+   "channel": "general",
+   "time": "4:05 PM",
+   "topic": "Weekends, hobbies and routines",
+   "rule": "Reply in the Present Simple: habits, routines and facts.",
+   "steps": [
+    {
+     "system": "Tempo is online."
+    },
+    {
+     "from": "leo",
+     "text": "Yo Tempo! Finally online!"
+    },
+    {
+     "from": "mia",
+     "text": "Hi! We're talking about our Saturday routines."
+    },
+    {
+     "from": "zoe",
+     "text": "I always sleep until ten on Saturdays haha"
+    },
+    {
+     "from": "max",
+     "text": "Same. My mum says I sleep like a cat."
+    },
+    {
+     "choice": {
+      "situation": "Tell them what you usually do on Saturday mornings.",
+      "answer": "I usually play football with my cousin.",
+      "wrong": [
+       "I usually plays football with my cousin.",
+       "I usually playing football with my cousin."
+      ],
+      "explain": "With I we use the base verb: I play (no -s, no -ing).",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "Nice! Which team do you support?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Leo's question. Your team wins a lot!",
+      "answer": "I support the Blue Lions. They win almost every match!",
+      "wrong": [
+       "I supports the Blue Lions. They wins almost every match!",
+       "I am support the Blue Lions. They are win almost every match!"
+      ],
+      "explain": "I support, they win: no -s with I and they, and no am / are before the verb.",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Lol my team never wins."
+    },
+    {
+     "from": "zoe",
+     "text": "Max, your team doesn't even have a name xD"
+    },
+    {
+     "choice": {
+      "situation": "Ask Zoe a Yes / No question: does she draw every day?",
+      "answer": "Zoe, do you draw every day?",
+      "wrong": [
+       "Zoe, does you draw every day?",
+       "Zoe, are you draw every day?"
+      ],
+      "explain": "Questions with you start with Do: Do you draw...?",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "zoe",
+     "text": "Yes, I do! I draw before school every morning."
+    },
+    {
+     "from": "zoe",
+     "text": "I post everything in #art-corner."
+    },
+    {
+     "choice": {
+      "situation": "Tell them about your sister's hobby: no drawing, but singing.",
+      "answer": "My sister doesn't draw, but she sings in a choir.",
+      "wrong": [
+       "My sister don't draw, but she sing in a choir.",
+       "My sister doesn't draws, but she sings in a choir."
+      ],
+      "explain": "She -> doesn't + base verb (doesn't draw), and she sings with -s.",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Cool! What time does the choir start?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Mia's Wh- question.",
+      "answer": "It starts at six o'clock on Fridays.",
+      "wrong": [
+       "It start at six o'clock on Fridays.",
+       "It is start at six o'clock on Fridays."
+      ],
+      "explain": "It -> verb + s: it starts. Timetables use the Present Simple.",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Maybe I can come and listen one day!"
+    },
+    {
+     "from": "leo",
+     "text": "Guys, I have to go. My dad needs help in the garden."
+    },
+    {
+     "choice": {
+      "situation": "Ask Leo a Wh- question: how often does he help his dad?",
+      "answer": "How often do you help your dad?",
+      "wrong": [
+       "How often you help your dad?",
+       "How often does you help your dad?"
+      ],
+      "explain": "Wh- word + do + you + base verb: How often do you help...?",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "Every Saturday haha. See you!"
+    },
+    {
+     "system": "Leo went offline."
+    },
+    {
+     "from": "mia",
+     "text": "Bye everyone! Same time next week?"
+    }
+   ]
+  },
+  "2": {
+   "tense": "present_progressive",
+   "channel": "gaming",
+   "time": "7:40 PM",
+   "topic": "What is everyone doing right now?",
+   "rule": "Reply in the Present Progressive: am / is / are + verb-ing.",
+   "steps": [
+    {
+     "system": "Tempo is online."
+    },
+    {
+     "from": "max",
+     "text": "Guys! I'm streaming right now, come watch!"
+    },
+    {
+     "from": "zoe",
+     "text": "I can't, I'm babysitting my little brother."
+    },
+    {
+     "from": "mia",
+     "text": "Tempo, are you there? What are you doing?"
+    },
+    {
+     "choice": {
+      "situation": "Tell Mia what you are doing right now.",
+      "answer": "I'm eating a sandwich and reading your messages.",
+      "wrong": [
+       "I eating a sandwich and reading your messages.",
+       "I'm eat a sandwich and read your messages."
+      ],
+      "explain": "Right now -> am + verb-ing: I'm eating, (I'm) reading.",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Haha same. I'm doing my homework, but it's so boring."
+    },
+    {
+     "from": "max",
+     "text": "Leo is playing with me on stream! We're losing badly lol"
+    },
+    {
+     "choice": {
+      "situation": "Ask Max a Wh- question: what game are they playing?",
+      "answer": "What game are you playing?",
+      "wrong": [
+       "What game you are playing?",
+       "What game do you playing?"
+      ],
+      "explain": "Wh- word + are + you + verb-ing: What game are you playing?",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Space Farmers 3. Leo is crying because his cows are flying away."
+    },
+    {
+     "from": "leo",
+     "text": "THEY ARE NOT FLYING. THEY ARE FLOATING."
+    },
+    {
+     "choice": {
+      "situation": "Ask Zoe a Yes / No question: is her little brother sleeping?",
+      "answer": "Is your little brother sleeping now?",
+      "wrong": [
+       "Does your little brother sleeping now?",
+       "Is your little brother sleep now?"
+      ],
+      "explain": "Is + subject + verb-ing: Is he sleeping?",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "zoe",
+     "text": "No, he isn't! He's painting the walls with ketchup."
+    },
+    {
+     "from": "zoe",
+     "text": "Send help."
+    },
+    {
+     "choice": {
+      "situation": "Look out of the window and tell everyone about the weather.",
+      "answer": "Look! It's raining and the wind is blowing.",
+      "wrong": [
+       "Look! It rains and the wind blows.",
+       "Look! It's raining and the wind blowing."
+      ],
+      "explain": "Look! means right now: it's raining, the wind is blowing (don't forget is).",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Here too! My cat is hiding under my bed."
+    },
+    {
+     "choice": {
+      "situation": "Say that your parents aren't watching TV - they're cooking dinner.",
+      "answer": "My parents aren't watching TV. They're cooking dinner.",
+      "wrong": [
+       "My parents don't watching TV. They're cooking dinner.",
+       "My parents isn't watching TV. They cooking dinner."
+      ],
+      "explain": "They -> aren't + verb-ing, and they're cooking (they are).",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Ooh, what are they cooking?? Asking for a friend."
+    },
+    {
+     "choice": {
+      "situation": "Answer Max: they are making pizza, and you are going downstairs now.",
+      "answer": "They're making pizza! I'm going downstairs now. Bye!",
+      "wrong": [
+       "They make pizza! I go downstairs now. Bye!",
+       "They're make pizza! I'm go downstairs now. Bye!"
+      ],
+      "explain": "Things happening now: they're making, I'm going (be + verb-ing).",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "max",
+     "text": "NOOO I'm so jealous."
+    },
+    {
+     "from": "zoe",
+     "text": "Enjoy, Tempo!"
+    }
+   ]
+  },
+  "3": {
+   "tense": "past_simple",
+   "channel": "general",
+   "time": "5:15 PM",
+   "topic": "The school trip to the castle museum",
+   "rule": "Reply in the Past Simple: finished actions in the past.",
+   "steps": [
+    {
+     "system": "Tempo is online."
+    },
+    {
+     "from": "zoe",
+     "text": "Did you see the school trip photos? Yesterday was SO fun."
+    },
+    {
+     "from": "max",
+     "text": "I didn't go. I was sick :("
+    },
+    {
+     "from": "mia",
+     "text": "Tempo, you came to the castle museum with us, right?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Mia: yes - and you loved the old swords.",
+      "answer": "Yes, I did! I loved the old swords.",
+      "wrong": [
+       "Yes, I was! I loved the old swords.",
+       "Yes, I went! I loveed the old swords."
+      ],
+      "explain": "A question with came / did is answered with did. love -> loved.",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Wait, what happened? Tell me everything!"
+    },
+    {
+     "choice": {
+      "situation": "Tell Max what happened to the bus.",
+      "answer": "Our bus broke down, so we walked for an hour.",
+      "wrong": [
+       "Our bus breaked down, so we walked for an hour.",
+       "Our bus broke down, so we walk for an hour."
+      ],
+      "explain": "break -> broke (irregular), walk -> walked.",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "LOL"
+    },
+    {
+     "from": "zoe",
+     "text": "And Leo lost his lunch in the river."
+    },
+    {
+     "from": "leo",
+     "text": "It wasn't my fault! A duck took it!"
+    },
+    {
+     "choice": {
+      "situation": "Ask Leo a Wh- question: what did the duck do then?",
+      "answer": "What did the duck do then?",
+      "wrong": [
+       "What did the duck did then?",
+       "What the duck did then?"
+      ],
+      "explain": "Wh- word + did + subject + base verb: What did it do?",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "It ate my sandwich and swam away."
+    },
+    {
+     "from": "leo",
+     "text": "I was so hungry all day."
+    },
+    {
+     "choice": {
+      "situation": "Tell them your favourite part: the dark tower and a real knight's helmet.",
+      "answer": "My favourite part was the dark tower. We saw a real knight's helmet!",
+      "wrong": [
+       "My favourite part were the dark tower. We seed a real knight's helmet!",
+       "My favourite part is the dark tower. We see a real knight's helmet!"
+      ],
+      "explain": "Past: was (it), see -> saw (irregular).",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Me too!! But I didn't climb to the top. Too many stairs."
+    },
+    {
+     "choice": {
+      "situation": "Ask Max a Yes / No question: did he feel better in the evening?",
+      "answer": "Max, did you feel better in the evening?",
+      "wrong": [
+       "Max, did you felt better in the evening?",
+       "Max, were you feel better in the evening?"
+      ],
+      "explain": "Did + you + base verb: did you feel (not felt).",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Yes, I did. I played video games all evening haha"
+    },
+    {
+     "from": "zoe",
+     "text": "Of course you did xD"
+    },
+    {
+     "choice": {
+      "situation": "Oh no! Say that you didn't finish the trip worksheet yesterday.",
+      "answer": "Oh no, I didn't finish the trip worksheet yesterday!",
+      "wrong": [
+       "Oh no, I didn't finished the trip worksheet yesterday!",
+       "Oh no, I don't finish the trip worksheet yesterday!"
+      ],
+      "explain": "Past negative: didn't + base verb: didn't finish.",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Don't worry, I can help you tomorrow :)"
+    },
+    {
+     "system": "Mia went offline."
+    }
+   ]
+  },
+  "4": {
+   "tense": "future_simple",
+   "channel": "party-planning",
+   "time": "6:30 PM",
+   "topic": "Leo's birthday party next Saturday",
+   "rule": "Reply in the Future Simple: will / won't + base verb.",
+   "steps": [
+    {
+     "system": "Tempo is online."
+    },
+    {
+     "from": "leo",
+     "text": "Big news: my birthday party is next Saturday!"
+    },
+    {
+     "from": "zoe",
+     "text": "Yay! I will bring my famous cupcakes."
+    },
+    {
+     "from": "max",
+     "text": "I will bring... my appetite."
+    },
+    {
+     "choice": {
+      "situation": "Promise Leo that you will come.",
+      "answer": "I'll be there, I promise!",
+      "wrong": [
+       "I will being there, I promise!",
+       "I will to be there, I promise!"
+      ],
+      "explain": "will + base verb: will be (no -ing, no to).",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "Awesome! Will you help me with the music?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Leo's Yes / No question.",
+      "answer": "Yes, I will. I'll make a great playlist.",
+      "wrong": [
+       "Yes, I do. I'll make a great playlist.",
+       "Yes, I will. I'll makes a great playlist."
+      ],
+      "explain": "Will...? -> Yes, I will. And will + base verb: I'll make.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Is the party outside? What if it rains?"
+    },
+    {
+     "choice": {
+      "situation": "Make a prediction: you think it will be sunny.",
+      "answer": "Don't worry, I think it will be sunny.",
+      "wrong": [
+       "Don't worry, I think it will is sunny.",
+       "Don't worry, I think it wills be sunny."
+      ],
+      "explain": "Predictions: will + be. Never wills or will is.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "I think Leo's dog will eat all the cupcakes."
+    },
+    {
+     "from": "zoe",
+     "text": "He won't! I'll hide them."
+    },
+    {
+     "choice": {
+      "situation": "Ask Leo a Wh- question: what time will the party start?",
+      "answer": "What time will the party start?",
+      "wrong": [
+       "What time will start the party?",
+       "What time the party will start?"
+      ],
+      "explain": "Wh- word + will + subject + verb: What time will the party start?",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "At four. My mum will order pizza too."
+    },
+    {
+     "choice": {
+      "situation": "Offer to come early and help Leo's mum with the decorations.",
+      "answer": "I'll come early and help her with the decorations.",
+      "wrong": [
+       "I'll coming early and help her with the decorations.",
+       "I will came early and help her with the decorations."
+      ],
+      "explain": "Offers and quick decisions: I'll + base verb: I'll come.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "Thanks, Tempo! You're the best."
+    },
+    {
+     "choice": {
+      "situation": "Promise that you won't forget his present this time.",
+      "answer": "I won't forget your present this time!",
+      "wrong": [
+       "I willn't forget your present this time!",
+       "I won't forgetting your present this time!"
+      ],
+      "explain": "Negative: won't (= will not) + base verb: won't forget.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "This time? What happened last time? lol"
+    },
+    {
+     "from": "leo",
+     "text": "See you all on Saturday!"
+    }
+   ]
+  },
+  "5": {
+   "tense": "mixed",
+   "channel": "homework-help",
+   "time": "8:10 PM",
+   "topic": "The BIG grammar test tomorrow - all four tenses!",
+   "rule": "All four tenses! Look for the time words to choose.",
+   "steps": [
+    {
+     "system": "Tempo is online."
+    },
+    {
+     "from": "mia",
+     "text": "Tomorrow is the big grammar test. All four tenses!"
+    },
+    {
+     "from": "max",
+     "text": "I'm panicking right now."
+    },
+    {
+     "from": "zoe",
+     "text": "What did you study yesterday, Tempo?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Zoe: yesterday you studied the irregular verbs for two hours.",
+      "answer": "Yesterday I studied the irregular verbs for two hours.",
+      "wrong": [
+       "Yesterday I study the irregular verbs for two hours.",
+       "Yesterday I am studying the irregular verbs for two hours."
+      ],
+      "explain": "Yesterday -> Past Simple: I studied.",
+      "tense": "past_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "Smart. And what are you doing now?"
+    },
+    {
+     "choice": {
+      "situation": "Tell Mia what you are doing at this moment.",
+      "answer": "Right now I'm making flashcards for the test.",
+      "wrong": [
+       "Right now I make flashcards for the test.",
+       "Right now I made flashcards for the test."
+      ],
+      "explain": "Right now -> Present Progressive: I'm making.",
+      "tense": "present_progressive"
+     }
+    },
+    {
+     "from": "max",
+     "text": "Can you share them? Pleeease"
+    },
+    {
+     "choice": {
+      "situation": "Promise Max that you will send them tonight.",
+      "answer": "Sure! I'll send them to you tonight.",
+      "wrong": [
+       "Sure! I sent them to you tonight.",
+       "Sure! I'm send them to you tonight."
+      ],
+      "explain": "A promise about later -> Future Simple: I'll send.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "zoe",
+     "text": "How do you remember all the rules?"
+    },
+    {
+     "choice": {
+      "situation": "Tell Zoe about your study habit.",
+      "answer": "I usually say the rules out loud every evening.",
+      "wrong": [
+       "I usually am saying the rules out loud every evening.",
+       "I usually said the rules out loud every evening."
+      ],
+      "explain": "usually / every evening -> Present Simple: I say.",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "leo",
+     "text": "Guys, does the test start at eight or nine?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Leo's question.",
+      "answer": "It starts at eight. Don't be late!",
+      "wrong": [
+       "It started at eight. Don't be late!",
+       "It will starts at eight. Don't be late!"
+      ],
+      "explain": "Timetables -> Present Simple: it starts.",
+      "tense": "present_simple"
+     }
+    },
+    {
+     "from": "mia",
+     "text": "We can do this. Who will win tomorrow?"
+    },
+    {
+     "choice": {
+      "situation": "Answer Mia: you will! Nobody will stop you.",
+      "answer": "We will! Nobody will stop us tomorrow.",
+      "wrong": [
+       "We do! Nobody stops us tomorrow.",
+       "We will! Nobody will stopped us tomorrow."
+      ],
+      "explain": "Tomorrow -> Future Simple: will + base verb: will stop.",
+      "tense": "future_simple"
+     }
+    },
+    {
+     "from": "max",
+     "text": "TEAM TEMPO!!!"
+    },
+    {
+     "from": "zoe",
+     "text": "Good luck everyone!"
+    }
+   ]
+  }
+ }
+}

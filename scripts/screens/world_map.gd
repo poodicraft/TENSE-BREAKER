@@ -29,6 +29,9 @@ var _level_label: Label
 var _xp_bar: ProgressBar
 var _hint_label: Label
 var _shard_total: Label
+var _home_btn: Button = null
+var _home_pos := Vector2.ZERO
+var _home_sel := false
 
 
 func _ready() -> void:
@@ -302,6 +305,7 @@ func _show_world(w: int, first: bool) -> void:
 		b.focus_neighbor_bottom = b.get_path_to(_play)
 		b.focus_neighbor_top = b.get_path_to(b)
 	_play.focus_neighbor_top = _play.get_path_to(_node_buttons[0])
+	_build_home_node(w)
 	var pick := 0
 	for k in ids.size():
 		if Game.is_stage_unlocked(ids[k]):
@@ -311,12 +315,117 @@ func _show_world(w: int, first: bool) -> void:
 			break
 	var target := _node_buttons[pick]
 	_hero.position = _node_pos[pick] + Vector2(0, -30)
+	_home_sel = false
 	target.grab_focus.call_deferred()
 	_select(ids[pick])
 	_nodes_root.queue_redraw()
 
 
+## Tempo's house: a branch off the path before the boss, opens the group chat.
+func _build_home_node(w: int) -> void:
+	if _home_btn != null:
+		_home_btn.queue_free()
+		_home_btn = null
+	if not Game.HOME_UNLOCK.has(w):
+		return
+	var before := _node_buttons.size() - 2 if _node_buttons.size() >= 2 else 0
+	var after := _node_buttons.size() - 1
+	if _node_buttons.size() >= 2:
+		_home_pos = (_node_pos[before] + _node_pos[after]) / 2.0 + Vector2(0, -46)
+	else:
+		_home_pos = _node_pos[0] + Vector2(-120, -8)
+	var unlocked := Game.is_home_unlocked(w)
+	var b := Button.new()
+	b.flat = true
+	b.custom_minimum_size = Vector2(36, 36)
+	b.size = Vector2(36, 36)
+	b.position = _home_pos - Vector2(18, 18)
+	b.focus_mode = Control.FOCUS_ALL
+	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", UITheme.flat(Color(1, 1, 1, 0.08), UITheme.COL_GOLD, 2))
+	var icon := TextureRect.new()
+	icon.texture = load("res://assets/ui/node_home.png")
+	icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+	icon.offset_left = 2
+	icon.offset_top = 2
+	icon.offset_right = -2
+	icon.offset_bottom = -2
+	icon.stretch_mode = TextureRect.STRETCH_SCALE
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.modulate = Color.WHITE if unlocked else Color(0.4, 0.4, 0.5)
+	b.add_child(icon)
+	if unlocked and not Game.is_home_done(w):
+		var badge := TextureRect.new()
+		badge.texture = load("res://assets/home/badge.png")
+		badge.position = Vector2(26, 0)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(badge)
+	var done := Game.is_home_done(w)
+	var lbl := UITheme.label("Home", 11, UITheme.COL_GOOD if done else UITheme.COL_TEXT)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.position = Vector2(-22, 36)
+	lbl.size = Vector2(80, 14)
+	lbl.add_theme_constant_override("outline_size", 3)
+	lbl.add_theme_color_override("font_outline_color", Color("1a1423"))
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(lbl)
+	b.focus_entered.connect(_select_home)
+	b.mouse_entered.connect(func(): b.grab_focus())
+	b.pressed.connect(_play_selected)
+	_nodes_root.add_child(b)
+	_home_btn = b
+	# keyboard: ... stage 2 -> home -> boss
+	var nb := _node_buttons[before]
+	var na := _node_buttons[after]
+	if _node_buttons.size() >= 2:
+		nb.focus_neighbor_right = nb.get_path_to(b)
+		b.focus_neighbor_left = b.get_path_to(nb)
+	else:
+		b.focus_neighbor_left = b.get_path_to(b)
+	b.focus_neighbor_right = b.get_path_to(na)
+	na.focus_neighbor_left = na.get_path_to(b)
+	b.focus_neighbor_bottom = b.get_path_to(_play)
+	b.focus_neighbor_top = b.get_path_to(b)
+
+
+func _select_home() -> void:
+	_home_sel = true
+	var prev_pos := _hero.position
+	var dest := _home_pos + Vector2(0, -30)
+	if dest.distance_to(prev_pos) > 2.0:
+		_hero.play("run")
+		_hero.flip_h = dest.x < prev_pos.x
+		var tw := create_tween()
+		tw.tween_property(_hero, "position", dest, 0.25)
+		tw.tween_callback(func(): _hero.play("idle"))
+	var unlocked := Game.is_home_unlocked(world)
+	var tense_name := String(Game.WORLDS[world]["tense_name"])
+	_info_name.text = "Tempo's House"
+	var lines := []
+	if not unlocked:
+		lines.append("Locked - clear stage %s first." % Game.HOME_UNLOCK[world])
+	elif world <= 4:
+		lines.append("Group chat with friends: reply in the %s!" % tense_name)
+	else:
+		lines.append("Group chat with friends: all four tenses!")
+	var rec := Game.home_record(world)
+	if rec.get("done", false):
+		lines.append("Chat done%s" % ("   PERFECT CHAT" if rec.get("perfect", false) else ""))
+	elif unlocked:
+		lines.append("New messages are waiting for you!")
+	_info_detail.text = "\n".join(lines)
+	for c in _info_shards.get_children():
+		c.queue_free()
+	if rec.get("done", false):
+		_info_shards.add_child(_icon("trophy" if rec.get("perfect", false) else "star"))
+	_play.disabled = not unlocked
+	_play.text = ("CHAT" if not rec.get("done", false) else "VISIT") if unlocked else "LOCKED"
+
+
 func _select(i: int) -> void:
+	_home_sel = false
 	var prev_pos := _hero.position
 	selected = i
 	var st: Dictionary = Game.stage(i)
@@ -358,6 +467,14 @@ func _select(i: int) -> void:
 func _play_selected() -> void:
 	if _modal != null or Transition.busy:
 		return
+	if _home_sel:
+		if not Game.is_home_unlocked(world):
+			Audio.sfx("denied")
+			return
+		Audio.sfx("door")
+		Game.home_world = world
+		Transition.change_scene("res://scenes/home.tscn")
+		return
 	if not Game.is_stage_unlocked(selected):
 		Audio.sfx("denied")
 		return
@@ -367,6 +484,14 @@ func _play_selected() -> void:
 
 
 func _draw_path() -> void:
+	if _home_btn != null and not _node_pos.is_empty():
+		var from := _node_pos[_node_pos.size() - 2] if _node_pos.size() >= 2 else _node_pos[0]
+		var hcol := UITheme.COL_GOOD if Game.is_home_done(world) else Color(1, 1, 1, 0.25)
+		var hn := int(from.distance_to(_home_pos) / 9.0)
+		for j in range(1, hn):
+			var hp := from.lerp(_home_pos, float(j) / hn)
+			_nodes_root.draw_rect(Rect2(hp - Vector2(2, 2), Vector2(4, 4)), Color("1a1423"))
+			_nodes_root.draw_rect(Rect2(hp - Vector2(1, 1), Vector2(2, 2)), hcol)
 	if _node_pos.size() < 2:
 		return
 	var ids := _world_stages(world)
@@ -403,6 +528,9 @@ func _open_guide() -> void:
 
 
 func _refocus() -> void:
+	if _home_sel and _home_btn != null:
+		_home_btn.grab_focus()
+		return
 	var ids := _world_stages(world)
 	var k := ids.find(selected)
 	if k >= 0 and k < _node_buttons.size():
@@ -435,3 +563,6 @@ func _process(delta: float) -> void:
 			b.pivot_offset = Vector2(18, 18)
 		else:
 			b.scale = Vector2.ONE
+	if _home_btn != null:
+		_home_btn.pivot_offset = Vector2(18, 18)
+		_home_btn.scale = Vector2.ONE * (1.0 + sin(_t * 6.0) * 0.06) if _home_btn.has_focus() else Vector2.ONE

@@ -401,7 +401,18 @@ def build_sfx():
     sfx('streak', tone_seq([84, 88, 91, 96], 0.05, duty=0.125, decay=5), 0.45)
 
 
+def build_home():
+    """Tempo's house: a slow, cosy loop and the TimeTalk chat sounds."""
+    save_ogg(render_track('home', 84, ['Fmaj7', 'Em', 'Dm', 'C', 'Fmaj7', 'Em', 'Dm', 'G'], """
+        A5:4 C6:2 A5:2 G5:8 | E5:4 G5:4 B5:8 | F5:4 A5:2 F5:2 E5:4 D5:4 | E5:8 C5:8 |
+        A5:4 C6:2 E6:2 D6:8 | B5:4 G5:4 E5:8 | F5:4 D5:4 A5:4 F5:4 | G5:12 r:4""",
+        'calm', lead='tri', lead_vol=0.2, echo=0.45, pad=True, arp_rate=2, arp_vol=0.06), 'home')
+    sfx('message', tone_seq([84, 91], 0.07, kind='tri', decay=9), 0.55)
+    sfx('send', tone_seq([79, 86], 0.045, duty=0.25, decay=14), 0.4)
+
+
 if __name__ == '__main__':
     build_sfx()
     build_music()
+    build_home()
     print('audio ok')

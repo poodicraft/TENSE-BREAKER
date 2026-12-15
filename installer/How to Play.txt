@@ -1,4 +1,4 @@
-TENSE BREAKER v1.1 - A Grammar Adventure Through Time
+TENSE BREAKER v1.2 - A Grammar Adventure Through Time
 ======================================================
 
 Start: use the Tense Breaker icon on your desktop or in the Start menu
@@ -28,5 +28,12 @@ Goal
   In boss fights, touch the glowing Grammar Crystal and answer correctly to
   hit the boss. Find 3 Time Shards in every stage, collect coins and spend
   them in the shop on upgrades and skins.
+
+Tempo's House (group chat)
+  After the second stage of every world Tempo goes home. Walk to the
+  computer (A / D) and press E to open TimeTalk, the group chat with your
+  friends. Choose your reply with 1, 2, 3 or the mouse - only one reply
+  uses the tense correctly. GrammarBot explains every mistake.
+  You can visit the house again from the world map (the house icon).
 
 Your progress is saved automatically.

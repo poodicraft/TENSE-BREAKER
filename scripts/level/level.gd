@@ -1016,6 +1016,12 @@ func next_scene_after_clear() -> void:
 		Game.data["pending_story"] = "world_%d" % world
 		Transition.change_scene("res://scenes/story.tscn")
 	else:
+		var home := Game.home_due_after(String(stage_info["id"]))
+		if home > 0:
+			# first time through: Tempo goes home and checks the group chat
+			Game.home_world = home
+			Transition.change_scene("res://scenes/home.tscn")
+			return
 		Transition.change_scene("res://scenes/world_map.tscn")
 
 

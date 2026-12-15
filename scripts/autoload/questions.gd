@@ -1,7 +1,9 @@
 extends Node
 ## Question bank: loads questions.json and deals questions without repeats.
+## Also holds the TimeTalk group chats (chats.json) Tempo has at home.
 
 const PATH := "res://data/questions.json"
+const CHATS_PATH := "res://data/chats.json"
 const TENSE_KEYS := ["present_simple", "present_progressive", "past_simple", "future_simple"]
 
 var tenses: Dictionary = {}
@@ -9,10 +11,27 @@ var type_labels: Dictionary = {}
 var by_tense: Dictionary = {}   # tense -> Array of question dicts
 var _used: Dictionary = {}      # question id -> true (this session)
 var _last_ids: Array = []
+var chats: Dictionary = {}          # "1".."5" -> chat
+var chat_friends: Dictionary = {}   # id -> {name, color, status}
 
 
 func _ready() -> void:
 	_load()
+	_load_chats()
+
+
+func _load_chats() -> void:
+	var f := FileAccess.open(CHATS_PATH, FileAccess.READ)
+	if f == null:
+		push_error("Chat data missing: " + CHATS_PATH)
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("Chat data could not be parsed.")
+		return
+	chats = parsed["chats"]
+	chat_friends = parsed["friends"]
 
 
 func _load() -> void:

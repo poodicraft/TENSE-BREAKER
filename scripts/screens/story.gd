@@ -187,4 +187,9 @@ func _finish() -> void:
 				Game.current_stage_index = i
 				break
 	Game.save_game()
+	if _story == "world_4" and Game.home_due_after("4-3") == 5:
+		# before the final battle Tempo checks in with friends at home
+		Game.home_world = 5
+		Transition.change_scene("res://scenes/home.tscn")
+		return
 	Transition.change_scene("res://scenes/world_map.tscn")

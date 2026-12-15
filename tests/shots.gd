@@ -132,6 +132,65 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "home":
+		get_node("/root/Transition")._toast_box.visible = false
+		for w in [1, 3, 5]:
+			game.home_world = w
+			await scene("res://scenes/home.tscn")
+			var h: Node = get_tree().current_scene
+			await wait(2.2)
+			await shot("home_room_%d" % w)
+			h._player.position.x = h.PC_X
+			await wait(0.3)
+			await shot("home_prompt_%d" % w)
+			h._open_chat()
+			await wait(1.2)
+			var ch: Node = h._chat
+			var n := 0
+			while is_instance_valid(ch) and not ch._done:
+				if not ch._choice.is_empty():
+					n += 1
+					await wait(0.3)
+					if n == 1 or n == 4:
+						await shot("home_chat_%d_q%d" % [w, n])
+					if n == 2:
+						for i in ch._opts.size():
+							if ch._opts[i] != ch._choice["answer"]:
+								ch._pick(i)
+								break
+						await wait(0.5)
+						await shot("home_chat_%d_wrong" % w)
+					ch._pick(ch._opts.find(ch._choice["answer"]))
+					await wait(0.2)
+				else:
+					ch._skip = true
+					await wait(0.05)
+			await wait(1.4)
+			await shot("home_chat_%d_done" % w)
+		game.new_game()
+		game.data["worlds_seen"] = [1, 2, 3, 4]
+		for s2 in 2:
+			game.complete_stage(s2, 100.0, false)
+		await scene("res://scenes/world_map.tscn")
+		var wm: Node = get_tree().current_scene
+		wm._home_btn.grab_focus()
+		await wait(0.6)
+		await shot("home_map_1")
+		game.complete_home(1, 6, 6)
+		for s2 in game.STAGES.size():
+			game.complete_stage(s2, 100.0, false)
+		await scene("res://scenes/world_map.tscn")
+		wm = get_tree().current_scene
+		wm._show_world(5, false)
+		await wait(1.0)
+		wm._home_btn.grab_focus()
+		await wait(0.6)
+		await shot("home_map_5")
+		wm._show_world(1, false)
+		await wait(1.0)
+		await shot("home_map_1_done")
+		get_tree().quit()
+		return
 	if what == "qtypes":
 		# one screenshot per Wh- / Yes-No question type, at the hardest prompt length
 		var qs: Node = get_node("/root/Questions")
