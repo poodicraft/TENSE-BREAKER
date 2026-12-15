@@ -4,7 +4,7 @@
 # It pulls the site and installer from GitHub at a fixed commit, so the
 # 28 MB setup file and the browser build are served from the site itself. Update SHA to redeploy.
 set -e
-SHA=75f5182e2a8196a336c55d3aa5ddb3e983b09cd5
+SHA=b33cbd94603cf85f46c25fb8d1a7f3d4ff4e90dc
 rm -rf public src
 mkdir -p public src
 curl -fsSL "https://codeload.github.com/poodicraft/tense-breaker/tar.gz/$SHA" -o src.tgz
