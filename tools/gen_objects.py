@@ -624,7 +624,10 @@ def boss_will(frame):
 
 
 def boss_paradox(frame):
-    """PARADOX, the Tense Breaker - a cracked crystal hourglass entity (final)."""
+    """PARADOX, the Tense Breaker - a cracked crystal hourglass entity (final).
+    12 frames: for each tense phase (blue, pink, orange, purple sand) an
+    idle, an attack (red eye) and a hurt (X eye) frame."""
+    phase, state = divmod(frame, 3)
     im = Image.new('RGBA', (64, 80))
     d = ImageDraw.Draw(im)
     body = hexc('2b1458')
@@ -639,17 +642,17 @@ def boss_paradox(frame):
     d.line([(16, 10), (24, 20), (20, 28)], fill=crack)
     d.line([(46, 64), (40, 56), (44, 50)], fill=crack)
     # sand
-    sand = [hexc('3f8cff'), hexc('ff2bd6'), hexc('ffb347'), hexc('b46cff')][frame % 4]
+    sand = [hexc('3f8cff'), hexc('ff2bd6'), hexc('ffb347'), hexc('b46cff')][phase]
     d.polygon([(20, 14), (44, 14), (34, 34), (30, 34)], fill=sand)
     d.polygon([(32, 44), (46, 70), (18, 70)], fill=shade(sand, 0.8))
     d.line([(32, 34), (32, 60)], fill=sand)
     # eye
-    if frame == 3:
+    if state == 2:
         d.line([(26, 36), (38, 44)], fill=hexc('ffffff'), width=2)
         d.line([(38, 36), (26, 44)], fill=hexc('ffffff'), width=2)
     else:
         d.ellipse((24, 33, 40, 47), fill=hexc('ffffff'))
-        pc = hexc('ff3355') if frame == 2 else K
+        pc = hexc('ff3355') if state == 1 else K
         d.ellipse((29, 36, 35, 44), fill=pc)
         d.rectangle((30, 37, 31, 38), fill=hexc('ffffff'))
     return add_outline(im)
@@ -658,7 +661,8 @@ def boss_paradox(frame):
 def build_bosses():
     for name, fn in (('boss_routine', boss_routine), ('boss_glitch', boss_glitch), ('boss_king', boss_king),
                      ('boss_will', boss_will), ('boss_paradox', boss_paradox)):
-        save(sheet([fn(i) for i in range(4)]), name)
+        n = 12 if name == 'boss_paradox' else 4
+        save(sheet([fn(i) for i in range(n)]), name)
 
 
 # ------------------------------------------------------------------ icon

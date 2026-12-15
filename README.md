@@ -76,8 +76,10 @@ headers (set in `website/vercel.json`).
   build platforms, bonus chests, Golden Scroll speed challenges and Grammar Guardians
   that can only be beaten with a correct answer.
 - **Five bosses** (Mr. Routine, Glitch the Livestreamer, King Yesterday, Commander Will
-  and PARADOX) with health bars and attack patterns. Grab the Grammar Crystal during
-  the fight and answer correctly to land a hit; wrong answers make the boss angrier.
+  and PARADOX) with health bars and attack patterns. A "How to win" card explains the
+  rules first. After every attack the boss rests and a Grammar Crystal appears (with a
+  TOUCH! arrow); answer correctly to land a hit and win back a heart, while wrong
+  answers make the boss a little faster. Every attack is announced by a warning flash.
 - **Progression**: XP and player levels, coins, an upgrade shop (extra hearts, double
   jump, coin magnet, more time, extra lives, hint tokens), seven skins, 3 Time Shards
   hidden in every stage, 25 achievements and autosave.

@@ -2,7 +2,9 @@ class_name UITheme
 extends RefCounted
 ## Builds the shared pixel-art UI theme in code.
 
-## Body text uses Lexend, a typeface designed for easy reading.
+## Body text uses Lexend (a typeface designed for easy reading) drawn on the
+## game's own pixel grid with no smoothing: every letter keeps its clear,
+## familiar shape but looks crisp and a little pixelated, like the art.
 const FONT_PATH := "res://assets/fonts/Lexend.ttf"
 const FONT_WEIGHT := 500
 const FONT_BOLD_WEIGHT := 700
@@ -23,11 +25,25 @@ static func _plain(path: String, weight: int) -> Font:
 	var key := "%s@%d" % [path, weight]
 	if not _fonts.has(key):
 		var fv := FontVariation.new()
-		fv.base_font = load(path)
+		fv.base_font = _pixel_base(path)
 		var ts := TextServerManager.get_primary_interface()
 		fv.opentype_features = {ts.name_to_tag("liga"): 0, ts.name_to_tag("clig"): 0}
 		fv.variation_opentype = {ts.name_to_tag("wght"): weight}
 		_fonts[key] = fv
+	return _fonts[key]
+
+
+## The font file set up to render at the 640x360 game resolution (each font
+## pixel becomes a 2x2 block on a 1280x720 window) without anti-aliasing.
+static func _pixel_base(path: String) -> FontFile:
+	var key := "base:" + path
+	if not _fonts.has(key):
+		var ff: FontFile = load(path)
+		ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		ff.oversampling = 1.0
+		ff.hinting = TextServer.HINTING_LIGHT
+		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		_fonts[key] = ff
 	return _fonts[key]
 
 

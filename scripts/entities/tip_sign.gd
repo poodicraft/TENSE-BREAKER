@@ -6,6 +6,7 @@ var text := ""
 var level: Node
 var _bubble: PanelContainer
 var _icon: Label
+var _base_x := 0.0
 
 
 func _ready() -> void:
@@ -39,6 +40,7 @@ func _ready() -> void:
 	if level and "w" in level:
 		bx = minf(bx, level.w * 16 - 4.0 - global_position.x - _bubble.size.x)
 	_bubble.position = Vector2(bx, -_bubble.size.y - 16)
+	_base_x = bx
 
 
 func _process(_d: float) -> void:
@@ -49,4 +51,12 @@ func _process(_d: float) -> void:
 	var near := absf(d.x) < 70 and absf(d.y) < 80
 	var target := 1.0 if near else 0.0
 	_bubble.modulate.a = move_toward(_bubble.modulate.a, target, _d * 5.0)
+	if _bubble.modulate.a > 0.0:
+		# keep the whole bubble on screen, even when the camera is scrolled
+		var ct := get_viewport().get_canvas_transform()
+		var left := -ct.origin.x / ct.get_scale().x
+		var right := left + get_viewport().get_visible_rect().size.x / ct.get_scale().x
+		var bx := maxf(_base_x, left + 4.0 - global_position.x)
+		bx = minf(bx, right - 4.0 - global_position.x - _bubble.size.x)
+		_bubble.position.x = bx
 	_icon.visible = not near

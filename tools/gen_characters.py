@@ -149,7 +149,13 @@ def compose(head, torso, legs, head_dy=0, torso_dy=0):
                 for x, ch in enumerate(r):
                     if ch != '.':
                         img_rows[yy][x] = ch
-    put(legs, 16)
+    if torso_dy < 0:
+        # body bobs up on passing frames: stretch the legs so they stay
+        # attached to the hoodie instead of leaving an empty row
+        legs = [legs[0]] * (-torso_dy) + list(legs)
+        put(legs, 16 + torso_dy)
+    else:
+        put(legs, 16)
     put(torso, 10 + torso_dy)
     put(head, 0 + head_dy)
     return [''.join(r) for r in img_rows]
@@ -161,10 +167,12 @@ def player_frames():
     f.append(compose(HEAD, TORSO['down'], LEGS['idle']))
     f.append(compose(HEAD, TORSO['down'], LEGS['idle'], head_dy=1, torso_dy=1))
     f.append(compose(HEAD_BLINK, TORSO['down'], LEGS['idle']))
-    f.append(compose(HEAD, TORSO['swingA'], LEGS['run0']))
-    f.append(compose(HEAD, TORSO['down'], LEGS['run1'], head_dy=-1, torso_dy=-1))
-    f.append(compose(HEAD, TORSO['swingB'], LEGS['run2']))
-    f.append(compose(HEAD, TORSO['down'], LEGS['run3'], head_dy=-1, torso_dy=-1))
+    # run cycle: body dips 1px on the wide strides and stands tall on the
+    # passing frames (never raised above row 0, so the hair isn't clipped)
+    f.append(compose(HEAD, TORSO['swingA'], LEGS['run0'], head_dy=1, torso_dy=1))
+    f.append(compose(HEAD, TORSO['down'], LEGS['run1']))
+    f.append(compose(HEAD, TORSO['swingB'], LEGS['run2'], head_dy=1, torso_dy=1))
+    f.append(compose(HEAD, TORSO['down'], LEGS['run3']))
     f.append(compose(HEAD, TORSO['up'], LEGS['jump']))
     f.append(compose(HEAD, TORSO['swingB'], LEGS['fall']))
     hurt_head = override(HEAD, {7: "KHhSSSSSKKSSKKK.", 8: ".KhSSSSSSSSSSKK.", 9: "..KSSSSSSKKsSK.."})

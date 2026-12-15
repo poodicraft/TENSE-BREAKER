@@ -288,12 +288,21 @@ def build_props():
         "...KKKKKKKKK....", ".......KGK......", ".......KGK......", ".......KGK......",
         ".......KGK......", ".......KGK......", "......KKGKK.....", "......KGGGK....."],
         {'K': K, 'B': hexc('3f8cff'), 'W': hexc('ffffff'), 'R': hexc('ff4d6d'), 'G': hexc('6c7689')}))
+    # fence: a tileable segment (two posts + rails running to the right edge)
+    # and an end post that closes the run, so fences read as one long fence
+    fence_pal = {'K': K, 'W': hexc('fdf6e3'), 'w': hexc('d9cfb8')}
     P('w1_fence', from_ascii([
         "................", "................", "................", "................",
-        "..KK......KK....", ".KWWK....KWWK...", ".KWWKKKKKKWWKKKK", ".KWWWWWWWWWWWWWW",
-        ".KWWKKKKKKWWKKKK", ".KWWK....KWWK...", ".KWWKKKKKKWWKKKK", ".KWWWWWWWWWWWWWW",
-        ".KWWKKKKKKWWKKKK", ".KWWK....KWWK...", ".KWWK....KWWK...", ".KKKK....KKKK..."],
-        {'K': K, 'W': hexc('fdf6e3')}))
+        ".KK......KK.....", "KWWK....KWWK....", "KWwKKKKKKWwKKKKK", "KWWWWWWWWWWWWWWW",
+        "KWwKKKKKKWwKKKKK", "KWwK....KWwK....", "KWwKKKKKKWwKKKKK", "KWWWWWWWWWWWWWWW",
+        "KWwKKKKKKWwKKKKK", "KWwK....KWwK....", "KWwK....KWwK....", "KKKK....KKKK...."],
+        fence_pal))
+    P('w1_fence_end', from_ascii([
+        "................", "................", "................", "................",
+        ".KK.............", "KWWK............", "KWwK............", "KWWK............",
+        "KWwK............", "KWwK............", "KWwK............", "KWWK............",
+        "KWwK............", "KWwK............", "KWwK............", "KKKK............"],
+        fence_pal))
     # ---- world 2
     P('w2_antenna', from_ascii([
         ".......KK.......", "......KPPK......", ".......KK.......", ".......KK.......",

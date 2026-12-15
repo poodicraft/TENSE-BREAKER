@@ -132,6 +132,26 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "bosses":
+		for i in game.STAGES.size():
+			if not game.STAGES[i]["boss"]:
+				continue
+			var sid: String = game.STAGES[i]["id"]
+			game.current_stage_index = i
+			await scene("res://scenes/level.tscn")
+			var lvl: Node = get_tree().current_scene
+			await wait(4.2)
+			await shot("boss_%s_guide" % sid)
+			for g in lvl.overlay_layer.get_children():
+				if g is BossGuide:
+					g._close()
+			await wait(1.5)
+			await shot("boss_%s_rest" % sid)
+			lvl.player.invuln = 99.0
+			await wait(lvl.boss.rest_time() + 1.2)
+			await shot("boss_%s_attack" % sid)
+			await wait(1.0)
+			await shot("boss_%s_attack2" % sid)
 	if what == "touch":
 		get_node("/root/Transition")._toast_box.visible = false
 		game.set_touch_mode(true)

@@ -10,11 +10,11 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "Tense Breaker - A Grammar Adventure Through Time"
 
-VIProductVersion "1.3.0.0"
+VIProductVersion "1.4.0.0"
 VIAddVersionKey "ProductName" "Tense Breaker"
 VIAddVersionKey "FileDescription" "Tense Breaker Setup"
-VIAddVersionKey "FileVersion" "1.3.0"
-VIAddVersionKey "ProductVersion" "1.3.0"
+VIAddVersionKey "FileVersion" "1.4.0"
+VIAddVersionKey "ProductVersion" "1.4.0"
 VIAddVersionKey "CompanyName" "Tense Breaker Team"
 VIAddVersionKey "LegalCopyright" "Tense Breaker Team"
 
@@ -49,7 +49,7 @@ Section "Install"
   WriteRegStr HKCU "Software\TenseBreaker" "InstallDir" "$INSTDIR"
   !define UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TenseBreaker"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "Tense Breaker"
-  WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "1.3.0"
+  WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "1.4.0"
   WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "Tense Breaker Team"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\TenseBreaker.exe"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" "$\"$INSTDIR\Uninstall.exe$\""

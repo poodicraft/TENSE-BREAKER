@@ -1,8 +1,10 @@
 class_name Boss
 extends Node2D
-## Base class for all bosses. Bosses cycle through attack patterns; between
-## attacks a Grammar Crystal appears. Touching it starts a question and every
-## correct answer deals one hit. Wrong answers enrage the boss (faster attacks).
+## Base class for all bosses. A fight is a simple, readable loop:
+##   1. the boss does ONE attack (always announced by a warning flash),
+##   2. then it rests for a few seconds and a Grammar Crystal appears,
+##   3. touching the crystal asks a question: a right answer hits the boss.
+## Wrong answers make the boss a little faster (capped, never unfair).
 
 const FLOOR_Y := 320.0
 const ARENA_L := 24.0
@@ -21,6 +23,9 @@ var stunned := false
 var floating := false
 var attacks: Array[String] = []
 var question_seconds := 28.0
+## One short sentence on how to dodge this boss (shown on the How-to-win card).
+var tip := ""
+var resting := false
 
 var sprite: AnimatedSprite2D
 var body_area: Area2D
@@ -105,8 +110,8 @@ func start() -> void:
 
 
 func _loop() -> void:
-	await wait(0.8)
-	var since_crystal := 0
+	# open with a free crystal so the player learns the loop right away
+	await _rest()
 	while _alive():
 		while stunned and _alive():
 			await wait(0.1)
@@ -114,15 +119,59 @@ func _loop() -> void:
 			return
 		var choice := _pick_attack()
 		sprite.play("attack")
+		_hint("attack")
 		await run_attack(choice)
 		if not _alive():
 			return
 		sprite.play("idle")
-		since_crystal += 1
-		if since_crystal >= 1:
-			level.spawn_crystal()
-			since_crystal = 0
-		await wait(tm(1.1))
+		await _rest()
+
+
+## Seconds the boss rests after each attack (a little shorter as it weakens).
+func rest_time() -> float:
+	return 5.0 - 1.2 * float(hits) / float(max_hits)
+
+
+## The calm window: a crystal appears and the boss stops attacking until the
+## crystal is used (and the question answered) or the rest time runs out.
+func _rest() -> void:
+	if not _alive():
+		return
+	resting = true
+	_clear_attacks()
+	level.spawn_crystal()
+	_hint("rest")
+	var t := 0.0
+	var limit := rest_time()
+	while _alive() and t < limit and not stunned:
+		await wait(0.1)
+		t += 0.1
+	while stunned and _alive():
+		await wait(0.1)
+	resting = false
+	if _alive():
+		await wait(0.5)
+
+
+## Leftover bullets fade away when the boss rests, so the calm is real.
+func _clear_attacks() -> void:
+	for p in get_tree().get_nodes_in_group("boss_projectile"):
+		if is_instance_valid(p) and p is Node2D:
+			FX.burst(level.entities, p.global_position, Color(1, 1, 1, 0.8), 4, 40, 0.25, 0)
+			p.queue_free()
+	for m in get_tree().get_nodes_in_group("boss_minion"):
+		if is_instance_valid(m) and m.alive:
+			m.defeat()
+
+
+func _hint(state: String) -> void:
+	if level == null or level.hud == null:
+		return
+	match state:
+		"rest":
+			level.hud.boss_hint("The boss is resting! Touch the CRYSTAL and answer!", Color("ffd23f"))
+		"attack":
+			level.hud.boss_hint("Dodge! Red flashes show where the attack will land.", Color("ff8a9a"))
 
 
 func _pick_attack() -> String:
@@ -166,7 +215,7 @@ func wait(t: float) -> void:
 
 
 func tempo() -> float:
-	return 1.0 + 0.35 * float(hits) / float(max_hits) + rage
+	return 1.0 + 0.2 * float(hits) / float(max_hits) + rage
 
 
 func tm(t: float) -> float:
@@ -250,6 +299,10 @@ func atk_slam() -> void:
 	# hop toward the player, land with shockwaves on both sides
 	for i in (2 if hits >= max_hits / 2 else 1):
 		var tx := clampf(player_pos().x, ARENA_L + 30, ARENA_R - 30)
+		warn_rect(Rect2(tx - 30, FLOOR_Y - 12, 60, 12), tm(0.6))
+		await wait(tm(0.6))
+		if not _alive():
+			return
 		var start := position
 		var dur := tm(0.8)
 		var tw := create_tween()
@@ -264,31 +317,32 @@ func atk_slam() -> void:
 		FX.dust(level.entities, position + Vector2(-16, 0), -1.0)
 		FX.dust(level.entities, position + Vector2(16, 0), 1.0)
 		for d in [-1, 1]:
-			proj(Vector2(position.x + d * 26, FLOOR_Y - 6), Vector2(d * 150.0 * tempo(), 0), "shockwave", {"life": 4.0})
-		await wait(tm(0.5))
+			proj(Vector2(position.x + d * 26, FLOOR_Y - 6), Vector2(d * 130.0 * tempo(), 0), "shockwave", {"life": 4.0})
+		await wait(tm(0.7))
 
 
 func atk_rings() -> void:
 	Audio.sfx("bell")
 	sprite.play("attack")
-	await wait(tm(0.4))
-	var n := 8 if hits < max_hits / 2 else 12
-	for wave in 2:
+	# a slow, gappy ring of bells: slip through a gap or hop onto a platform
+	await wait(tm(0.6))
+	var n := 6 if hits < max_hits / 2 else 8
+	for wave in (1 if hits < max_hits / 2 else 2):
 		var off := wave * PI / n
 		for i in n:
 			var a := off + TAU * i / n
-			proj(global_position + Vector2(0, -frame_size.y * 0.6), Vector2.from_angle(a) * 75.0 * tempo(), "ring", {"pierce": true, "life": 7.0})
+			proj(global_position + Vector2(0, -frame_size.y * 0.6), Vector2.from_angle(a) * 62.0 * tempo(), "ring", {"pierce": true, "life": 6.0})
 		Audio.sfx("bell", 0.1, -4.0)
-		await wait(tm(0.7))
+		await wait(tm(1.0))
 
 
 func atk_gears() -> void:
-	for i in 3:
+	for i in (2 if hits < max_hits / 2 else 3):
 		var to := player_pos() - global_position
-		var vx := clampf(to.x * 1.1, -220, 220) + randf_range(-30, 30)
+		var vx := clampf(to.x * 1.1, -200, 200) + randf_range(-30, 30)
 		proj(global_position + Vector2(0, -frame_size.y * 0.7), Vector2(vx, -260), "gear", {"gravity": 420.0, "spin": 10.0, "life": 4.0})
 		Audio.sfx("shoot")
-		await wait(tm(0.45))
+		await wait(tm(0.6))
 
 
 func atk_laser_sweep() -> void:
@@ -312,7 +366,7 @@ func atk_pixel_rain() -> void:
 	var cols := []
 	var px := player_pos().x
 	cols.append(px)
-	for i in 4 + int(rage * 4):
+	for i in 3 + int(rage * 4):
 		cols.append(randf_range(ARENA_L + 16, ARENA_R - 16))
 	for x in cols:
 		warn_rect(Rect2(x - 8, 32, 16, FLOOR_Y - 32), tm(0.8), Color(0.2, 0.95, 1.0))
@@ -394,7 +448,7 @@ func teleport_random() -> void:
 func atk_sword_rain() -> void:
 	var px := player_pos().x
 	var xs := []
-	var n := 5 + int(rage * 4) + (2 if hits >= max_hits / 2 else 0)
+	var n := 4 + int(rage * 4) + (2 if hits >= max_hits / 2 else 0)
 	for i in n:
 		xs.append(clampf(px + (i - n / 2) * 34 + randf_range(-6, 6), ARENA_L + 8, ARENA_R - 8))
 	xs.shuffle()
@@ -436,11 +490,11 @@ func atk_bone_pillars() -> void:
 
 
 func atk_missiles() -> void:
-	for i in 3 + (1 if hits >= max_hits / 2 else 0):
+	for i in 2 + (1 if hits >= max_hits / 2 else 0):
 		var dir := Vector2(randf_range(-1, 1), -1).normalized()
-		proj(global_position + Vector2(0, -20), dir * 110.0, "missile", {"homing": 1.6 + rage, "life": 4.2})
+		proj(global_position + Vector2(0, -20), dir * 100.0, "missile", {"homing": 0.9 + rage * 0.5, "life": 3.4})
 		Audio.sfx("shoot")
-		await wait(tm(0.35))
+		await wait(tm(0.5))
 	await wait(tm(0.6))
 
 
@@ -462,18 +516,18 @@ func atk_bombs() -> void:
 
 
 func atk_meteors() -> void:
-	var n := 7 + int(rage * 5)
+	var n := 5 + int(rage * 4)
 	for i in n:
 		var tx := randf_range(ARENA_L + 20, ARENA_R - 20)
 		if i == 0:
 			tx = player_pos().x
-		warn_rect(Rect2(tx - 10, FLOOR_Y - 8, 20, 8), 0.6, Color(1, 0.6, 0.2))
+		warn_rect(Rect2(tx - 10, FLOOR_Y - 8, 20, 8), 0.6 + 1.6 / tempo(), Color(1, 0.6, 0.2))
 		var from := Vector2(tx + 140, -20)
 		var v := (Vector2(tx, FLOOR_Y) - from).normalized() * 230.0 * tempo()
 		get_tree().create_timer(0.35, false).timeout.connect(func():
 			if _alive():
 				proj(from, v, "meteor", {"life": 3.0}))
-		await wait(tm(0.22))
+		await wait(tm(0.32))
 	Audio.sfx("explosion", 0.1, -8.0)
 	await wait(1.0)
 
@@ -534,7 +588,7 @@ func take_hit() -> void:
 		_die()
 		return
 	_on_hit()
-	await wait(1.3)
+	await wait(1.8)
 	stunned = false
 	if _alive():
 		sprite.play("idle")
@@ -546,7 +600,7 @@ func _on_hit() -> void:
 
 
 func enrage() -> void:
-	rage = minf(rage + 0.15, 0.6)
+	rage = minf(rage + 0.08, 0.24)
 	Audio.sfx("boss_roar", 0.0, -4.0)
 	FX.float_text(level.entities, global_position + Vector2(0, -frame_size.y - 10), "ENRAGED!", Color("ff5d73"), 13)
 	var tw := create_tween()

@@ -14,9 +14,9 @@ def w1_1():
     L = Level('w1_1', 206, world=1, bg='w1', music='world1', tense='present_simple', dmin=1, dmax=1, timer=25)
     L.ground(0, 26, 18)
     L.set(2, 17, 'P')
-    L.tip(5, 16, 'Move with A / D or the Arrow keys.')
+    L.tip(5, 16, 'Move with A / D or the Arrow keys.|Move with the arrow buttons.')
     L.coins(8, 16, 5)
-    L.tip(16, 16, 'Jump with SPACE, W or Up. Hold to jump higher!')
+    L.tip(16, 16, 'Jump with SPACE, W or Up. Hold to jump higher!|Tap JUMP to jump. Hold it to jump higher!')
     L.block(20, 16, 26, 17)
     L.coins(21, 14, 5)
     # gap 27-29
@@ -27,7 +27,7 @@ def w1_1():
     # gap 45-48
     L.arc(45, 15, 4)
     L.ground(49, 72, 18)
-    L.tip(53, 16, 'A Grammar Gate! Stand next to it and press E.')
+    L.tip(53, 16, 'A Grammar Gate! Stand next to it and press E.|A Grammar Gate! Stand next to it and tap USE.')
     L.set(60, 17, 'D')
     L.set(65, 17, 'C')
     L.coins(67, 16, 4)
@@ -159,18 +159,27 @@ def arena(name, world, bg, music, tense, boss, dmin, dmax, platforms='std', **ex
     L.ground(0, 39, 20)
     L.fill(0, 0, 0, 19, '#')
     L.fill(39, 0, 39, 19, '#')
+    # Platforms are one-way ('=') and stacked in 3-tile (48 px) steps so a
+    # normal jump (about 64 px high) always reaches the next level comfortably:
+    # floor (row 20) -> low (row 17) -> middle (row 14) -> top (row 11).
     if platforms == 'std':
-        L.plat(5, 16, 6)
-        L.plat(29, 16, 6)
-        L.plat(16, 12, 8)
-    elif platforms == 'high':
-        L.plat(4, 16, 5)
-        L.plat(31, 16, 5)
-        L.plat(11, 12, 5)
-        L.plat(24, 12, 5)
+        L.plat(3, 17, 6)
+        L.plat(31, 17, 6)
+        L.plat(9, 14, 5)
+        L.plat(26, 14, 5)
+        L.plat(15, 11, 10)
+        spots = [(3, 19), (36, 19), (19, 19), (5, 16), (34, 16), (11, 13), (28, 13), (19, 10)]
+    else:  # 'high': two separate top ledges, open middle
+        L.plat(3, 17, 5)
+        L.plat(32, 17, 5)
+        L.plat(9, 14, 4)
+        L.plat(27, 14, 4)
+        L.plat(14, 11, 4)
+        L.plat(22, 11, 4)
+        spots = [(3, 19), (36, 19), (19, 19), (5, 16), (34, 16), (10, 13), (29, 13), (15, 10), (24, 10)]
     L.set(4, 19, 'P')
     L.set(30, 19, 'K')
-    for (x, y) in [(3, 19), (36, 19), (19, 11), (7, 15), (31, 15), (19, 19)]:
+    for (x, y) in spots:
         L.set(x, y, 'c')
     return L
 

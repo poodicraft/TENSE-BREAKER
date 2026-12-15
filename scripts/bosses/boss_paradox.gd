@@ -20,6 +20,7 @@ func _setup() -> void:
 	sheet = "res://assets/sprites/boss_paradox.png"
 	frame_size = Vector2i(64, 80)
 	max_hits = 8
+	tip = "He uses the moves of ALL the other bosses and switches tense every 2 hits. Read each question carefully!"
 	floating = true
 	question_seconds = 25.0
 
@@ -40,7 +41,12 @@ func _apply_phase() -> void:
 	attacks.clear()
 	for a in p["attacks"]:
 		attacks.append(a)
-	sprite.frame = phase % 2
+	# the sheet holds idle / attack / hurt frames for each tense colour
+	var b := phase * 3
+	var anim := sprite.animation
+	sprite.sprite_frames = FX.frames(sheet, frame_size.x, frame_size.y, {
+		"idle": [[b], 1, true], "attack": [[b + 1], 1, false], "hurt": [[b + 2], 1, false]})
+	sprite.play(anim if sprite.sprite_frames.has_animation(anim) else &"idle")
 	for i in _orbit.size():
 		_orbit[i].modulate = Color(1, 1, 1, 1.0 if i >= phase else 0.25)
 

@@ -557,6 +557,13 @@ func _spawn_props() -> void:
 			if not clear:
 				break
 			var name: String = list[_rng.randi() % list.size()]
+			if name == "w1_fence":
+				var run := _fence_run(x, y)
+				if run < 3:
+					break
+				_place_fence(x, y, run)
+				last_x = x + run
+				break
 			var tex: Texture2D = load("res://assets/sprites/props/%s.png" % name)
 			if tex.get_width() > 16 and (cell(x + 1, y) != "#" or _is_ground(x + 1, y - 1)):
 				break
@@ -572,6 +579,36 @@ func _spawn_props() -> void:
 			add_child(s)
 			last_x = x
 			break
+
+
+## How many tiles (up to 6) a fence can run along flat, empty ground from x.
+func _fence_run(x: int, y: int) -> int:
+	var n := 0
+	while n < 6 and x + n < w - 2:
+		var xx := x + n
+		if cell(xx, y) != "#" or _is_ground(xx, y - 1):
+			break
+		var ok := true
+		for dy in range(1, 4):
+			var cc := cell(xx, y - dy)
+			if cc != " " and cc != "o":
+				ok = false
+		if not ok:
+			break
+		n += 1
+	return n
+
+
+## A continuous fence: tileable segments closed by an end post.
+func _place_fence(x: int, y: int, run: int) -> void:
+	for i in run:
+		var s := Sprite2D.new()
+		s.texture = load("res://assets/sprites/props/%s.png" % ("w1_fence" if i < run - 1 else "w1_fence_end"))
+		s.centered = false
+		s.position = Vector2((x + i) * T, y * T - 16)
+		s.z_index = -3
+		s.name = "Fence%d_%d" % [x, i]
+		add_child(s)
 
 
 func _spawn_player() -> void:
@@ -994,6 +1031,8 @@ func complete_stage() -> void:
 	_prompt.visible = false
 	Audio.sfx("portal")
 	await get_tree().create_timer(0.6).timeout
+	if not is_inside_tree():
+		return
 	Audio.play_jingle("jingle_victory" if is_boss else "jingle_clear")
 	for i in 3:
 		if shards_run[i]:
@@ -1058,9 +1097,29 @@ func _start_boss() -> void:
 	await get_tree().create_timer(2.6).timeout
 	if not is_inside_tree():
 		return
+	await show_boss_guide()
+	if not is_inside_tree():
+		return
 	player.controls_locked = false
 	hud.show_boss(boss.display_name, boss.max_hits)
 	boss.start()
+
+
+## The "How to win" card: explains the crystal loop before every boss fight.
+func show_boss_guide() -> void:
+	busy = true
+	get_tree().paused = true
+	var g := BossGuide.new()
+	g.boss_name = boss.display_name
+	g.hits = boss.max_hits
+	g.tip = boss.tip
+	overlay_layer.add_child(g)
+	await g.closed
+	if not is_inside_tree():
+		return
+	get_tree().paused = false
+	player.lock_jump_briefly()
+	busy = false
 
 
 func spawn_crystal() -> void:
@@ -1089,15 +1148,24 @@ func boss_crystal_touched(c: BossCrystal) -> void:
 	var ok := await ask("BOSS CHALLENGE", boss.question_tense(), lo, hi, boss.question_time(), 20 + 5 * hi)
 	if not is_instance_valid(boss):
 		return
+	# after every answer: clear the screen and give a short safe moment
+	boss.on_player_respawn()
+	if not player.dead:
+		player.invuln = maxf(player.invuln, 1.2)
 	if ok:
 		boss.take_hit()
 		hud.set_boss(boss.max_hits - boss.hits)
+		if not player.dead and player.hp < player.max_hp and not boss.defeated:
+			player.heal(1)
+			FX.float_text(entities, player.global_position + Vector2(0, -28), "+1 HEART", Color("ff5d73"), 11)
 	else:
 		boss.enrage()
+		hud.boss_hint("Wrong answer! The boss got a bit faster.", Color("ff8a9a"))
 
 
 func on_boss_defeated() -> void:
 	hud.hide_boss()
+	hud.boss_hint("")
 	if not player.hurt_this_stage:
 		Game.unlock("flawless")
 	var ach := {"routine": "boss1", "glitch": "boss2", "king": "boss3", "will": "boss4", "paradox": "final"}

@@ -10,6 +10,7 @@ var _backup := ""
 var _had_save := false
 var answer_mode := "correct"     # auto-answer behaviour for question panels
 var answered := 0
+var auto_close_guides := true    # press FIGHT! on boss "how to win" cards
 
 
 func check(cond: bool, what: String) -> void:
@@ -57,6 +58,10 @@ func seconds(t: float) -> void:
 
 func _process(_delta: float) -> void:
 	_auto_answer()
+	if auto_close_guides:
+		for g in _find(root, BossGuide):
+			if g.is_node_ready() and not g._btn.disabled:
+				g._btn.pressed.emit()
 
 
 func _auto_answer() -> void:
@@ -102,6 +107,12 @@ func _run() -> void:
 	# "-- touch" runs only the touch control tests
 	if "touch" in OS.get_cmdline_user_args():
 		await _test_touch(game)
+	elif "arenas" in OS.get_cmdline_user_args():
+		await _test_boss_guide(game)
+		await _test_arena_bot(game)
+		await _test_boss_survival(game)
+	elif "survival" in OS.get_cmdline_user_args():
+		await _test_boss_survival(game)
 	else:
 		_test_scripts()
 		_test_questions()
@@ -111,6 +122,9 @@ func _run() -> void:
 		await _test_levels(game)
 		await _test_touch(game)
 		await _test_challenges(game)
+		await _test_boss_guide(game)
+		await _test_arena_bot(game)
+		await _test_boss_survival(game)
 		await _test_bosses(game)
 		await _test_death(game)
 	# restore save
@@ -713,6 +727,315 @@ func _test_bosses(game: Node) -> void:
 	check(game.data["game_completed"], "game completed flag")
 	check(game.skin_unlocked("shadow"), "shadow skin unlocked")
 	print("bosses: ok")
+
+
+# ------------------------------------------------------------------ boss rules card
+func _test_boss_guide(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	auto_close_guides = false
+	var lvl := await _load_stage(game, game.stage_index("1-3"))
+	await seconds(4.0)
+	var guides := _find(root, BossGuide)
+	check(guides.size() == 1, "how-to-win card shown before the boss fight")
+	check(paused and lvl.player.controls_locked, "fight waits for the card")
+	check(lvl.boss != null and not lvl.boss._running, "boss idle while the card is open")
+	if guides.size() == 1:
+		var txt := _all_text(guides[0])
+		check("CRYSTAL" in txt and "4 times" in txt, "card explains crystal + hits")
+		check(lvl.boss.tip != "" and lvl.boss.tip in txt, "card shows the dodge tip")
+		guides[0]._btn.pressed.emit()
+	await seconds(0.5)
+	check(not paused and not lvl.player.controls_locked, "card closes and the fight starts")
+	check(lvl.boss._running, "boss running after FIGHT!")
+	await seconds(0.5)
+	var crystals := get_nodes_in_group("boss_crystal")
+	check(crystals.size() == 1, "a crystal appears right away (rest window)")
+	check(lvl.boss.resting, "boss rests while the first crystal is up")
+	var hint: Label = lvl.hud.find_child("BossHint", true, false)
+	check(hint != null and "CRYSTAL" in hint.text, "HUD tells the player to touch the crystal")
+	if crystals.size() == 1:
+		check(crystals[0].get_node_or_null("Pointer") != null, "crystal has a TOUCH! arrow")
+	# a right answer hits the boss, heals the player and clears the screen
+	lvl.player.hp = 1
+	lvl.player.hp_changed.emit(1, lvl.player.max_hp)
+	if crystals.size() == 1:
+		lvl.boss_crystal_touched(crystals[0])
+	await seconds(2.5)
+	check(lvl.boss.hits == 1, "right answer = 1 hit")
+	check(lvl.player.hp == 2, "right answer heals 1 heart")
+	auto_close_guides = true
+	print("boss guide: ok")
+
+
+func _all_text(n: Node) -> String:
+	var out := ""
+	if n is Label or n is Button:
+		out += n.text + "\n"
+	for c in n.get_children():
+		out += _all_text(c)
+	return out
+
+
+# ------------------------------------------------------------------ arena bot
+## A bot with real (simulated keyboard) input climbs to EVERY crystal spot of
+## every boss arena and wins the fight by answering. The boss is made harmless
+## here: this proves the arenas are reachable and the fight loop completes.
+func _test_arena_bot(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	answer_mode = "correct"
+	for i in game.STAGES.size():
+		if not game.STAGES[i]["boss"]:
+			continue
+		var sid: String = game.STAGES[i]["id"]
+		var lvl := await _load_stage(game, i)
+		var spots: Array = lvl.crystal_spots.duplicate()
+		lvl.crystal_spots = [spots[0]]
+		var guard := 0
+		while (lvl.boss == null or not lvl.boss._running) and guard < 200:
+			guard += 1
+			await seconds(0.1)
+		var boss: Node = lvl.boss
+		if boss == null:
+			check(false, "arena boss exists " + sid)
+			continue
+		boss.attacks.clear()
+		boss.attacks.append("none")
+		boss.body_area.set_deferred("monitorable", false)
+		boss.max_hits = spots.size()
+		var surfaces := _surfaces(lvl)
+		var reached := 0
+		for k in spots.size():
+			# the boss's next crystal appears exactly on the spot under test
+			lvl.crystal_spots = [spots[k]]
+			var c: Node = null
+			guard = 0
+			while c == null and guard < 200:
+				guard += 1
+				var cs := get_nodes_in_group("boss_crystal")
+				if cs.size() > 0 and not lvl.busy:
+					c = cs[0]
+				else:
+					await seconds(0.1)
+			if c == null:
+				check(false, "crystal %d appears %s" % [k, sid])
+				break
+			check(c.position == spots[k], "crystal placed on spot %d" % k)
+			var hits_before: int = boss.hits
+			lvl.lives = 9
+			lvl.player.hp = lvl.player.max_hp
+			var ok := await _bot_reach(lvl, surfaces, spots[k])
+			guard = 0
+			while boss.hits == hits_before and guard < 60:
+				guard += 1
+				await seconds(0.1)
+			check(ok and boss.hits == hits_before + 1, "bot reaches crystal %s (%d,%d) in %s" % [str(k), int(spots[k].x), int(spots[k].y), sid])
+			if boss.hits == hits_before + 1:
+				reached += 1
+			_release_all()
+			await seconds(0.4)
+		check(reached == spots.size(), "all %d crystal spots reachable in %s" % [spots.size(), sid])
+		guard = 0
+		while is_instance_valid(boss) and not boss.defeated and guard < 50:
+			guard += 1
+			await seconds(0.1)
+		check(is_instance_valid(boss) and boss.defeated, "bot beats the boss in " + sid)
+		await seconds(8.0)
+	_release_all()
+	print("arena bot: ok")
+
+
+## Real fights, real attacks: a bot that NEVER dodges only walks/jumps to each
+## crystal and answers. If even this bot wins with the normal 3 lives, every
+## boss is clearly beatable for a player who also dodges.
+func _test_boss_survival(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	answer_mode = "correct"
+	for i in game.STAGES.size():
+		if not game.STAGES[i]["boss"]:
+			continue
+		var sid: String = game.STAGES[i]["id"]
+		var lvl := await _load_stage(game, i)
+		var guard := 0
+		while (lvl.boss == null or not lvl.boss._running) and guard < 200:
+			guard += 1
+			await seconds(0.1)
+		var boss: Node = lvl.boss
+		var surfaces := _surfaces(lvl)
+		var lives0: int = lvl.lives
+		var t0 := Time.get_ticks_msec()
+		while is_instance_valid(boss) and not boss.defeated and not lvl.finished \
+				and Time.get_ticks_msec() - t0 < 240000:
+			var cs := get_nodes_in_group("boss_crystal")
+			if cs.size() > 0 and not lvl.busy and not lvl.player.dead and not lvl.player.controls_locked:
+				await _bot_reach(lvl, surfaces, cs[0].position)
+				_release_all()
+			await seconds(0.1)
+		_release_all()
+		var won: bool = is_instance_valid(boss) and boss.defeated
+		print("survival %s: won=%s lives lost=%d time=%.0fs" % [sid, str(won), lives0 - lvl.lives, (Time.get_ticks_msec() - t0) / 1000.0])
+		check(won, "non-dodging bot beats the boss with 3 lives in " + sid)
+		if won:
+			await seconds(8.0)
+	paused = false
+	print("boss survival: ok")
+
+
+func _release_all() -> void:
+	for a in ["move_left", "move_right", "jump", "move_down"]:
+		Input.action_release(a)
+
+
+## Standable surfaces: runs of solid or one-way cells with free space above.
+## Each is {row, x0, x1} in cells (x1 inclusive).
+func _surfaces(lvl: Node) -> Array:
+	var out := []
+	for y in range(1, lvl.h):
+		var x := 1
+		while x < lvl.w - 1:
+			var c: String = lvl.cell(x, y)
+			if (c == "#" or c == "=") and lvl.cell(x, y - 1) != "#" and lvl.cell(x, y - 1) != "=":
+				var x0 := x
+				while x < lvl.w - 1 and (lvl.cell(x, y) == "#" or lvl.cell(x, y) == "=") and lvl.cell(x, y - 1) != "#":
+					x += 1
+				out.append({"row": y, "x0": x0, "x1": x - 1})
+			else:
+				x += 1
+	return out
+
+
+func _surface_at(surfaces: Array, pos: Vector2) -> int:
+	var cx := int(floor(pos.x / 16.0))
+	var row := int(round(pos.y / 16.0))
+	for i in surfaces.size():
+		var s: Dictionary = surfaces[i]
+		if s["row"] == row and cx >= s["x0"] - 1 and cx <= s["x1"] + 1:
+			return i
+	return -1
+
+
+func _bot_reach(lvl: Node, surfaces: Array, target: Vector2) -> bool:
+	var p: Node = lvl.player
+	var goal := _surface_at(surfaces, Vector2(target.x, target.y + 12))
+	if goal < 0:
+		return false
+	for step in 12:
+		await _settle(p)
+		var cur := _surface_at(surfaces, p.global_position)
+		if cur == goal:
+			await _walk_to(p, target.x, 0.0, 0.0)
+			return true
+		var path := _climb_path(surfaces, cur, goal)
+		if path.size() < 2:
+			# drop down to the floor first: walk off the nearer end
+			var s: Dictionary = surfaces[cur] if cur >= 0 else {}
+			if s.is_empty():
+				return false
+			var left: float = s["x0"] * 16 - 12.0
+			var right: float = (s["x1"] + 1) * 16 + 12.0
+			var gx := left if absf(p.global_position.x - left) < absf(p.global_position.x - right) else right
+			if gx < 24 or gx > lvl.w * 16 - 24:
+				gx = right if gx == left else left
+			await _walk_to(p, gx, 0.0, 0.0)
+			continue
+		await _climb(p, surfaces[path[0]], surfaces[path[1]], target.x)
+	return false
+
+
+## Shortest chain of surfaces from a to b where each step is a jump up of at
+## most 3 tiles to a platform at most 3 tiles away sideways.
+func _climb_path(surfaces: Array, a: int, b: int) -> Array:
+	if a < 0 or b < 0:
+		return []
+	var prev := {a: -1}
+	var queue := [a]
+	while not queue.is_empty():
+		var u: int = queue.pop_front()
+		if u == b:
+			break
+		for v in surfaces.size():
+			if prev.has(v):
+				continue
+			var su: Dictionary = surfaces[u]
+			var sv: Dictionary = surfaces[v]
+			var rise: int = su["row"] - sv["row"]
+			var gap: int = maxi(sv["x0"] - su["x1"], su["x0"] - sv["x1"]) - 1
+			if rise >= 1 and rise <= 3 and gap <= 3:
+				prev[v] = u
+				queue.append(v)
+	if not prev.has(b):
+		return []
+	var path := [b]
+	while prev[path[0]] != -1:
+		path.push_front(prev[path[0]])
+	return path
+
+
+func _settle(p: Node) -> void:
+	for f in 120:
+		if p.is_on_floor() and absf(p.velocity.y) < 1.0:
+			return
+		await get_tree().physics_frame
+
+
+func _walk_to(p: Node, x: float, _a: float, _b: float) -> void:
+	for f in 400:
+		var dx: float = x - p.global_position.x
+		if absf(dx) < 4.0:
+			break
+		Input.action_press("move_right" if dx > 0 else "move_left")
+		Input.action_release("move_left" if dx > 0 else "move_right")
+		await get_tree().physics_frame
+	Input.action_release("move_left")
+	Input.action_release("move_right")
+	for f in 20:
+		if absf(p.velocity.x) < 2.0:
+			break
+		await get_tree().physics_frame
+
+
+## Jump from surface a up onto surface b, steering toward the target x.
+func _climb(p: Node, a: Dictionary, b: Dictionary, tx: float) -> void:
+	var b_l: float = b["x0"] * 16 + 10.0
+	var b_r: float = (b["x1"] + 1) * 16 - 10.0
+	var land_x := clampf(tx, b_l, b_r)
+	var o0 := maxi(a["x0"], b["x0"])
+	var o1 := mini(a["x1"], b["x1"])
+	var takeoff: float
+	var straight := o1 >= o0
+	if straight:
+		takeoff = clampf(land_x, o0 * 16 + 8.0, (o1 + 1) * 16 - 8.0)
+	elif b["x0"] > a["x1"]:
+		takeoff = (a["x1"] + 1) * 16 - 6.0
+	else:
+		takeoff = a["x0"] * 16 + 6.0
+	await _walk_to(p, takeoff, 0.0, 0.0)
+	await _settle(p)
+	var top: float = b["row"] * 16
+	Input.action_release("jump")
+	for f in 3:
+		await get_tree().physics_frame
+	Input.action_press("jump")
+	var t := 0
+	for f in 120:
+		t += 1
+		if t == 28:
+			Input.action_release("jump")
+		var above: bool = p.global_position.y < top - 1.0
+		var dx: float = land_x - p.global_position.x
+		var steer := (not straight) or above
+		if steer and absf(dx) > 3.0:
+			Input.action_press("move_right" if dx > 0 else "move_left")
+			Input.action_release("move_left" if dx > 0 else "move_right")
+		else:
+			Input.action_release("move_left")
+			Input.action_release("move_right")
+		await get_tree().physics_frame
+		if t > 6 and p.is_on_floor():
+			break
+	_release_all()
 
 
 # ------------------------------------------------------------------ death
