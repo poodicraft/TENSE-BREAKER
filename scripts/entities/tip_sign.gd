@@ -21,7 +21,9 @@ func _ready() -> void:
 	_bubble = PanelContainer.new()
 	_bubble.theme_type_variation = "ToastPanel"
 	var l := Label.new()
-	l.text = text
+	# "keyboard text|touch text": the second part is shown with touch controls
+	var parts := text.split("|")
+	l.text = parts[1] if Game.touch_mode and parts.size() > 1 else parts[0]
 	l.add_theme_font_size_override("font_size", 11)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(150, 0)

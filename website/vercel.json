@@ -36,6 +36,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.ttf",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
       "source": "/img/(.*)",
       "headers": [
         {

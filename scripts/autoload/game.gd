@@ -6,6 +6,9 @@ signal xp_changed(xp: int, level: int)
 signal leveled_up(level: int)
 signal achievement_unlocked(id: String)
 signal settings_changed
+## The on-screen touch buttons turn on with the first finger on the screen
+## and off again when a key or a gamepad button is pressed.
+signal touch_mode_changed(on: bool)
 
 const SAVE_PATH := "user://tense_breaker_save.json"
 const SAVE_VERSION := 1
@@ -99,6 +102,7 @@ var theme_res: Theme
 var home_world := 1
 var _web_fs_grace := 0.0
 var IS_WEB := OS.has_feature("web")
+var touch_mode := false
 
 ## Where Shop / Achievements / Settings screens return to.
 var return_scene := "res://scenes/main_menu.tscn"
@@ -117,6 +121,7 @@ func _ready() -> void:
 	data = _default_data()
 	load_game()
 	apply_settings()
+	touch_mode = _starts_in_touch_mode()
 
 
 # ------------------------------------------------------------------ input
@@ -575,6 +580,36 @@ func unlock(id: String) -> void:
 	Audio.sfx("achievement")
 	Transition.toast("Achievement: " + ACHIEVEMENTS[id][0], Color("ffd23f"), "trophy")
 	save_game()
+
+
+## Phones and tablets in the browser start with the touch buttons shown.
+func _starts_in_touch_mode() -> bool:
+	if not IS_WEB or not DisplayServer.is_touchscreen_available():
+		return false
+	return bool(JavaScriptBridge.eval("window.matchMedia && window.matchMedia('(pointer: coarse)').matches", true))
+
+
+func set_touch_mode(on: bool) -> void:
+	if on != touch_mode:
+		touch_mode = on
+		touch_mode_changed.emit(on)
+
+
+## The key (or touch button) for an action, for prompts like "[E] Open".
+func key_name(action: String) -> String:
+	if touch_mode:
+		return {"interact": "USE", "jump": "JUMP", "pause": "II"}.get(action, action.to_upper())
+	return {"interact": "E", "jump": "Space", "pause": "Esc", "hint": "H"}.get(action, action.to_upper())
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			set_touch_mode(true)
+	elif touch_mode and event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventJoypadButton):
+		# (the browser page sends Esc itself when a phone leaves fullscreen)
+		if not (event is InputEventKey and event.physical_keycode == KEY_ESCAPE):
+			set_touch_mode(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:

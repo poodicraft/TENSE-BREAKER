@@ -86,14 +86,14 @@ func _build() -> void:
 	badge.add_theme_stylebox_override("panel", sb)
 	var bl := Label.new()
 	bl.text = Questions.tense_name(q["tense"]).to_upper()
-	bl.add_theme_font_override("font", UITheme.title_font())
-	bl.add_theme_font_size_override("font_size", 8)
+	bl.add_theme_font_override("font", UITheme.bold())
+	bl.add_theme_font_size_override("font_size", 10)
 	badge.add_child(bl)
 	header.add_child(badge)
 	var title := Label.new()
 	title.text = opts.get("title", "GRAMMAR CHALLENGE")
-	title.add_theme_font_override("font", UITheme.title_font())
-	title.add_theme_font_size_override("font_size", 8)
+	title.add_theme_font_override("font", UITheme.bold())
+	title.add_theme_font_size_override("font_size", 10)
 	title.add_theme_color_override("font_color", UITheme.COL_GOLD)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -181,12 +181,20 @@ func _build() -> void:
 	var foot := HBoxContainer.new()
 	vb.add_child(foot)
 	var help := Label.new()
-	help.text = "Press 1-4 or click an answer"
+	help.text = "Tap an answer" if Game.touch_mode else "Press 1-4 or click an answer"
 	help.theme_type_variation = "SmallLabel"
 	help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(help)
 	_hint_label = Label.new()
 	_hint_label.theme_type_variation = "SmallLabel"
+	# the hint can also be clicked or tapped
+	_hint_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	_hint_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_hint_label.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+				and not _done and _input_delay <= 0.0:
+			_hint_label.accept_event()
+			_use_hint())
 	foot.add_child(_hint_label)
 	_update_hint_label()
 
@@ -221,9 +229,11 @@ func _update_hint_label() -> void:
 	if _hint_used:
 		_hint_label.text = "Hint used"
 	elif n > 0:
-		_hint_label.text = "[H] Hint (%d left)" % n
+		_hint_label.text = ("Hint (%d left)" if Game.touch_mode else "[H] Hint (%d left)") % n
 	else:
 		_hint_label.text = "No hints left"
+	var can := not _hint_used and n > 0
+	_hint_label.add_theme_color_override("font_color", UITheme.COL_GOLD if can else UITheme.COL_MUTED)
 
 
 func _center_panel() -> void:

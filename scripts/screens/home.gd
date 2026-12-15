@@ -16,6 +16,7 @@ var _door: TextureRect
 var _monitor: TextureRect
 var _badge: TextureRect
 var _prompt: Label
+var _help: Label
 var _chat_layer: CanvasLayer
 var _chat: ChatApp
 var _state := "enter"        # enter, walk, chat, leave
@@ -151,9 +152,15 @@ func _build_ui() -> void:
 	var sub := UITheme.label(("World %d: " % world if world <= 4 else "Final: ") + String(info["name"]), 11, Color(info["color"]).lightened(0.4))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(sub)
-	var help := UITheme.label("A / D: walk     E: use     Esc: leave", 10, UITheme.COL_MUTED)
-	help.position = Vector2(8, 344)
-	add_child(help)
+	_help = UITheme.label("A / D: walk     E: use     Esc: leave", 10, UITheme.COL_MUTED)
+	_help.position = Vector2(8, 344)
+	add_child(_help)
+	var touch := TouchControls.new()
+	touch.buttons = ["left", "right", "use", "pause"]
+	touch.pause_label = "EXIT"
+	touch.blocked = func() -> bool: return _state != "walk"
+	touch.use_ready = func() -> bool: return _prompt.text != ""
+	add_child(touch)
 	_prompt = UITheme.label("", 13, UITheme.COL_GOLD)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt.size = Vector2(220, 16)
@@ -203,6 +210,9 @@ func _open_chat() -> void:
 
 
 func _on_chat_finished(_result: Dictionary) -> void:
+	if _state != "chat" or _chat == null:
+		return
+	_state = "closing"
 	var tw := create_tween()
 	tw.tween_property(_chat, "modulate:a", 0.0, 0.2)
 	await tw.finished
@@ -236,6 +246,7 @@ func _leave() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_badge.position.y = 178.0 + round(sin(_t * 5.0) * 1.5)
+	_help.visible = not Game.touch_mode
 	if _state != "walk":
 		return
 	var dir := Input.get_axis("move_left", "move_right")
@@ -247,10 +258,10 @@ func _process(delta: float) -> void:
 		_player.play("idle")
 	var x := _player.position.x
 	if x >= PC_X - 40.0:
-		_prompt.text = "E: Open TimeTalk"
+		_prompt.text = Game.key_name("interact") + ": Open TimeTalk"
 		_prompt.position = Vector2(404, 156)
 	elif x <= DOOR_X + 40.0:
-		_prompt.text = "E: Leave"
+		_prompt.text = Game.key_name("interact") + ": Leave"
 		_prompt.position = Vector2(DOOR_X - 110 + 4, 150)
 	else:
 		_prompt.text = ""

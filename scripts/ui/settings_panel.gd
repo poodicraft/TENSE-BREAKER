@@ -55,7 +55,7 @@ func _ready() -> void:
 		grid.add_child(pct)
 		if _first == null:
 			_first = s
-	for pair in [["Fullscreen (F11)", "fullscreen"], ["Screen Shake", "shake"], ["Relaxed Timers (+50% time)", "relaxed_timer"]]:
+	for pair in [["Fullscreen" if Game.touch_mode else "Fullscreen (F11)", "fullscreen"], ["Screen Shake", "shake"], ["Relaxed Timers (+50% time)", "relaxed_timer"]]:
 		var cb := CheckButton.new()
 		cb.text = pair[0]
 		cb.button_pressed = bool(Game.setting(pair[1]))
@@ -65,6 +65,8 @@ func _ready() -> void:
 			Game.set_setting(key2, v))
 		vb.add_child(cb)
 	var keys := UITheme.label("Move: A/D or Arrows   Jump: Space/W/Up   Interact: E\nAnswer: 1-4 or mouse   Hint: H   Pause: Esc", 11, UITheme.COL_MUTED)
+	if Game.touch_mode:
+		keys.text = "Touch: arrow buttons to move, JUMP to jump, USE at gates.\nTap answers and replies.   II pauses the game."
 	keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(keys)
 	var hb := HBoxContainer.new()

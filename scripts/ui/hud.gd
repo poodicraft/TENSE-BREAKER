@@ -104,8 +104,8 @@ func _ready() -> void:
 	_boss_box.visible = false
 	root.add_child(_boss_box)
 	_boss_name = Label.new()
-	_boss_name.add_theme_font_override("font", UITheme.title_font())
-	_boss_name.add_theme_font_size_override("font_size", 8)
+	_boss_name.add_theme_font_override("font", UITheme.bold())
+	_boss_name.add_theme_font_size_override("font_size", 11)
 	_boss_name.add_theme_color_override("font_color", Color("ff5d73"))
 	_boss_name.add_theme_color_override("font_outline_color", Color("1a1423"))
 	_boss_name.add_theme_constant_override("outline_size", 4)

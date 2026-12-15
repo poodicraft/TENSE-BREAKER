@@ -94,9 +94,23 @@ func _build() -> void:
 	var tl := UITheme.label("TimeTalk", 11, UITheme.COL_MUTED)
 	tl.position = Vector2(20, -1)
 	add_child(tl)
-	var wb := UITheme.label("_     []     x", 11, UITheme.COL_MUTED)
+	var wb := UITheme.label("_     []", 11, UITheme.COL_MUTED)
 	wb.position = Vector2(588, -1)
 	add_child(wb)
+	# the window's close button logs off, like Esc
+	var xb := UITheme.label("x", 11, UITheme.COL_MUTED)
+	xb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	xb.position = Vector2(620, -1)
+	xb.size = Vector2(20, 14)
+	xb.mouse_filter = Control.MOUSE_FILTER_STOP
+	xb.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	xb.mouse_entered.connect(func(): xb.add_theme_color_override("font_color", Color("ff6b81")))
+	xb.mouse_exited.connect(func(): xb.add_theme_color_override("font_color", UITheme.COL_MUTED))
+	xb.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			xb.accept_event()
+			_close_pressed())
+	add_child(xb)
 	_build_servers()
 	_build_channels()
 	_build_main()
@@ -176,10 +190,11 @@ func _build_channels() -> void:
 		nm.position = Vector2(62, yy - 2)
 		add_child(nm)
 		var st := UITheme.label(String(friends.get(id, {}).get("status", "")), 8, UITheme.COL_MUTED)
-		st.position = Vector2(62, yy + 9)
-		st.size = Vector2(88, 10)
 		st.clip_text = true
+		st.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		add_child(st)
+		st.position = Vector2(62, yy + 9)
+		st.size = Vector2(86, 10)
 		yy += 22
 	# own user panel
 	_rect(self, Color("1a1734"), Vector2(36, 334), Vector2(116, 26))
@@ -498,10 +513,18 @@ func _show_choice() -> void:
 		_buttons.append(b)
 	var foot := HBoxContainer.new()
 	vb.add_child(foot)
-	var keys := UITheme.label("Press 1 - 3 or click a reply", 9, UITheme.COL_MUTED)
+	var keys := UITheme.label("Tap a reply" if Game.touch_mode else "Press 1 - 3 or click a reply", 9, UITheme.COL_MUTED)
 	keys.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(keys)
 	_hint_label = UITheme.label("", 9, UITheme.COL_MUTED)
+	# the hint can also be clicked or tapped
+	_hint_label.mouse_filter = Control.MOUSE_FILTER_STOP
+	_hint_label.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_hint_label.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+				and _modal == null and not _choice.is_empty():
+			_hint_label.accept_event()
+			_use_hint())
 	foot.add_child(_hint_label)
 	_update_hint()
 	_buttons[0].grab_focus.call_deferred()
@@ -515,7 +538,9 @@ func _update_hint() -> void:
 	if _hint_used:
 		_hint_label.text = "Hint used"
 	else:
-		_hint_label.text = "[H] Hint (%d left)" % n if n > 0 else "No hints left"
+		_hint_label.text = (("Hint (%d left)" if Game.touch_mode else "[H] Hint (%d left)") % n) if n > 0 else "No hints left"
+	var can := not _hint_used and n > 0
+	_hint_label.add_theme_color_override("font_color", UITheme.COL_GOLD if can else UITheme.COL_MUTED)
 
 
 func _show_summary(result: Dictionary) -> void:
@@ -711,15 +736,21 @@ func _ask_leave() -> void:
 				break
 
 
+func _close_pressed() -> void:
+	if _modal != null:
+		return
+	if _done:
+		finished.emit({"completed": true, "first_try": _first_try, "total": _total})
+	else:
+		_ask_leave()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _modal != null:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
-		if _done:
-			finished.emit({"completed": true, "first_try": _first_try, "total": _total})
-		else:
-			_ask_leave()
+		_close_pressed()
 		return
 	if not _choice.is_empty():
 		for k in 3:

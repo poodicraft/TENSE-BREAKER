@@ -91,7 +91,7 @@ func _ready() -> void:
 	_text.custom_minimum_size = Vector2(440, 64)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_text)
-	_more = UITheme.label("Space / Enter: next", 11, UITheme.COL_MUTED)
+	_more = UITheme.label("", 11, UITheme.COL_MUTED)
 	_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vb.add_child(_more)
 	var skip := UITheme.button("Skip", 80)
@@ -136,7 +136,7 @@ func _next() -> void:
 	_portrait.pivot_offset = Vector2(42, 42)
 	_portrait.scale = Vector2(0.6, 0.6)
 	create_tween().tween_property(_portrait, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_more.text = "Space / Enter: next" if _i < _pages.size() - 1 else "Space / Enter: continue"
+	_more.text = ("Tap: " if Game.touch_mode else "Space / Enter: ") + ("next" if _i < _pages.size() - 1 else "continue")
 
 
 func _process(delta: float) -> void:

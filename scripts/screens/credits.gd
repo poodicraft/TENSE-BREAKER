@@ -23,7 +23,7 @@ const LINES := [
 	["text", "and 30 group-chat replies in TimeTalk."],
 	["gap", ""],
 	["head", "FONTS"],
-	["text", "Tiny5 by Gissio and the Tiny5 Project Authors"],
+	["text", "Lexend by the Lexend Project Authors"],
 	["text", "Press Start 2P by CodeMan38"],
 	["small", "Both used under the SIL Open Font License 1.1"],
 	["gap", ""],
@@ -40,6 +40,7 @@ const LINES := [
 	["text", "Keep practising - the timeline needs you."],
 ]
 
+var _holding := false
 var _box: VBoxContainer
 var _speed := 22.0
 var _done := false
@@ -76,13 +77,20 @@ func _ready() -> void:
 			node.add_theme_constant_override("outline_size", 4)
 			node.add_theme_color_override("font_outline_color", Color("1a1423"))
 		_box.add_child(node)
-	var skip := UITheme.label("Hold Space: faster    Esc: back", 11, UITheme.COL_MUTED)
+	var skip := UITheme.label("Hold the screen: faster" if Game.touch_mode else "Hold Space: faster    Esc: back", 11, UITheme.COL_MUTED)
 	skip.position = Vector2(8, 342)
 	add_child(skip)
+	var back := UITheme.button("Back", 80)
+	back.position = Vector2(552, 328)
+	back.focus_mode = Control.FOCUS_NONE
+	back.pressed.connect(func():
+		Audio.sfx("back")
+		_leave())
+	add_child(back)
 
 
 func _process(delta: float) -> void:
-	var fast := Input.is_action_pressed("jump") or Input.is_action_pressed("ui_accept")
+	var fast := Input.is_action_pressed("jump") or Input.is_action_pressed("ui_accept") or _holding
 	_box.position.y -= _speed * delta * (5.0 if fast else 1.0)
 	if not _done and _box.position.y + _box.size.y < 150:
 		_box.position.y = 150 - _box.size.y
@@ -98,6 +106,8 @@ func _leave() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		_holding = event.pressed
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
 		Audio.sfx("back")

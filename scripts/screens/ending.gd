@@ -49,14 +49,15 @@ func _ready() -> void:
 		add_child(s)
 	_label = UITheme.label("", 16)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.position = Vector2(20, 170)
+	_label.position = Vector2(20, 166)
 	_label.size = Vector2(600, 24)
 	_label.add_theme_constant_override("outline_size", 5)
 	_label.add_theme_color_override("font_outline_color", Color("1a1423"))
 	add_child(_label)
 	_stats = VBoxContainer.new()
-	_stats.position = Vector2(170, 200)
+	_stats.position = Vector2(170, 194)
 	_stats.size = Vector2(300, 100)
+	_stats.add_theme_constant_override("separation", 0)
 	_stats.modulate.a = 0.0
 	add_child(_stats)
 	var st: Dictionary = Game.data["stats"]
@@ -69,16 +70,16 @@ func _ready() -> void:
 			["Player level", str(int(Game.data["level"]))], ["Play time", "%d:%02d:%02d" % [pt / 3600, (pt / 60) % 60, pt % 60]],
 			["Achievements", "%d / %d" % [Game.data["achievements"].size(), Game.ACHIEVEMENT_ORDER.size()]]]:
 		var hb := HBoxContainer.new()
-		var a := UITheme.label(pair[0], 14, UITheme.COL_MUTED)
+		var a := UITheme.label(pair[0], 13, UITheme.COL_MUTED)
 		a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb.add_child(a)
-		hb.add_child(UITheme.label(pair[1], 14, UITheme.COL_GOLD))
+		hb.add_child(UITheme.label(pair[1], 13, UITheme.COL_GOLD))
 		_stats.add_child(hb)
 	var unlocked := UITheme.label("New skin unlocked: Shadow!   World Select is open for replays.", 12, UITheme.COL_GOOD)
 	unlocked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_stats.add_child(unlocked)
 	_button = UITheme.button("Credits", 140)
-	_button.position = Vector2(250, 318)
+	_button.position = Vector2(250, 322)
 	_button.visible = false
 	_button.pressed.connect(func(): Transition.change_scene("res://scenes/credits.tscn"))
 	add_child(_button)

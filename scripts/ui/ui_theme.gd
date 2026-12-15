@@ -2,8 +2,10 @@ class_name UITheme
 extends RefCounted
 ## Builds the shared pixel-art UI theme in code.
 
-const FONT_PATH := "res://assets/fonts/Tiny5-Regular.woff2"
-const FONT_BOLD_PATH := "res://assets/fonts/Tiny5-Bold.woff2"
+## Body text uses Lexend, a typeface designed for easy reading.
+const FONT_PATH := "res://assets/fonts/Lexend.ttf"
+const FONT_WEIGHT := 500
+const FONT_BOLD_WEIGHT := 700
 const TITLE_FONT_PATH := "res://assets/fonts/PressStart2P-Regular.woff2"
 
 const COL_TEXT := Color("f4f0ff")
@@ -16,24 +18,25 @@ const COL_BAD := Color("ff5d73")
 static var _fonts := {}
 
 
-## Ligatures are switched off so every letter stays separate and easy to read
-## at small pixel sizes.
-static func _plain(path: String) -> Font:
-	if not _fonts.has(path):
+## Ligatures are switched off so every letter stays separate and easy to read.
+static func _plain(path: String, weight: int) -> Font:
+	var key := "%s@%d" % [path, weight]
+	if not _fonts.has(key):
 		var fv := FontVariation.new()
 		fv.base_font = load(path)
 		var ts := TextServerManager.get_primary_interface()
 		fv.opentype_features = {ts.name_to_tag("liga"): 0, ts.name_to_tag("clig"): 0}
-		_fonts[path] = fv
-	return _fonts[path]
+		fv.variation_opentype = {ts.name_to_tag("wght"): weight}
+		_fonts[key] = fv
+	return _fonts[key]
 
 
 static func font() -> Font:
-	return _plain(FONT_PATH)
+	return _plain(FONT_PATH, FONT_WEIGHT)
 
 
 static func bold() -> Font:
-	return _plain(FONT_BOLD_PATH)
+	return _plain(FONT_PATH, FONT_BOLD_WEIGHT)
 
 
 static func title_font() -> Font:

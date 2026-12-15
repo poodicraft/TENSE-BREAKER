@@ -147,6 +147,7 @@ func _build_world_header() -> void:
 	add_child(_world_shards)
 	var hint := UITheme.label("Q / E: change world", 10, UITheme.COL_MUTED)
 	hint.position = Vector2(8, 96)
+	hint.visible = not Game.touch_mode
 	add_child(hint)
 	_lock_note = UITheme.label("", 14, UITheme.COL_BAD)
 	_lock_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

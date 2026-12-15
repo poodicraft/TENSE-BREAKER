@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cim1icf5v0wrd"
-path="res://.godot/imported/Tiny5-Bold.woff2-4d8937361a115477c4d3caf7af621f98.fontdata"
+uid="uid://cgxuh1eobcr3f"
+path="res://.godot/imported/Lexend.ttf-97328ab4efa8698b78e5efb478c79f57.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Tiny5-Bold.woff2"
-dest_files=["res://.godot/imported/Tiny5-Bold.woff2-4d8937361a115477c4d3caf7af621f98.fontdata"]
+source_file="res://assets/fonts/Lexend.ttf"
+dest_files=["res://.godot/imported/Lexend.ttf-97328ab4efa8698b78e5efb478c79f57.fontdata"]
 
 [params]
 

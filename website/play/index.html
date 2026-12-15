@@ -9,18 +9,19 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
 @font-face { font-family: "Press Start 2P"; src: url("/PressStart2P-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Tiny5"; src: url("/Tiny5-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lexend"; src: url("/Lexend.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 :root { --bg: #0b0a18; --bar: #14122b; --line: #3b3577; --ink: #f4f1ff; --dim: #b7b0e0; --gold: #ffd23f; --gold-dark: #c9961a; --panel: #262250; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body { background: var(--bg); color: var(--ink); font-family: "Tiny5", "Trebuchet MS", sans-serif; font-size: 20px; overflow: hidden; display: flex; flex-direction: column; -webkit-font-smoothing: none; }
+body { height: 100dvh; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body { background: var(--bg); color: var(--ink); font-family: "Lexend", "Trebuchet MS", sans-serif; font-size: 16px; overflow: hidden; display: flex; flex-direction: column;  }
 a { color: var(--gold); }
 
 .bar { flex: none; height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: var(--bar); border-bottom: 3px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: "Press Start 2P", monospace; font-size: 12px; }
 .brand img { width: 24px; height: 24px; image-rendering: pixelated; }
 .bar .sp { flex: 1; }
-.bar a.lnk, .bar button.lnk { color: var(--dim); text-decoration: none; background: none; border: 0; font: inherit; font-size: 19px; cursor: pointer; }
+.bar a.lnk, .bar button.lnk { white-space: nowrap; color: var(--dim); text-decoration: none; background: none; border: 0; font: inherit; font-size: 16px; cursor: pointer; }
 .bar a.lnk:hover, .bar button.lnk:hover { color: var(--ink); }
 .bar .fs { font-family: "Press Start 2P", monospace; font-size: 10px; color: #2a1c00; background: var(--gold); border: 0; padding: 8px 12px; cursor: pointer; box-shadow: inset -3px -3px 0 var(--gold-dark), inset 3px 3px 0 #fff3b0; }
 .bar .fs:disabled { opacity: .45; cursor: default; }
@@ -29,7 +30,7 @@ a { color: var(--gold); }
 #canvas { display: block; width: 100%; height: 100%; background: #000; outline: none; touch-action: none; }
 #canvas:focus { outline: none; }
 
-.overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; overflow: auto;
   background: radial-gradient(900px 420px at 50% 30%, rgba(124,108,255,.25), transparent 70%), rgba(11,10,24,.94); }
 .overlay[hidden] { display: none; }
 .card { display: grid; gap: 18px; justify-items: center; max-width: 620px; }
@@ -44,10 +45,24 @@ a { color: var(--gold); }
 .row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
 .progress { width: min(420px, 80vw); height: 18px; border: 3px solid #000; outline: 2px solid var(--line); background: #1a1734; }
 .progress div { height: 100%; width: 0; background: linear-gradient(90deg, #7c6cff, #ff2bd6); transition: width .2s; }
-.small { font-size: 17px; color: var(--dim); }
+.small { font-size: 14px; color: var(--dim); }
 kbd { font-family: "Press Start 2P", monospace; font-size: 10px; background: #0f0d22; border: 2px solid var(--line); border-bottom-width: 4px; padding: 3px 6px; color: var(--ink); }
 .err { background: #3b1d2a; border: 2px solid #9b3943; padding: 14px 18px; color: #ffd6dc; white-space: pre-line; }
 @media (max-width: 640px) { .bar .hide-s { display: none; } }
+@media (max-width: 480px) { .bar { gap: 10px; padding: 0 10px; } .brand { font-size: 9px; } .bar a.lnk { font-size: 14px; } .bar .fs { font-size: 8px; padding: 8px; } }
+/* phones: turned sideways the screen is short, so the game gets all of it */
+@media (max-height: 520px) {
+  .bar { display: none; }
+  .overlay { padding: 12px; }
+  .card { gap: 10px; }
+  .card h1 { font-size: 22px; }
+  .card .shot { display: none; }
+  .btn { font-size: 15px; padding: 14px 28px; }
+}
+#rotate { display: none; z-index: 5; }
+#rotate .phone { width: 44px; height: 72px; border: 4px solid var(--ink); border-radius: 8px; animation: turn 2s ease-in-out infinite; }
+@keyframes turn { 0%, 25% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { body.running #rotate { display: grid; } }
 </style>
 
 </head>
@@ -71,7 +86,14 @@ kbd { font-family: "Press Start 2P", monospace; font-size: 10px; background: #0f
       <p class="small" id="status">Loading the game...</p>
       <button class="btn" id="play" type="button" hidden>PLAY</button>
       <p class="small" id="tip" hidden>Press <kbd>F11</kbd> or the FULLSCREEN button for fullscreen.<br>Your progress is saved in this browser.</p>
-      <p class="small" id="touchnote" hidden>Tense Breaker is played with a keyboard (or a gamepad).<br>On a phone or tablet, connect a keyboard or <a href="/#download">get the Windows version</a>.</p>
+      <p class="small" id="touchnote" hidden>Turn your phone or tablet sideways to play.<br>Buttons on the screen let you move, jump and use things.<br>Your progress is saved in this browser.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="rotate">
+    <div class="card">
+      <div class="phone"></div>
+      <p>Turn your device sideways to play.</p>
     </div>
   </div>
 
@@ -90,7 +112,7 @@ kbd { font-family: "Press Start 2P", monospace; font-size: 10px; background: #0f
     <div class="card">
       <h1>OH NO!</h1>
       <p class="err" id="fail-msg"></p>
-      <p>The browser version needs an up-to-date Chrome, Edge, Firefox or Safari on a computer.
+      <p>The browser version needs an up-to-date Chrome, Edge, Firefox or Safari.
       You can always <a href="/#download">download the Windows version</a> instead.</p>
       <button class="btn ghost" type="button" onclick="location.reload()">TRY AGAIN</button>
     </div>
@@ -99,7 +121,7 @@ kbd { font-family: "Press Start 2P", monospace; font-size: 10px; background: #0f
 
 <script src="index.js"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3643324,"index.wasm":37322260},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3741596,"index.wasm":37322260},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = true;
 
 (function () {
@@ -116,7 +138,8 @@ const GODOT_THREADS_ENABLED = true;
 
   // ---- canvas size: always the size of the play area, at the screen's pixel density
   function fitCanvas() {
-    const dpr = window.devicePixelRatio || 1;
+    // at most 2 pixels per CSS pixel: sharp text, without slowing phones down
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) {
@@ -180,6 +203,14 @@ const GODOT_THREADS_ENABLED = true;
     if (running && e.code === 'F11') e.preventDefault();
   }, true);
 
+  // Touch screens: no zooming, scrolling or long-press menus on the game.
+  const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+  ['gesturestart', 'gesturechange'].forEach(function (type) {
+    document.addEventListener(type, function (e) { e.preventDefault(); });
+  });
+  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  window.addEventListener('orientationchange', function () { setTimeout(fitCanvas, 300); });
+
   // Keep keyboard focus on the game.
   canvas.addEventListener('mousedown', function () { canvas.focus(); });
   window.addEventListener('focus', function () { if (running) canvas.focus(); });
@@ -188,6 +219,7 @@ const GODOT_THREADS_ENABLED = true;
   window.tbQuit = function () {
     quitting = true;
     running = false;
+    document.body.classList.remove('running');
     fsBtn.disabled = true;
     if (isFs() && realExit) realExit().catch(function () {});
     setTimeout(function () {
@@ -222,19 +254,29 @@ const GODOT_THREADS_ENABLED = true;
     fill.style.width = '100%';
     statusEl.textContent = 'Ready!';
     playBtn.hidden = false;
-    document.getElementById('tip').hidden = false;
-    if (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches) {
+    if (touchDevice && !window.matchMedia('(any-pointer: fine)').matches) {
       document.getElementById('touchnote').hidden = false;
+    } else {
+      document.getElementById('tip').hidden = false;
     }
     playBtn.focus();
   }, fail);
 
   playBtn.addEventListener('click', function () {
     playBtn.disabled = true;
+    // phones and tablets: play fullscreen and sideways where the browser allows it
+    if (touchDevice) {
+      enterFs();
+      try {
+        const o = screen.orientation;
+        if (o && o.lock) o.lock('landscape').catch(function () {});
+      } catch (e) { /* not supported */ }
+    }
     statusEl.textContent = 'Starting...';
     const extra = window.TB_EXTRA_ARGS || [];
     engine.start({ args: ['--main-pack', pack].concat(extra) }).then(function () {
       running = true;
+      document.body.classList.add('running');
       fsBtn.disabled = false;
       startEl.hidden = true;
       fitCanvas();

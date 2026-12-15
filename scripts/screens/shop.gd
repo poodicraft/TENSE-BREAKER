@@ -124,7 +124,7 @@ func _upgrade_row(parent: Control, id: String) -> Button:
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	hb.add_child(ic)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", -2)
+	vb.add_theme_constant_override("separation", 1)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(vb)
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -132,7 +132,7 @@ func _upgrade_row(parent: Control, id: String) -> Button:
 	var desc: String = u["desc"]
 	if id == "hints":
 		desc += " You have %d." % int(Game.data["hint_tokens"])
-	var dl := UITheme.label(desc, 12, UITheme.COL_MUTED)
+	var dl := UITheme.label(desc, 11, UITheme.COL_MUTED)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.custom_minimum_size = Vector2(130, 0)
 	vb.add_child(dl)

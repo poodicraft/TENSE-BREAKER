@@ -29,7 +29,10 @@ func _ready() -> void:
 	panel.add_child(vb)
 	var info: Dictionary = Questions.tenses.get(tense, {})
 	var col := Questions.tense_color(tense)
-	vb.add_child(UITheme.title("TENSE TIP", 8, UITheme.COL_MUTED))
+	var tip := UITheme.label("TENSE TIP", 10, UITheme.COL_MUTED)
+	tip.add_theme_font_override("font", UITheme.bold())
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vb.add_child(tip)
 	vb.add_child(UITheme.title(String(info.get("name", tense)).to_upper(), 16, col.lightened(0.25)))
 	var use := UITheme.label(String(info.get("use", "")), 15, UITheme.COL_GOLD)
 	use.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -99,15 +99,20 @@ func _run() -> void:
 	if _had_save:
 		_backup = FileAccess.get_file_as_string(game.SAVE_PATH)
 	await frames(2)
-	_test_scripts()
-	_test_questions()
-	_test_save(game)
-	await _test_screens(game)
-	await _test_home(game)
-	await _test_levels(game)
-	await _test_challenges(game)
-	await _test_bosses(game)
-	await _test_death(game)
+	# "-- touch" runs only the touch control tests
+	if "touch" in OS.get_cmdline_user_args():
+		await _test_touch(game)
+	else:
+		_test_scripts()
+		_test_questions()
+		_test_save(game)
+		await _test_screens(game)
+		await _test_home(game)
+		await _test_levels(game)
+		await _test_touch(game)
+		await _test_challenges(game)
+		await _test_bosses(game)
+		await _test_death(game)
 	# restore save
 	if _had_save:
 		var f := FileAccess.open(game.SAVE_PATH, FileAccess.WRITE)
@@ -480,6 +485,146 @@ func _test_levels(game: Node) -> void:
 	await frames(5)
 	check(not paused, "resume unpauses")
 	print("levels: ok")
+
+
+# ------------------------------------------------------------------ touch controls
+func _touch(index: int, pos: Vector2, pressed: bool) -> void:
+	var ev := InputEventScreenTouch.new()
+	ev.index = index
+	ev.position = root.get_final_transform() * pos
+	ev.pressed = pressed
+	Input.parse_input_event(ev)
+
+
+func _drag(index: int, pos: Vector2) -> void:
+	var ev := InputEventScreenDrag.new()
+	ev.index = index
+	ev.position = root.get_final_transform() * pos
+	Input.parse_input_event(ev)
+
+
+func _test_touch(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	game.set_touch_mode(false)
+	var lvl := await _load_stage(game, 0)
+	await seconds(1.0)
+	var tcs := _find(root, TouchControls)
+	check(tcs.size() == 1, "level has touch controls")
+	if tcs.is_empty():
+		return
+	var tc: TouchControls = tcs[0]
+	check(not tc._canvas.visible, "touch buttons hidden without touch")
+	# the first touch turns them on
+	_touch(0, Vector2(320, 150), true)
+	_touch(0, Vector2(320, 150), false)
+	await frames(3)
+	check(game.touch_mode, "a touch turns on touch mode")
+	check(tc._canvas.visible, "touch buttons shown after a touch")
+	for e in get_nodes_in_group("enemy"):
+		e.queue_free()
+	await frames(2)
+	# run right with the right arrow
+	var right := TouchControls.PAD_CENTER + Vector2(44, 0)
+	var left := TouchControls.PAD_CENTER + Vector2(-44, 0)
+	var x0: float = lvl.player.global_position.x
+	_touch(1, right, true)
+	await seconds(0.6)
+	check(Input.is_action_pressed("move_right"), "right button holds move_right")
+	_touch(1, right, false)
+	await frames(3)
+	check(not Input.is_action_pressed("move_right"), "right button lets go")
+	check(lvl.player.global_position.x > x0 + 30, "touch: player runs right")
+	# jump
+	await seconds(0.5)
+	_touch(2, TouchControls.JUMP_CENTER, true)
+	var left_floor := false
+	for f in 30:
+		await get_tree().physics_frame
+		if not lvl.player.is_on_floor():
+			left_floor = true
+			break
+	_touch(2, TouchControls.JUMP_CENTER, false)
+	check(left_floor, "touch: JUMP jumps")
+	await seconds(0.8)
+	# two fingers at once, and a thumb sliding from left to right
+	_touch(1, left, true)
+	_touch(2, TouchControls.JUMP_CENTER, true)
+	await frames(3)
+	check(Input.is_action_pressed("move_left") and Input.is_action_pressed("jump"), "two fingers: left and jump together")
+	_drag(1, right)
+	await frames(3)
+	check(Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"), "sliding thumb switches to right")
+	_drag(1, TouchControls.PAD_CENTER + Vector2(0, 40))
+	await frames(3)
+	check(Input.is_action_pressed("move_down") and not Input.is_action_pressed("move_right"), "sliding down presses down")
+	_touch(2, TouchControls.JUMP_CENTER, false)
+	_touch(1, right, false)
+	await frames(3)
+	check(not Input.is_action_pressed("move_down") and not Input.is_action_pressed("jump"), "all touch buttons released")
+	# pause while a finger is still on the right arrow
+	_touch(1, right, true)
+	await frames(3)
+	_touch(3, TouchControls.PAUSE_RECT.get_center(), true)
+	_touch(3, TouchControls.PAUSE_RECT.get_center(), false)
+	await frames(4)
+	check(lvl.paused_menu != null and paused, "pause button pauses")
+	check(not tc._canvas.visible, "touch buttons hide in the pause menu")
+	check(not Input.is_action_pressed("move_right"), "held buttons are released on pause")
+	_touch(1, right, false)
+	for pm in _find(root, PauseMenu):
+		pm._on_resume()
+	await frames(4)
+	check(tc._canvas.visible, "touch buttons back after resume")
+	# a question hides the buttons
+	lvl.busy = true
+	await frames(2)
+	check(not tc._canvas.visible, "touch buttons hide during a question")
+	lvl.busy = false
+	await frames(2)
+	check(lvl._prompt_label.text == "" or lvl._prompt_label.text.begins_with("[USE]") or not lvl._prompt.visible, "prompt names the USE button")
+	# a key press goes back to keyboard mode
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_A
+	k.pressed = true
+	Input.parse_input_event(k)
+	k = k.duplicate()
+	k.pressed = false
+	Input.parse_input_event(k)
+	await frames(3)
+	check(not game.touch_mode and not tc._canvas.visible, "a key press hides the touch buttons")
+	game.set_touch_mode(true)
+	check(game.key_name("interact") == "USE", "touch key name")
+	# the house: no JUMP button, USE at the computer opens the chat
+	game.new_game()
+	for id in ["1-1", "1-2"]:
+		game.complete_stage(game.stage_index(id), 60.0, false)
+	game.home_world = 1
+	paused = false
+	change_scene_to_file("res://scenes/home.tscn")
+	await seconds(2.5)
+	var h := current_scene
+	var htc := _find(h, TouchControls)
+	check(htc.size() == 1 and not ("jump" in htc[0].buttons), "house touch buttons without JUMP")
+	if htc.size() == 1:
+		check(htc[0]._canvas.visible, "house touch buttons shown")
+		var hx0: float = h._player.position.x
+		_touch(1, TouchControls.PAD_CENTER + Vector2(44, 0), true)
+		await seconds(0.4)
+		_touch(1, TouchControls.PAD_CENTER + Vector2(44, 0), false)
+		check(h._player.position.x > hx0 + 20, "touch: walk in the house")
+		h._player.position.x = h.PC_X
+		await frames(3)
+		check(h._prompt.text == "USE: Open TimeTalk", "house prompt names USE (%s)" % h._prompt.text)
+		_touch(2, TouchControls.USE_CENTER, true)
+		_touch(2, TouchControls.USE_CENTER, false)
+		await seconds(0.8)
+		check(h._chat is ChatApp, "USE opens the chat")
+		check(not htc[0]._canvas.visible, "touch buttons hide in the chat")
+		check(h._chat._hint_label == null or h._chat._hint_label.mouse_filter == Control.MOUSE_FILTER_STOP, "chat hint is tappable")
+	game.set_touch_mode(false)
+	check(game.key_name("interact") == "E", "keyboard key name")
+	print("touch: ok")
 
 
 # ------------------------------------------------------------------ challenges

@@ -615,6 +615,10 @@ func _build_ui() -> void:
 	overlay_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(overlay_layer)
 	hud.refresh()
+	var touch := TouchControls.new()
+	touch.blocked = func() -> bool: return busy or finished or paused_menu != null or player == null or player.dead
+	touch.use_ready = func() -> bool: return _focus != null
+	add_child(touch)
 
 
 func _ambient() -> void:
@@ -707,7 +711,7 @@ func _update_interaction() -> void:
 	_focus = best
 	if best:
 		_prompt.visible = true
-		_prompt_label.text = "[E] " + best.prompt_text()
+		_prompt_label.text = "[%s] " % Game.key_name("interact") + best.prompt_text()
 		var pc: Control = _prompt.get_child(0)
 		_prompt.global_position = best.interact_pos() + Vector2(-pc.size.x / 2.0, -42 + sin(elapsed * 5.0) * 1.5)
 		if Input.is_action_just_pressed("interact"):

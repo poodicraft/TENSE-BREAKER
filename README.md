@@ -26,8 +26,16 @@ Open **https://tense-breaker.vercel.app/play/** and click *PLAY*. It is the same
 (same engine, same files) built for the web: press **F11** or the *FULLSCREEN* button
 for fullscreen. In Chrome and Edge, Esc stays the pause key (hold Esc to leave
 fullscreen); in Firefox and Safari, Esc leaves fullscreen and pauses the game. Progress
-is saved in the browser. It needs a recent Chrome, Edge, Firefox or Safari and a
-keyboard or gamepad. The page must be served with the
+is saved in the browser. It needs a recent Chrome, Edge, Firefox or Safari.
+
+**Phones and tablets:** turn the device sideways and tap *PLAY* (Android goes
+fullscreen and locks landscape by itself). Buttons on the screen appear as soon as the
+screen is touched: the arrows on the left move (slide your thumb between them; the
+down arrow + JUMP drops through thin platforms), **JUMP** and **USE** sit on the right
+and **II** at the top pauses. Answers, chat replies and hints are tapped. Pressing a
+key on a keyboard hides the buttons again.
+
+The page must be served with the
 `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
 headers (set in `website/vercel.json`).
 
@@ -127,5 +135,5 @@ release/       ready-to-share setup file and zip
 
 ## Credits
 
-Fonts: Tiny5 (Tiny5 Project Authors) and Press Start 2P (CodeMan38), both under the
+Fonts: Lexend (The Lexend Project Authors) and Press Start 2P (CodeMan38), both under the
 SIL Open Font License 1.1 (see `assets/fonts/`). Made with the Godot Engine (MIT).

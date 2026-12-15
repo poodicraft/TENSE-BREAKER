@@ -132,6 +132,61 @@ func _run(what: String) -> void:
 			lvl.boss_crystal_touched(cr[0])
 			await wait(0.7)
 			await shot("boss_question")
+	if what == "touch":
+		get_node("/root/Transition")._toast_box.visible = false
+		game.set_touch_mode(true)
+		await scene("res://scenes/main_menu.tscn")
+		await wait(0.5)
+		await shot("touch_menu")
+		game.current_stage_index = 0
+		await scene("res://scenes/level.tscn")
+		var tl: Node = get_tree().current_scene
+		await wait(1.5)
+		await shot("touch_level")
+		var tc: TouchControls = tl.get_node(^".").find_children("*", "TouchControls", true, false)[0]
+		tc._fingers = {1: "right", 2: "jump"}
+		tl.player.global_position.x = 53 * 16 + 8
+		tl.player.camera.reset_smoothing()
+		await wait(0.8)
+		await shot("touch_level_gate")
+		tc._fingers = {}
+		tl.ask("GRAMMAR GATE", "", 1, 2, 20.0)
+		await wait(0.8)
+		await shot("touch_question")
+		get_tree().paused = false
+		game.current_stage_index = 2
+		await scene("res://scenes/level.tscn")
+		await wait(4.5)
+		await shot("touch_boss")
+		game.home_world = 1
+		await scene("res://scenes/home.tscn")
+		var th: Node = get_tree().current_scene
+		await wait(2.2)
+		th._player.position.x = th.PC_X
+		await wait(0.3)
+		await shot("touch_home")
+		th._open_chat()
+		await wait(1.2)
+		for guard in 200:
+			if not th._chat._choice.is_empty():
+				break
+			th._chat._skip = true
+			await wait(0.05)
+		await wait(0.3)
+		await shot("touch_chat")
+		await scene("res://scenes/credits.tscn")
+		await wait(1.0)
+		await shot("touch_credits")
+		game.data["pending_story"] = "intro"
+		await scene("res://scenes/story.tscn")
+		await wait(2.0)
+		await shot("touch_story")
+		await scene("res://scenes/main_menu.tscn")
+		get_tree().current_scene.add_child(SettingsPanel.new())
+		await wait(0.4)
+		await shot("touch_settings")
+		get_tree().quit()
+		return
 	if what == "home":
 		get_node("/root/Transition")._toast_box.visible = false
 		for w in [1, 3, 5]:
