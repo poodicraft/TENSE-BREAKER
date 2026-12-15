@@ -13,6 +13,10 @@ boot_splash/show_image=false
 config/icon="res://icon.png"
 config/windows_native_icon="res://icon.ico"
 
+[audio]
+
+general/default_playback_type.web=0
+
 [autoload]
 
 Audio="*res://scripts/autoload/audio.gd"

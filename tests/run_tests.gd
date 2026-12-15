@@ -130,16 +130,15 @@ func _test_scripts() -> void:
 	print("scripts: %d checked" % files.size())
 
 
+## Lists resources under dir; works in the editor and in exported builds
+## (where scripts are stored compiled and remapped).
 func _list(dir: String, ext: String) -> Array:
 	var out := []
-	var d := DirAccess.open(dir)
-	if d == null:
-		return out
-	for f in d.get_files():
-		if f.ends_with(ext):
+	for f in ResourceLoader.list_directory(dir):
+		if f.ends_with("/"):
+			out.append_array(_list(dir + "/" + f.trim_suffix("/"), ext))
+		elif f.ends_with(ext):
 			out.append(dir + "/" + f)
-	for sub in d.get_directories():
-		out.append_array(_list(dir + "/" + sub, ext))
 	return out
 
 
@@ -446,10 +445,15 @@ func _test_levels(game: Node) -> void:
 		Input.action_release("move_right")
 		check(lvl.player.global_position.x > x0 + 30, "player runs right " + st["id"])
 		Input.action_press("jump")
-		await frames(3)
+		var left_floor := false
+		for f in 20:
+			await get_tree().physics_frame
+			if not lvl.player.is_on_floor():
+				left_floor = true
+				break
 		Input.action_release("jump")
 		await frames(10)
-		check(not lvl.player.is_on_floor(), "player jumps " + st["id"])
+		check(left_floor, "player jumps " + st["id"])
 		check(lvl.shard_total == 3, "3 shards in " + st["id"])
 		# complete
 		lvl.complete_stage()

@@ -83,7 +83,7 @@ func _ready() -> void:
 		_add("Achievements", func(): _go("res://scenes/achievements.tscn"))
 	_add("Settings", _on_settings)
 	_add("Credits", func(): _go("res://scenes/credits.tscn"))
-	_add("Quit", func(): get_tree().quit())
+	_add("Quit", Game.quit_game)
 	_menu.get_child(0).grab_focus.call_deferred()
 	await get_tree().process_frame
 	menu_bg.position = _menu.position - Vector2(8, 6)
@@ -96,7 +96,7 @@ func _ready() -> void:
 	info.offset_bottom = -6
 	add_child(info)
 	if has:
-		var st := UITheme.label("Level %d   Coins %d   Shards %d/%d" % [int(Game.data["level"]), int(Game.data["coins"]),
+		var st := UITheme.label("Level %d\nCoins %d\nShards %d/%d" % [int(Game.data["level"]), int(Game.data["coins"]),
 			Game.total_shards().x, Game.total_shards().y], 12, UITheme.COL_GOLD)
 		st.position = Vector2(8, 6)
 		add_child(st)

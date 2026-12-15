@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Play Tense Breaker in your browser</title>
+<meta name="description" content="Play Tense Breaker, the grammar platformer, right in your browser.">
+<meta name="theme-color" content="#0b0a18">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<style>
+@font-face { font-family: "Press Start 2P"; src: url("/PressStart2P-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiny5"; src: url("/Tiny5-Regular.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #0b0a18; --bar: #14122b; --line: #3b3577; --ink: #f4f1ff; --dim: #b7b0e0; --gold: #ffd23f; --gold-dark: #c9961a; --panel: #262250; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: "Tiny5", "Trebuchet MS", sans-serif; font-size: 20px; overflow: hidden; display: flex; flex-direction: column; -webkit-font-smoothing: none; }
+a { color: var(--gold); }
+
+.bar { flex: none; height: 44px; display: flex; align-items: center; gap: 18px; padding: 0 16px; background: var(--bar); border-bottom: 3px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: "Press Start 2P", monospace; font-size: 12px; }
+.brand img { width: 24px; height: 24px; image-rendering: pixelated; }
+.bar .sp { flex: 1; }
+.bar a.lnk, .bar button.lnk { color: var(--dim); text-decoration: none; background: none; border: 0; font: inherit; font-size: 19px; cursor: pointer; }
+.bar a.lnk:hover, .bar button.lnk:hover { color: var(--ink); }
+.bar .fs { font-family: "Press Start 2P", monospace; font-size: 10px; color: #2a1c00; background: var(--gold); border: 0; padding: 8px 12px; cursor: pointer; box-shadow: inset -3px -3px 0 var(--gold-dark), inset 3px 3px 0 #fff3b0; }
+.bar .fs:disabled { opacity: .45; cursor: default; }
+
+.stage { position: relative; flex: 1; min-height: 0; background: #000; }
+#canvas { display: block; width: 100%; height: 100%; background: #000; outline: none; touch-action: none; }
+#canvas:focus { outline: none; }
+
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+  background: radial-gradient(900px 420px at 50% 30%, rgba(124,108,255,.25), transparent 70%), rgba(11,10,24,.94); }
+.overlay[hidden] { display: none; }
+.card { display: grid; gap: 18px; justify-items: center; max-width: 620px; }
+.card h1 { font-family: "Press Start 2P", monospace; font-size: clamp(24px, 4vw, 44px); line-height: 1.2; text-shadow: 4px 4px 0 #000, -2px 0 0 #ff2bd6, 2px 0 0 #3f8cff; }
+.card p { color: var(--dim); }
+.card .shot { width: min(520px, 80vw); height: auto; image-rendering: pixelated; border: 4px solid #000; outline: 3px solid var(--line); box-shadow: 8px 8px 0 rgba(0,0,0,.5); }
+.btn { font-family: "Press Start 2P", monospace; font-size: 18px; color: #2a1c00; background: var(--gold); border: 0; padding: 18px 34px; cursor: pointer; text-decoration: none;
+  box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 6px 0 #000; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(4px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 2px 0 #000; }
+.btn.ghost { background: var(--panel); color: var(--ink); box-shadow: inset -4px -4px 0 #17143a, inset 4px 4px 0 #463f8a, 0 6px 0 #000; font-size: 12px; padding: 14px 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.progress { width: min(420px, 80vw); height: 18px; border: 3px solid #000; outline: 2px solid var(--line); background: #1a1734; }
+.progress div { height: 100%; width: 0; background: linear-gradient(90deg, #7c6cff, #ff2bd6); transition: width .2s; }
+.small { font-size: 17px; color: var(--dim); }
+kbd { font-family: "Press Start 2P", monospace; font-size: 10px; background: #0f0d22; border: 2px solid var(--line); border-bottom-width: 4px; padding: 3px 6px; color: var(--ink); }
+.err { background: #3b1d2a; border: 2px solid #9b3943; padding: 14px 18px; color: #ffd6dc; white-space: pre-line; }
+@media (max-width: 640px) { .bar .hide-s { display: none; } }
+</style>
+
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="brand" href="/"><img src="/img/favicon.png" alt="">TENSE BREAKER</a>
+  <span class="sp"></span>
+  <a class="lnk hide-s" href="/#download">Download for Windows</a>
+  <a class="lnk" href="/">Back to website</a>
+  <button class="fs" id="fsbtn" type="button" disabled title="Fullscreen (F11)">FULLSCREEN</button>
+</header>
+
+<main class="stage" id="stage">
+  <canvas id="canvas" tabindex="0">Your browser does not support the canvas tag.</canvas>
+
+  <div class="overlay" id="start">
+    <div class="card">
+      <h1>TENSE<br>BREAKER</h1>
+      <img class="shot" src="/img/title.png" width="1280" height="720" alt="">
+      <div class="progress" id="progress"><div id="progress-fill"></div></div>
+      <p class="small" id="status">Loading the game...</p>
+      <button class="btn" id="play" type="button" hidden>PLAY</button>
+      <p class="small" id="tip" hidden>Press <kbd>F11</kbd> or the FULLSCREEN button for fullscreen.<br>Your progress is saved in this browser.</p>
+      <p class="small" id="touchnote" hidden>Tense Breaker is played with a keyboard (or a gamepad).<br>On a phone or tablet, connect a keyboard or <a href="/#download">get the Windows version</a>.</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="bye" hidden>
+    <div class="card">
+      <h1>THANKS FOR<br>PLAYING!</h1>
+      <p>Your progress is saved in this browser.</p>
+      <div class="row">
+        <button class="btn" id="again" type="button">PLAY AGAIN</button>
+        <a class="btn ghost" href="/">BACK TO WEBSITE</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="fail" hidden>
+    <div class="card">
+      <h1>OH NO!</h1>
+      <p class="err" id="fail-msg"></p>
+      <p>The browser version needs an up-to-date Chrome, Edge, Firefox or Safari on a computer.
+      You can always <a href="/#download">download the Windows version</a> instead.</p>
+      <button class="btn ghost" type="button" onclick="location.reload()">TRY AGAIN</button>
+    </div>
+  </div>
+</main>
+
+<script src="index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3643324,"index.wasm":37322260},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_THREADS_ENABLED = true;
+
+(function () {
+  const canvas = document.getElementById('canvas');
+  const startEl = document.getElementById('start');
+  const byeEl = document.getElementById('bye');
+  const failEl = document.getElementById('fail');
+  const statusEl = document.getElementById('status');
+  const fill = document.getElementById('progress-fill');
+  const playBtn = document.getElementById('play');
+  const fsBtn = document.getElementById('fsbtn');
+  let running = false;
+  let quitting = false;
+
+  // ---- canvas size: always the size of the play area, at the screen's pixel density
+  function fitCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+  new ResizeObserver(fitCanvas).observe(canvas);
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  function fail(err) {
+    console.error(err);
+    document.getElementById('fail-msg').textContent = (err && err.message) ? err.message : String(err);
+    startEl.hidden = true;
+    failEl.hidden = false;
+  }
+
+  // ---- fullscreen: the canvas itself goes fullscreen, exactly like the game's own F11
+  function isFs() { return document.fullscreenElement === canvas || document.webkitFullscreenElement === canvas; }
+  function enterFs() {
+    const req = canvas.requestFullscreen || canvas.webkitRequestFullscreen;
+    if (req) {
+      const p = req.call(canvas);
+      if (p && p.catch) p.catch(function () {});
+    }
+    canvas.focus();
+  }
+  fsBtn.addEventListener('click', function () { if (running) enterFs(); });
+
+  // Track exits the game asked for, so a browser exit (Esc) can be told apart.
+  let pageExit = false;
+  const realExit = document.exitFullscreen ? document.exitFullscreen.bind(document) : null;
+  if (realExit) {
+    document.exitFullscreen = function () { pageExit = true; return realExit(); };
+  }
+  const canLock = !!(navigator.keyboard && navigator.keyboard.lock);
+  function onFsChange() {
+    if (isFs()) {
+      // Chrome / Edge: keep Esc for the game (hold Esc to leave fullscreen), like the .exe.
+      if (canLock) navigator.keyboard.lock(['Escape']).catch(function () {});
+    } else {
+      if (canLock) navigator.keyboard.unlock();
+      // Other browsers use Esc to leave fullscreen and do not pass it on:
+      // hand the game its Esc press so it pauses, as it does in the .exe.
+      if (running && !quitting && !pageExit && !canLock) {
+        ['keydown', 'keyup'].forEach(function (type) {
+          canvas.dispatchEvent(new KeyboardEvent(type, { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true }));
+        });
+      }
+      pageExit = false;
+    }
+    canvas.focus();
+    setTimeout(fitCanvas, 50);
+  }
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  // F11 belongs to the game (it toggles fullscreen in its settings), not to the browser window.
+  window.addEventListener('keydown', function (e) {
+    if (running && e.code === 'F11') e.preventDefault();
+  }, true);
+
+  // Keep keyboard focus on the game.
+  canvas.addEventListener('mousedown', function () { canvas.focus(); });
+  window.addEventListener('focus', function () { if (running) canvas.focus(); });
+
+  // ---- the game's Quit button
+  window.tbQuit = function () {
+    quitting = true;
+    running = false;
+    fsBtn.disabled = true;
+    if (isFs() && realExit) realExit().catch(function () {});
+    setTimeout(function () {
+      try { engine.requestQuit(); } catch (e) { /* already stopped */ }
+      byeEl.hidden = false;
+    }, 250);
+  };
+  document.getElementById('again').addEventListener('click', function () { location.reload(); });
+
+  // ---- load everything first, start on click (the click also unlocks sound and fullscreen)
+  const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+  if (missing.length) {
+    fail(new Error('This browser is missing: ' + missing.join(', ')));
+    return;
+  }
+  const engine = new Engine(Object.assign({}, GODOT_CONFIG, {
+    canvas: canvas,
+    canvasResizePolicy: 0,
+    onProgress: function (current, total) {
+      if (total > 0) {
+        const pct = Math.min(100, Math.floor(current / total * 100));
+        fill.style.width = pct + '%';
+        statusEl.textContent = 'Loading the game... ' + pct + '%';
+      }
+    },
+    onExit: function () { if (!quitting) window.tbQuit(); },
+  }));
+  window.tbEngine = engine;
+  const exe = GODOT_CONFIG.executable;
+  const pack = GODOT_CONFIG.mainPack || (exe + '.pck');
+  Promise.all([engine.init(exe), engine.preloadFile(pack, pack)]).then(function () {
+    fill.style.width = '100%';
+    statusEl.textContent = 'Ready!';
+    playBtn.hidden = false;
+    document.getElementById('tip').hidden = false;
+    if (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(any-pointer: fine)').matches) {
+      document.getElementById('touchnote').hidden = false;
+    }
+    playBtn.focus();
+  }, fail);
+
+  playBtn.addEventListener('click', function () {
+    playBtn.disabled = true;
+    statusEl.textContent = 'Starting...';
+    const extra = window.TB_EXTRA_ARGS || [];
+    engine.start({ args: ['--main-pack', pack].concat(extra) }).then(function () {
+      running = true;
+      fsBtn.disabled = false;
+      startEl.hidden = true;
+      fitCanvas();
+      canvas.focus();
+    }, fail);
+  });
+}());
+</script>
+</body>
+</html>
+

@@ -20,6 +20,17 @@ No installer wanted? Unzip `release/TenseBreaker-Windows.zip` anywhere and run
 
 Progress is saved automatically (in `%APPDATA%\Godot\app_userdata\Tense Breaker`).
 
+## Play in the browser
+
+Open **https://tense-breaker.vercel.app/play/** and click *PLAY*. It is the same game
+(same engine, same files) built for the web: press **F11** or the *FULLSCREEN* button
+for fullscreen. In Chrome and Edge, Esc stays the pause key (hold Esc to leave
+fullscreen); in Firefox and Safari, Esc leaves fullscreen and pauses the game. Progress
+is saved in the browser. It needs a recent Chrome, Edge, Firefox or Safari and a
+keyboard or gamepad. The page must be served with the
+`Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`
+headers (set in `website/vercel.json`).
+
 ## Controls
 
 | Action | Keyboard | Gamepad |
@@ -72,7 +83,11 @@ The game is made with **Godot 4.5** (GDScript, Compatibility renderer).
 ```sh
 godot --headless --import                              # first time only
 godot --headless --export-release "Windows Desktop" build/windows/TenseBreaker.exe
+godot --headless --export-release "Web" website/play/index.html   # browser version
 ```
+
+The browser version uses the Web export templates (threads on) and the page shell in
+`web/shell.html` (loader, PLAY button, fullscreen, quit screen).
 
 Installer (needs NSIS) and website:
 

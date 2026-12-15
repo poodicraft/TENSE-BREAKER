@@ -56,8 +56,9 @@ a { color: var(--gold); }
 .bar .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); font-family: var(--px); font-size: 14px; }
 .brand img { width: 32px; height: 32px; }
-.bar nav { margin-left: auto; display: flex; gap: 22px; }
-.bar nav a { color: var(--dim); text-decoration: none; font-size: 20px; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; white-space: nowrap; }
+.brand { white-space: nowrap; }
+.bar nav a { color: var(--dim); text-decoration: none; font-size: 18px; }
 .bar nav a:hover { color: var(--ink); }
 .bar .mini-dl { font-family: var(--px); font-size: 10px; padding: 10px 14px; }
 
@@ -75,6 +76,9 @@ a { color: var(--gold); }
 .btn:hover { transform: translateY(-2px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 8px 0 #000; }
 .btn:active { transform: translateY(4px); box-shadow: inset -4px -4px 0 var(--gold-dark), inset 4px 4px 0 #fff3b0, 0 2px 0 #000; }
 .btn svg { width: 22px; height: 22px; flex: none; }
+.cta2 { margin-top: 18px; }
+.btn.play { font-size: 14px; padding: 16px 24px; }
+.bar .mini-dl.ghost { margin-left: 0; }
 .btn.ghost { background: var(--panel); color: var(--ink); box-shadow: inset -4px -4px 0 #17143a, inset 4px 4px 0 #463f8a, 0 6px 0 #000; }
 
 /* ---------- hero ---------- */
@@ -241,9 +245,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
       <a href="#questions">Questions</a>
       <a href="#chat">Group chat</a>
       <a href="#bosses">Bosses</a>
-      <a href="#screens">Screenshots</a>
       <a href="#controls">Controls</a>
     </nav>
+    <a class="btn mini-dl ghost" href="/play/">Play</a>
     <a class="btn mini-dl" href="#download">Download</a>
   </div>
 </header>
@@ -253,14 +257,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   <div class="stars"></div>
   <div class="wrap">
     <div>
-      <div class="tag">FREE GAME FOR WINDOWS</div>
+      <div class="tag">FREE GAME FOR WINDOWS AND THE BROWSER</div>
       <h1>TENSE<br>BREAKER</h1>
       <p class="lead">A pixel-art platformer where grammar is your superpower. Run, jump and answer your way through time to fix the broken timeline.</p>
       <a class="btn dl" href="/TenseBreaker-Setup.exe" download>
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v7h3l-4 5-4-5h3zM1 13h14v2H1z"/></svg>
         DOWNLOAD FOR WINDOWS
       </a>
-      <div class="meta"><b>Version 1.2</b> &middot; Setup file, 28 MB &middot; Windows 10 / 11</div>
+      <div class="cta2"><a class="btn ghost play" href="/play/">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+        PLAY IN BROWSER
+      </a></div>
+      <div class="meta"><b>Version 1.2</b> &middot; Setup file, 28 MB &middot; Windows 10 / 11 &middot; or play right here in Chrome, Edge, Firefox or Safari</div>
     </div>
     <div class="shotbox">
       <img class="screen" src="/img/title.png" width="1280" height="720" alt="Tense Breaker title screen">
@@ -503,7 +511,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 <section id="download" class="download">
   <div class="wrap">
     <h2>Ready to break some tenses?</h2>
-    <p class="sub">Free to download. No account, no ads. Your progress saves automatically.</p>
+    <p class="sub">Free to download or play online. No account, no ads. Your progress saves automatically.</p>
     <div class="dlbox">
       <img src="/img/tempo.png" width="64" height="80" alt="" style="width:64px">
       <a class="btn dl" href="/TenseBreaker-Setup.exe" download>
@@ -511,6 +519,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         DOWNLOAD SETUP
       </a>
       <div class="fine">TenseBreaker-Setup.exe &middot; 28 MB &middot; Windows 10 / 11, 64-bit</div>
+      <a class="btn ghost play" href="/play/">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+        PLAY IN BROWSER
+      </a>
+      <div class="fine">The same game in your browser, fullscreen with F11. Your progress is saved in the browser.</div>
     </div>
     <div class="install">
       <h3 style="font-family:var(--px);font-size:14px;margin-bottom:18px">HOW TO INSTALL</h3>

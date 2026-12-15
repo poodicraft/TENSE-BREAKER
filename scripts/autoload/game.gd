@@ -97,6 +97,9 @@ var streak: int = 0
 var theme_res: Theme
 ## Which world's house the home scene shows.
 var home_world := 1
+var _web_fs_grace := 0.0
+var IS_WEB := OS.has_feature("web")
+
 ## Where Shop / Achievements / Settings screens return to.
 var return_scene := "res://scenes/main_menu.tscn"
 
@@ -248,10 +251,39 @@ func apply_settings() -> void:
 	var s: Dictionary = data["settings"]
 	Audio.set_volumes(float(s["master"]), float(s["music"]), float(s["sfx"]))
 	var want_fs: bool = bool(s["fullscreen"])
-	var mode := DisplayServer.window_get_mode()
-	var is_fs := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
-	if want_fs != is_fs and DisplayServer.get_name() != "headless":
+	if want_fs != is_fullscreen() and DisplayServer.get_name() != "headless":
+		_web_fs_grace = 1.5
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if want_fs else DisplayServer.WINDOW_MODE_WINDOWED)
+
+
+func is_fullscreen() -> bool:
+	var mode := DisplayServer.window_get_mode()
+	return mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+
+
+## Browser version: the page can leave fullscreen by itself (Esc, the page's own
+## button, a refused request), so the setting follows the real window state.
+func _sync_web_fullscreen(delta: float) -> void:
+	_web_fs_grace -= delta
+	if _web_fs_grace > 0.0:
+		return
+	var fs := is_fullscreen()
+	if fs != bool(data["settings"]["fullscreen"]):
+		data["settings"]["fullscreen"] = fs
+		save_game()
+		settings_changed.emit()
+
+
+## Main menu "Quit". In the browser the page shows its own goodbye screen.
+func quit_game() -> void:
+	if data.get("started", false):
+		save_game()
+	if IS_WEB:
+		if is_fullscreen():
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		JavaScriptBridge.eval("window.tbQuit && window.tbQuit()", true)
+	else:
+		get_tree().quit()
 
 
 # ------------------------------------------------------------------ stages
@@ -547,7 +579,7 @@ func unlock(id: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_F11:
-		set_setting("fullscreen", not bool(setting("fullscreen")))
+		set_setting("fullscreen", not (is_fullscreen() if IS_WEB else bool(setting("fullscreen"))))
 		get_viewport().set_input_as_handled()
 
 
@@ -557,5 +589,7 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if IS_WEB:
+		_sync_web_fullscreen(delta)
 	if data.get("started", false) and not get_tree().paused:
 		data["stats"]["play_time"] = float(data["stats"]["play_time"]) + delta
