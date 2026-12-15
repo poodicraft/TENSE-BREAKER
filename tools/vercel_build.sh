@@ -10,6 +10,6 @@ mkdir -p public src
 curl -fsSL "https://codeload.github.com/poodicraft/tense-breaker/tar.gz/$SHA" -o src.tgz
 tar -xzf src.tgz -C src --strip-components=1
 cp -r src/website/. public/
-rm -f public/vercel.json
+rm -f public/vercel.json public/.gdignore
 cp src/release/TenseBreaker-Setup.exe public/TenseBreaker-Setup.exe
 ls -la public public/img
