@@ -9,7 +9,6 @@ func _setup() -> void:
 	sheet = "res://assets/sprites/boss_king.png"
 	frame_size = Vector2i(64, 72)
 	max_hits = 5
-	tip = "Fireballs fly at you and swords fall from above: keep moving! Bone pillars only hit the floor, so jump onto a platform."
 	floating = true
 	question_seconds = 26.0
 	attacks = ["fireballs", "swords", "pillars"]

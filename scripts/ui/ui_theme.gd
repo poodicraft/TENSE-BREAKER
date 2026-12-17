@@ -2,12 +2,13 @@ class_name UITheme
 extends RefCounted
 ## Builds the shared pixel-art UI theme in code.
 
-## Body text uses Lexend (a typeface designed for easy reading) drawn on the
-## game's own pixel grid with no smoothing: every letter keeps its clear,
-## familiar shape but looks crisp and a little pixelated, like the art.
-const FONT_PATH := "res://assets/fonts/Lexend.ttf"
-const FONT_WEIGHT := 500
-const FONT_BOLD_WEIGHT := 700
+## Body text uses Pixel Operator, a classic pixel font (CC0) made for
+## games. It is drawn at its own 16 px grid (8 px for the tiny variant) with
+## no smoothing, so every letter is made of clean square pixels that scale
+## up exactly like the rest of the pixel art.
+const FONT_PATH := "res://assets/fonts/PixelOperator.ttf"
+const BOLD_FONT_PATH := "res://assets/fonts/PixelOperator-Bold.ttf"
+const SMALL_FONT_PATH := "res://assets/fonts/PixelOperator8.ttf"
 const TITLE_FONT_PATH := "res://assets/fonts/PressStart2P-Regular.woff2"
 
 const COL_TEXT := Color("f4f0ff")
@@ -20,43 +21,49 @@ const COL_BAD := Color("ff5d73")
 static var _fonts := {}
 
 
-## Ligatures are switched off so every letter stays separate and easy to read.
-static func _plain(path: String, weight: int) -> Font:
-	var key := "%s@%d" % [path, weight]
-	if not _fonts.has(key):
-		var fv := FontVariation.new()
-		fv.base_font = _pixel_base(path)
-		var ts := TextServerManager.get_primary_interface()
-		fv.opentype_features = {ts.name_to_tag("liga"): 0, ts.name_to_tag("clig"): 0}
-		fv.variation_opentype = {ts.name_to_tag("wght"): weight}
-		_fonts[key] = fv
-	return _fonts[key]
-
-
-## The font file set up to render at the 640x360 game resolution (each font
-## pixel becomes a 2x2 block on a 1280x720 window) without anti-aliasing.
-static func _pixel_base(path: String) -> FontFile:
-	var key := "base:" + path
-	if not _fonts.has(key):
+## A pixel font locked to its native pixel size: whatever font size a label
+## asks for, the letters are rasterized on the font's own grid and scaled
+## with the game, so they never turn blurry or lose pixels.
+static func _pixel(path: String, grid: int) -> FontFile:
+	if not _fonts.has(path):
 		var ff: FontFile = load(path)
 		ff.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		ff.oversampling = 1.0
-		ff.hinting = TextServer.HINTING_LIGHT
+		ff.hinting = TextServer.HINTING_NONE
 		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-		_fonts[key] = ff
-	return _fonts[key]
+		ff.fixed_size = grid
+		ff.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_DISABLE
+		ff.allow_system_fallback = false
+		_fonts[path] = ff
+	return _fonts[path]
 
 
 static func font() -> Font:
-	return _plain(FONT_PATH, FONT_WEIGHT)
+	return _pixel(FONT_PATH, 16)
 
 
 static func bold() -> Font:
-	return _plain(FONT_PATH, FONT_BOLD_WEIGHT)
+	return _pixel(BOLD_FONT_PATH, 16)
 
 
+## Smaller pixel font for tiny markers (8 px grid).
+static func small_font() -> Font:
+	return _pixel(SMALL_FONT_PATH, 8)
+
+
+## Press Start 2P is drawn on an 8 px grid; title sizes are snapped to
+## whole multiples of 8 (see title_size) so its pixels stay square.
 static func title_font() -> Font:
-	return load(TITLE_FONT_PATH)
+	if not _fonts.has(TITLE_FONT_PATH):
+		var ff: FontFile = load(TITLE_FONT_PATH)
+		ff.hinting = TextServer.HINTING_NONE
+		ff.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		_fonts[TITLE_FONT_PATH] = ff
+	return _fonts[TITLE_FONT_PATH]
+
+
+## Title sizes snap to whole multiples of the title font's 8 px grid.
+static func title_size(size: int) -> int:
+	return maxi(8, int(round(size / 8.0)) * 8)
 
 
 static func tex_box(path: String, margin := 6, content := Vector4(8, 5, 8, 5)) -> StyleBoxTexture:
@@ -203,7 +210,7 @@ static func title(text: String, size := 16, color := COL_GOLD) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.theme_type_variation = "TitleLabel"
-	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_font_size_override("font_size", title_size(size))
 	l.add_theme_color_override("font_color", color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
@@ -213,6 +220,8 @@ static func label(text: String, size := 14, color := COL_TEXT) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", size)
+	if size <= 9:
+		l.add_theme_font_override("font", small_font())
 	l.add_theme_color_override("font_color", color)
 	return l
 

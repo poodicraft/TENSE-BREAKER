@@ -8,7 +8,6 @@ func _setup() -> void:
 	subtitle = "Always streaming. Always happening right now!"
 	sheet = "res://assets/sprites/boss_glitch.png"
 	max_hits = 5
-	tip = "Watch for the laser line and the falling pixels. When he dashes along the floor, jump up onto a platform!"
 	floating = true
 	question_seconds = 28.0
 	attacks = ["laser", "rain", "dash", "minions"]

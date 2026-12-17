@@ -1,4 +1,5 @@
 """Authors every stage of TENSE BREAKER and writes data/levels/*.txt."""
+import json
 import os
 import sys
 from levelkit import Level
@@ -503,8 +504,8 @@ def w4_1():
     L.set(132, 16, 'B')
     L.clear(135, 17, 148, H - 1)
     L.plat(135, 17, 14, 'b')
-    L.set(141, 10, '*')
-    L.plat(139, 12, 5)
+    L.set(141, 11, '*')
+    L.plat(139, 13, 5)
     L.set(146, 12, 'f')
     L.ground(151, 178, 17)
     L.set(156, 16, 'G')
@@ -613,13 +614,21 @@ def sprinkle(L, target):
 def main():
     preview = len(sys.argv) > 1
     bad = False
+    routes = {}
     for fn in ALL:
         L = fn()
         if 'boss' not in L.meta:
             sprinkle(L, 45)
         L.save(OUT)
         low = float(L.meta.get('gravity', 1.0)) < 0.9
-        probs = L.check(jump_up=5 if low else 3, run=7 if low else 5)
+        # Jumps are checked against a copy of the real player physics
+        # (levelkit.jump_table, matched to `tests -- jumpcheck`): a full jump
+        # climbs 3 tiles in normal gravity and 4 in low gravity, with a few
+        # pixels to spare so no jump needs pixel-perfect timing.
+        grav = float(L.meta.get('gravity', 1.0))
+        probs = L.check(jump_up=4 if low else 3, spring_up=8 if low else 9, gravity=grav)
+        if 'boss' not in L.meta:
+            routes[L.name] = L.route_jumps(jump_up=4 if low else 3, spring_up=8 if low else 9, gravity=grav)
         print(f'{L.name:10s} w={L.w} coins={L.count("o"):3d} shards={L.count("*")} gates={L.count("D")}+{L.count("T")} '
               f'enemies={sum(L.count(c) for c in "wfjsG")} problems={probs}')
         if L.count('*') not in (0, 3) and 'boss' not in L.meta:
@@ -629,6 +638,11 @@ def main():
             bad = True
         if preview:
             L.render(os.path.join(sys.argv[1], L.name + '.png'))
+    # every jump on the way to the exit, shards and scrolls, for the in-engine
+    # test that performs each one with the real player (tests: -- routes)
+    with open(os.path.join(ROOT, 'tests', 'level_routes.json'), 'w') as f:
+        json.dump(routes, f, indent=0)
+    print('route jumps:', {k: len(v) for k, v in routes.items()})
     if bad:
         sys.exit(1)
 

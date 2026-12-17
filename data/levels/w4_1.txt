@@ -18,10 +18,10 @@ tip=4,15,Low gravity! You jump higher and float longer here.
                                                                                                                                                                                                         *
                                                                                           f
                                              f                                                                                                                                                        ====
-                      ooo                                                                                                                    *
-                     o   o                                         *                                                                                                                             ooo
-                                                                                    oooooooo                                               =====  f
-                    o     o                                     ======             ooo                                                                                                          ====
+                      ooo
+                     o   o                                         *                                                                         *                                                   ooo
+                                                                                    oooooooo                                                      f
+                    o     o                                     ======             ooo                                                     =====                                                ====
         oooooo                            #######
                                w          #######                       ooo       M---------                                              ooo        ooo                                                                    oooooo
       ooo                 ###########     #######       C     D     s                                   S               j      C    B                       G     s     w    ?       C     T                 j      G     +           E

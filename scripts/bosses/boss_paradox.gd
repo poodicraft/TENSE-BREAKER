@@ -20,7 +20,6 @@ func _setup() -> void:
 	sheet = "res://assets/sprites/boss_paradox.png"
 	frame_size = Vector2i(64, 80)
 	max_hits = 8
-	tip = "He uses the moves of ALL the other bosses and switches tense every 2 hits. Read each question carefully!"
 	floating = true
 	question_seconds = 25.0
 

@@ -89,9 +89,9 @@ func _ready() -> void:
 	menu_bg.position = _menu.position - Vector2(8, 6)
 	menu_bg.size = _menu.size + Vector2(16, 12)
 
-	var info := UITheme.label("v1.4   Move: WASD / Arrows   Jump: Space   Interact: E   Pause: Esc", 11, UITheme.COL_MUTED)
+	var info := UITheme.label("v1.5   Move: WASD / Arrows   Jump: Space   Interact: E   Pause: Esc", 11, UITheme.COL_MUTED)
 	if Game.touch_mode:
-		info.text = "v1.4   Touch controls: arrows to move, JUMP, USE and II to pause"
+		info.text = "v1.5   Touch controls: arrows to move, JUMP, USE and II to pause"
 	info.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.offset_top = -22

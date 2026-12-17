@@ -1,4 +1,4 @@
-TENSE BREAKER v1.4 - A Grammar Adventure Through Time
+TENSE BREAKER v1.5 - A Grammar Adventure Through Time
 ======================================================
 
 Start: use the Tense Breaker icon on your desktop or in the Start menu
@@ -25,10 +25,11 @@ Goal
   Answer grammar challenges to open gates, build bridges and beat guardians.
   Some challenges are real Wh- and Yes / No questions: fill the gap,
   pick the question that fits an answer, or put the words in order.
-  Boss fights: after each attack the boss rests and a glowing Grammar Crystal
-  appears (look for the TOUCH! arrow). Touch it and answer correctly to hit
-  the boss and win back a heart. Red flashes show where attacks will land;
-  the platforms are 3 tiles apart, so you can always jump up to them.
+  Boss fights: bosses shoot, charge and drop meteors - keep moving! After
+  each attack a glowing Grammar Crystal appears. Grab it and answer
+  correctly to hit the boss; a wrong answer makes the boss faster. Red
+  flashes show where many attacks will land. The arena platforms are 3
+  tiles apart, so you can always jump up to them.
   Find 3 Time Shards in every stage, collect coins and spend
   them in the shop on upgrades and skins.
 

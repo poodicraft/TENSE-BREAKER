@@ -13,7 +13,8 @@
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <style>
 @font-face { font-family: "Press Start 2P"; src: url("/PressStart2P-Regular.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Lexend"; src: url("/Lexend.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Pixel Operator"; src: url("/PixelOperator.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pixel Operator"; src: url("/PixelOperator-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
   --bg: #14122b;
@@ -30,7 +31,7 @@
   --fut: #b46cff;
   --ok: #4ade80;
   --px: "Press Start 2P", monospace;
-  --body: "Lexend", "Trebuchet MS", sans-serif;
+  --body: "Pixel Operator", "Courier New", monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -38,9 +39,10 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 18px;
-  line-height: 1.45;
-  
+  font-size: 24px;
+  line-height: 1.34;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
 }
 img { image-rendering: pixelated; display: block; max-width: 100%; height: auto; }
 a { color: var(--gold); }
@@ -58,7 +60,7 @@ a { color: var(--gold); }
 .brand img { width: 32px; height: 32px; }
 .bar nav { margin-left: auto; display: flex; gap: 16px; white-space: nowrap; }
 .brand { white-space: nowrap; }
-.bar nav a { color: var(--dim); text-decoration: none; font-size: 15px; }
+.bar nav a { color: var(--dim); text-decoration: none; font-size: 16px; }
 .bar nav a:hover { color: var(--ink); }
 .bar .mini-dl { font-family: var(--px); font-size: 10px; padding: 10px 14px; }
 
@@ -105,8 +107,8 @@ a { color: var(--gold); }
 .tag { font-family: var(--px); font-size: 11px; color: var(--gold); letter-spacing: 1px; margin-bottom: 18px; }
 h1 { font-family: var(--px); font-size: clamp(34px, 5vw, 58px); line-height: 1.15; margin-bottom: 22px;
   text-shadow: 4px 4px 0 #000, -2px 0 0 var(--pp), 2px 0 0 var(--ps); }
-.hero p.lead { font-size: 21px; color: var(--dim); margin-bottom: 34px; max-width: 30ch; }
-.hero .meta { margin-top: 18px; color: var(--dim); font-size: 15px; }
+.hero p.lead { font-size: 32px; color: var(--dim); margin-bottom: 34px; max-width: 30ch; }
+.hero .meta { margin-top: 18px; color: var(--dim); font-size: 16px; }
 .hero .meta b { color: var(--ink); font-weight: normal; }
 .screen {
   border: 4px solid #000; outline: 4px solid var(--line);
@@ -126,7 +128,7 @@ h1 { font-family: var(--px); font-size: clamp(34px, 5vw, 58px); line-height: 1.1
 section { padding: 96px 0; }
 section.alt { background: var(--bg2); }
 h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom: 16px; text-shadow: 3px 3px 0 #000; }
-.sub { color: var(--dim); max-width: 60ch; margin-bottom: 48px; font-size: 20px; }
+.sub { color: var(--dim); max-width: 60ch; margin-bottom: 48px; font-size: 24px; }
 
 /* worlds */
 .worlds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
@@ -136,8 +138,8 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .world .num { font-family: var(--px); font-size: 10px; color: var(--dim); }
 .world h3 { font-family: var(--px); font-size: 16px; margin: 10px 0 8px; }
 .pill { display: inline-block; font-family: var(--px); font-size: 9px; color: #120f26; padding: 6px 8px; margin-bottom: 12px; }
-.world p { color: var(--dim); font-size: 16px; }
-.world .ex { margin-top: 12px; font-size: 16px; color: var(--ink); background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid currentColor; }
+.world p { color: var(--dim); font-size: 24px; }
+.world .ex { margin-top: 12px; font-size: 24px; color: var(--ink); background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid currentColor; }
 .world .ex em { font-style: normal; text-decoration: underline; text-underline-offset: 4px; }
 
 /* how */
@@ -146,7 +148,7 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
 .steps li::before { content: counter(s); font-family: var(--px); font-size: 16px; width: 48px; height: 48px; display: grid; place-items: center; background: var(--gold); color: #2a1c00; box-shadow: inset -3px -3px 0 var(--gold-dark); }
 .steps b { display: block; font-family: var(--px); font-size: 12px; margin: 6px 0 6px; font-weight: normal; }
-.steps span { color: var(--dim); font-size: 16px; }
+.steps span { color: var(--dim); font-size: 24px; }
 
 /* bosses */
 .bosses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
@@ -156,7 +158,7 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .boss img { height: 128px; width: auto; }
 .boss.final img { height: 150px; }
 .boss h3 { font-family: var(--px); font-size: 10px; line-height: 1.6; margin: 14px 0 6px; }
-.boss p { color: var(--dim); font-size: 14px; }
+.boss p { color: var(--dim); font-size: 16px; }
 .boss.final { border-color: var(--gold); background: linear-gradient(180deg, #3a2a66, var(--panel)); }
 .newtag { display: inline-block; font-family: var(--px); font-size: 10px; color: #120f26; background: var(--ok); padding: 6px 8px; margin-bottom: 16px; }
 .qgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
@@ -164,8 +166,8 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .qcard .screen { border: 0; outline: 0; box-shadow: none; border-bottom: 3px solid #000; }
 .qcard .body { padding: 18px 22px 22px; }
 .qcard h3 { font-family: var(--px); font-size: 13px; margin-bottom: 10px; line-height: 1.5; }
-.qcard p { color: var(--dim); font-size: 16px; }
-.qcard .ex { margin-top: 12px; font-size: 16px; background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid var(--ok); color: var(--ink); }
+.qcard p { color: var(--dim); font-size: 24px; }
+.qcard .ex { margin-top: 12px; font-size: 24px; background: rgba(0,0,0,.25); padding: 10px 12px; border-left: 4px solid var(--ok); color: var(--ink); }
 .qcard .ex span { color: var(--ok); }
 .fights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
 
@@ -174,7 +176,7 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .feat { background: var(--panel); border: 3px solid #000; padding: 24px; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
 .feat .ico { font-family: var(--px); font-size: 22px; color: var(--gold); margin-bottom: 14px; }
 .feat h3 { font-family: var(--px); font-size: 12px; margin-bottom: 10px; line-height: 1.5; }
-.feat p { color: var(--dim); font-size: 16px; }
+.feat p { color: var(--dim); font-size: 24px; }
 
 /* gallery */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -189,7 +191,7 @@ h2 { font-family: var(--px); font-size: clamp(20px, 2.6vw, 30px); margin-bottom:
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .card { background: var(--panel); border: 3px solid #000; padding: 26px; box-shadow: 6px 6px 0 rgba(0,0,0,.4); }
 .card h3 { font-family: var(--px); font-size: 14px; margin-bottom: 18px; }
-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 24px; }
 td { padding: 9px 0; border-bottom: 2px dashed var(--line); vertical-align: top; }
 td:first-child { color: var(--dim); padding-right: 16px; width: 44%; }
 kbd .ar { font-family: system-ui, sans-serif; font-size: 13px; line-height: 1; }
@@ -200,14 +202,14 @@ kbd { font-family: var(--px); font-size: 10px; background: #0f0d22; border: 2px 
   radial-gradient(700px 300px at 50% 0%, rgba(255,210,63,.18), transparent 70%), var(--bg2); }
 .download .sub { margin-left: auto; margin-right: auto; }
 .dlbox { display: inline-grid; gap: 18px; justify-items: center; background: var(--panel); border: 4px solid #000; padding: 40px 44px; box-shadow: 10px 10px 0 rgba(0,0,0,.5); }
-.dlbox .fine { color: var(--dim); font-size: 15px; }
+.dlbox .fine { color: var(--dim); font-size: 16px; }
 .install { text-align: left; max-width: 760px; margin: 48px auto 0; }
-.install ol { padding-left: 28px; display: grid; gap: 10px; color: var(--dim); font-size: 16px; }
+.install ol { padding-left: 28px; display: grid; gap: 10px; color: var(--dim); font-size: 24px; }
 .install ol b { color: var(--ink); font-weight: normal; }
-.note { margin-top: 22px; background: rgba(255,210,63,.08); border: 2px solid var(--gold-dark); padding: 16px 18px; font-size: 16px; color: var(--dim); }
+.note { margin-top: 22px; background: rgba(255,210,63,.08); border: 2px solid var(--gold-dark); padding: 16px 18px; font-size: 24px; color: var(--dim); }
 .note b { color: var(--gold); font-weight: normal; }
 
-footer { padding: 40px 0 56px; color: var(--dim); font-size: 15px; border-top: 3px solid var(--line); }
+footer { padding: 40px 0 56px; color: var(--dim); font-size: 16px; border-top: 3px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
 
 @media (max-width: 900px) {
@@ -219,7 +221,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   .bar .mini-dl { margin-left: auto; }
 }
 @media (max-width: 600px) {
-  body { font-size: 16px; }
+  body { font-size: 24px; }
+  .hero p.lead { font-size: 24px; }
+  .brand { font-size: 0; gap: 0; }
   .worlds, .feats, .gallery, .fights, .qgrid { grid-template-columns: 1fr; }
   .bosses { grid-template-columns: 1fr 1fr; }
   .strip { grid-template-columns: 1fr 1fr; }
@@ -268,7 +272,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
         PLAY IN BROWSER
       </a></div>
-      <div class="meta"><b>Version 1.4</b> &middot; Setup file, 28 MB &middot; Windows 10 / 11 &middot; or play right here in Chrome, Edge, Firefox or Safari &ndash; on phones and tablets too</div>
+      <div class="meta"><b>Version 1.5</b> &middot; Setup file, 28 MB &middot; Windows 10 / 11 &middot; or play right here in Chrome, Edge, Firefox or Safari &ndash; on phones and tablets too</div>
     </div>
     <div class="shotbox">
       <img class="screen" src="/img/title.png" width="1280" height="720" alt="Tense Breaker title screen">
@@ -341,7 +345,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
       <ol class="steps">
         <li><div><b>Open gates</b><span>Locked gates ask a question. Answer right and the path opens.</span></div></li>
         <li><div><b>Build bridges</b><span>Switches over big gaps only work when you pick the correct verb form.</span></div></li>
-        <li><div><b>Break bosses</b><span>Dodge the attack, then grab the Grammar Crystal while the boss rests. Every correct answer is a hit &ndash; and gives you a heart back.</span></div></li>
+        <li><div><b>Break bosses</b><span>Dodge lasers, missiles and meteors and grab the Grammar Crystal that appears after each attack. Every correct answer is a hit &ndash; a wrong one makes the boss faster.</span></div></li>
         <li><div><b>Learn from mistakes</b><span>A wrong answer shows the rule and the right form, so you know why.</span></div></li>
       </ol>
     </div>
@@ -435,7 +439,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 <section id="bosses">
   <div class="wrap">
     <h2>Five bosses</h2>
-    <p class="sub">Each boss fights with the tense of its world. PARADOX, the final boss, uses all four. A &ldquo;How to win&rdquo; card explains every fight before it starts.</p>
+    <p class="sub">Each boss fights with the tense of its world. PARADOX, the final boss, uses all four. They really fight back &ndash; keep moving!</p>
     <div class="bosses">
       <div class="boss"><div class="art"><img src="/img/boss_routine.png" width="64" height="64" alt="Mr. Routine"></div><h3>MR. ROUTINE</h3><p>The Daily World</p></div>
       <div class="boss"><div class="art"><img src="/img/boss_glitch.png" width="64" height="64" alt="Glitch the Livestreamer"></div><h3>GLITCH THE LIVESTREAMER</h3><p>The Now Zone</p></div>
@@ -490,7 +494,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <tr><td>Pause</td><td><kbd>ESC</kbd></td></tr>
         <tr><td>Fullscreen</td><td><kbd>F11</kbd></td></tr>
       </table>
-      <p style="color:var(--dim);font-size: 15px;margin-top:14px">Gamepads work too. On a phone or tablet the browser version shows buttons on the screen: arrows to move, <b>JUMP</b>, <b>USE</b> and pause. Tap the answers and replies.</p>
+      <p style="color:var(--dim);font-size: 16px;margin-top:14px">Gamepads work too. On a phone or tablet the browser version shows buttons on the screen: arrows to move, <b>JUMP</b>, <b>USE</b> and pause. Tap the answers and replies.</p>
     </div>
     <div class="card">
       <h3>SYSTEM REQUIREMENTS</h3>
@@ -542,7 +546,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 
 <footer>
   <div class="wrap">
-    <span>TENSE BREAKER &middot; v1.4 &middot; Made with Godot</span>
+    <span>TENSE BREAKER &middot; v1.5 &middot; Made with Godot</span>
     <span><a href="https://github.com/poodicraft/tense-breaker">Source code on GitHub</a></span>
   </div>
 </footer>

@@ -9,11 +9,10 @@ var _coins: Label
 var _shards: Array[TextureRect] = []
 var _xp_bar: ProgressBar
 var _lvl: Label
-var _banner: Control
+var _banner: Node
 var _boss_box: VBoxContainer
 var _boss_bar: ProgressBar
 var _boss_name: Label
-var _boss_hint: Label
 var _streak: Label
 var _hint_tokens: Label
 var _heart_full: AtlasTexture
@@ -118,22 +117,6 @@ func _ready() -> void:
 	_boss_bar.add_theme_stylebox_override("fill", UITheme.flat(Color("ff3b5c"), Color("1a1423"), 1))
 	_boss_bar.add_theme_stylebox_override("background", UITheme.flat(Color("2a1020"), Color("1a1423"), 1))
 	_boss_box.add_child(_boss_bar)
-	# one-line "what to do now" hint during boss fights (below the touch
-	# pause button, between the hearts and the coin counter)
-	_boss_hint = Label.new()
-	_boss_hint.name = "BossHint"
-	_boss_hint.position = Vector2(130, 30)
-	_boss_hint.size = Vector2(380, 16)
-	_boss_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_boss_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_boss_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_boss_hint.clip_text = true
-	_boss_hint.add_theme_font_override("font", UITheme.bold())
-	_boss_hint.add_theme_font_size_override("font_size", 11)
-	_boss_hint.add_theme_color_override("font_outline_color", Color("1a1423"))
-	_boss_hint.add_theme_constant_override("outline_size", 4)
-	_boss_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(_boss_hint)
 
 	Game.coins_changed.connect(func(_v): refresh())
 	Game.xp_changed.connect(func(_a, _b): refresh())
@@ -191,15 +174,6 @@ func hide_boss() -> void:
 	_boss_box.visible = false
 
 
-func boss_hint(text: String, color := Color("ffd23f")) -> void:
-	if _boss_hint == null:
-		return
-	_boss_hint.text = text
-	_boss_hint.add_theme_color_override("font_color", color)
-	_boss_hint.modulate.a = 0.0
-	_boss_hint.create_tween().tween_property(_boss_hint, "modulate:a", 1.0, 0.25)
-
-
 func banner(title: String, subtitle := "", color := Color("ffd23f"), time := 2.6) -> void:
 	if _banner and is_instance_valid(_banner):
 		_banner.queue_free()
@@ -218,11 +192,16 @@ func banner(title: String, subtitle := "", color := Color("ffd23f"), time := 2.6
 		s.add_theme_color_override("font_outline_color", Color("1a1423"))
 		s.add_theme_constant_override("outline_size", 4)
 		box.add_child(s)
-	add_child(box)
-	_banner = box
-	box.modulate.a = 0.0
-	var tw := box.create_tween()
-	tw.tween_property(box, "modulate:a", 1.0, 0.3)
+	# fade the banner as one picture, so letter outlines never show through
+	# half-transparent letters
+	var group := CanvasGroup.new()
+	group.process_mode = Node.PROCESS_MODE_ALWAYS
+	group.add_child(box)
+	add_child(group)
+	_banner = group
+	group.modulate.a = 0.0
+	var tw := group.create_tween()
+	tw.tween_property(group, "modulate:a", 1.0, 0.3)
 	tw.tween_interval(time)
-	tw.tween_property(box, "modulate:a", 0.0, 0.5)
-	tw.tween_callback(box.queue_free)
+	tw.tween_property(group, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(group.queue_free)

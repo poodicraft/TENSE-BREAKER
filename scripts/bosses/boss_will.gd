@@ -9,7 +9,6 @@ func _setup() -> void:
 	sheet = "res://assets/sprites/boss_will.png"
 	frame_size = Vector2i(80, 64)
 	max_hits = 6
-	tip = "Missiles follow you, so keep running! Bombs and meteors land where the orange flashes are. You jump higher here."
 	floating = true
 	question_seconds = 25.0
 	attacks = ["missiles", "bombs", "meteors", "laser"]

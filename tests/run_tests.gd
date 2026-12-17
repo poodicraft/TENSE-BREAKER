@@ -10,7 +10,6 @@ var _backup := ""
 var _had_save := false
 var answer_mode := "correct"     # auto-answer behaviour for question panels
 var answered := 0
-var auto_close_guides := true    # press FIGHT! on boss "how to win" cards
 
 
 func check(cond: bool, what: String) -> void:
@@ -58,10 +57,6 @@ func seconds(t: float) -> void:
 
 func _process(_delta: float) -> void:
 	_auto_answer()
-	if auto_close_guides:
-		for g in _find(root, BossGuide):
-			if g.is_node_ready() and not g._btn.disabled:
-				g._btn.pressed.emit()
 
 
 func _auto_answer() -> void:
@@ -108,9 +103,12 @@ func _run() -> void:
 	if "touch" in OS.get_cmdline_user_args():
 		await _test_touch(game)
 	elif "arenas" in OS.get_cmdline_user_args():
-		await _test_boss_guide(game)
 		await _test_arena_bot(game)
 		await _test_boss_survival(game)
+	elif "jumpcheck" in OS.get_cmdline_user_args():
+		await _measure_jumps(game)
+	elif "routes" in OS.get_cmdline_user_args():
+		await _test_routes(game)
 	elif "survival" in OS.get_cmdline_user_args():
 		await _test_boss_survival(game)
 	else:
@@ -122,7 +120,7 @@ func _run() -> void:
 		await _test_levels(game)
 		await _test_touch(game)
 		await _test_challenges(game)
-		await _test_boss_guide(game)
+		await _test_routes(game)
 		await _test_arena_bot(game)
 		await _test_boss_survival(game)
 		await _test_bosses(game)
@@ -729,45 +727,6 @@ func _test_bosses(game: Node) -> void:
 	print("bosses: ok")
 
 
-# ------------------------------------------------------------------ boss rules card
-func _test_boss_guide(game: Node) -> void:
-	game.new_game()
-	game.data["worlds_seen"] = [1, 2, 3, 4]
-	auto_close_guides = false
-	var lvl := await _load_stage(game, game.stage_index("1-3"))
-	await seconds(4.0)
-	var guides := _find(root, BossGuide)
-	check(guides.size() == 1, "how-to-win card shown before the boss fight")
-	check(paused and lvl.player.controls_locked, "fight waits for the card")
-	check(lvl.boss != null and not lvl.boss._running, "boss idle while the card is open")
-	if guides.size() == 1:
-		var txt := _all_text(guides[0])
-		check("CRYSTAL" in txt and "4 times" in txt, "card explains crystal + hits")
-		check(lvl.boss.tip != "" and lvl.boss.tip in txt, "card shows the dodge tip")
-		guides[0]._btn.pressed.emit()
-	await seconds(0.5)
-	check(not paused and not lvl.player.controls_locked, "card closes and the fight starts")
-	check(lvl.boss._running, "boss running after FIGHT!")
-	await seconds(0.5)
-	var crystals := get_nodes_in_group("boss_crystal")
-	check(crystals.size() == 1, "a crystal appears right away (rest window)")
-	check(lvl.boss.resting, "boss rests while the first crystal is up")
-	var hint: Label = lvl.hud.find_child("BossHint", true, false)
-	check(hint != null and "CRYSTAL" in hint.text, "HUD tells the player to touch the crystal")
-	if crystals.size() == 1:
-		check(crystals[0].get_node_or_null("Pointer") != null, "crystal has a TOUCH! arrow")
-	# a right answer hits the boss, heals the player and clears the screen
-	lvl.player.hp = 1
-	lvl.player.hp_changed.emit(1, lvl.player.max_hp)
-	if crystals.size() == 1:
-		lvl.boss_crystal_touched(crystals[0])
-	await seconds(2.5)
-	check(lvl.boss.hits == 1, "right answer = 1 hit")
-	check(lvl.player.hp == 2, "right answer heals 1 heart")
-	auto_close_guides = true
-	print("boss guide: ok")
-
-
 func _all_text(n: Node) -> String:
 	var out := ""
 	if n is Label or n is Button:
@@ -807,8 +766,6 @@ func _test_arena_bot(game: Node) -> void:
 		var surfaces := _surfaces(lvl)
 		var reached := 0
 		for k in spots.size():
-			# the boss's next crystal appears exactly on the spot under test
-			lvl.crystal_spots = [spots[k]]
 			var c: Node = null
 			guard = 0
 			while c == null and guard < 200:
@@ -822,6 +779,9 @@ func _test_arena_bot(game: Node) -> void:
 				check(false, "crystal %d appears %s" % [k, sid])
 				break
 			check(c.position == spots[k], "crystal placed on spot %d" % k)
+			# the boss keeps attacking and spawns the next crystal right after a
+			# hit, so point it at the next spot now
+			lvl.crystal_spots = [spots[(k + 1) % spots.size()]]
 			var hits_before: int = boss.hits
 			lvl.lives = 9
 			lvl.player.hp = lvl.player.max_hp
@@ -881,6 +841,217 @@ func _test_boss_survival(game: Node) -> void:
 			await seconds(8.0)
 	paused = false
 	print("boss survival: ok")
+
+
+## Measures the real jump: max rise (px) with jump held, at normal and low
+## gravity, and the longest flat gap distance from a running start.
+func _measure_jumps(game: Node) -> void:
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	for grav in [1.0, 0.8]:
+		var lvl := await _load_stage(game, 0)
+		await seconds(1.0)
+		for e in get_nodes_in_group("enemy"):
+			e.queue_free()
+		var p: Node = lvl.player
+		p.gravity_scale = grav
+		await _settle(p)
+		var y0: float = p.global_position.y
+		var best := 0.0
+		Input.action_press("jump")
+		for f in 90:
+			await get_tree().physics_frame
+			best = maxf(best, y0 - p.global_position.y)
+		Input.action_release("jump")
+		await _settle(p)
+		# flat distance: run at full speed, jump, measure x until back at y0
+		Input.action_press("move_right")
+		await seconds(0.6)
+		var x0: float = p.global_position.x
+		y0 = p.global_position.y
+		Input.action_press("jump")
+		var air := 0.0
+		for f in 120:
+			await get_tree().physics_frame
+			air = p.global_position.x - x0
+			if f > 5 and p.global_position.y >= y0:
+				break
+		_release_all()
+		print("JUMP gravity=%.1f max_rise=%.2f flat_distance=%.1f" % [grav, best, air])
+	print("jumpcheck: ok")
+
+
+# ------------------------------------------------------------------ level routes
+## Performs, with the real player and real physics, every jump on the route
+## to each level's exit, Time Shards and Golden Scroll (the list comes from
+## tools/gen_levels.py). Enemies, gates and pick-ups are removed first so
+## only the level's shape is tested.
+func _test_routes(game: Node) -> void:
+	var routes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/level_routes.json"))
+	check(routes.size() == 8, "routes for all normal levels")
+	game.new_game()
+	game.data["worlds_seen"] = [1, 2, 3, 4]
+	for i in game.STAGES.size():
+		var st: Dictionary = game.STAGES[i]
+		if st["boss"] or not routes.has(st["file"]):
+			continue
+		var lvl := await _load_stage(game, i)
+		await seconds(0.8)
+		for sw in _find(lvl, BridgeSwitch):
+			lvl.raise_bridge(sw)
+		for c in lvl.entities.get_children():
+			if c != lvl.player and not (c is Spring) and not (c is MovingPlatform) and not (c is CrumbleBlock):
+				c.queue_free()
+		await frames(3)
+		var failed := []
+		for e in routes[st["file"]]:
+			var ok := await _route_jump(lvl, int(e[0]), int(e[1]), int(e[2]), int(e[3]), bool(e[4]))
+			if not ok:
+				failed.append("(%d,%d)->(%d,%d)" % [e[0], e[1], e[2], e[3]])
+		print("route %s: %d jumps, failed %s" % [st["file"], routes[st["file"]].size(), str(failed)])
+		check(failed.is_empty(), "every route jump works in " + st["file"])
+	_release_all()
+	print("routes: ok")
+
+
+func _standable(lvl: Node, x: int, y: int) -> bool:
+	if y + 1 >= lvl.h:
+		return false
+	var c: String = lvl.cell(x, y)
+	return not (c in ["#", "x", "b", "^"]) and lvl.cell(x, y + 1) in ["#", "=", "x", "b", "J"]
+
+
+## The run of standable cells on row y around x: [first, last].
+func _run_at(lvl: Node, x: int, y: int) -> Vector2i:
+	var a := x
+	var b := x
+	while _standable(lvl, a - 1, y):
+		a -= 1
+	while _standable(lvl, b + 1, y):
+		b += 1
+	return Vector2i(a, b)
+
+
+## A jump may land somewhere safe on the way (on top of a block, or on a
+## platform over spikes); the bot then carries on from there, as a player
+## would, for up to three hops.
+func _route_jump(lvl: Node, sx: int, sy: int, tx: int, ty: int, spring: bool) -> bool:
+	var seen := {}
+	for hop in 3:
+		seen[Vector2i(sx, sy)] = true
+		_route_best = Vector2i(-1, -1)
+		if await _route_hop(lvl, sx, sy, tx, ty, spring and hop == 0, seen):
+			return true
+		if _route_best.x < 0:
+			return false
+		sx = _route_best.x
+		sy = _route_best.y
+	return false
+
+
+var _route_best := Vector2i(-1, -1)
+
+
+## Tries several ways to get from one ledge to another. Also remembers the
+## safe spot closest to the target that a failed try landed on.
+func _route_hop(lvl: Node, sx: int, sy: int, tx: int, ty: int, spring: bool, seen: Dictionary) -> bool:
+	var src := _run_at(lvl, sx, sy)
+	var dst := _run_at(lvl, tx, ty)
+	var land := clampf(tx * 16 + 8.0, dst.x * 16 + 8.0, dst.y * 16 + 8.0)
+	var tries := []  # [start_x, jump_at_x (or NAN = at once), steer_always, jump]
+	if spring:
+		for steer in [false, true]:
+			for hold in [true, false]:
+				tries.append([sx * 16 + 8.0, NAN, steer, hold, true])
+	else:
+		if dst.x > src.y:
+			for run in [4, 1, 7]:
+				tries.append([maxf(src.x * 16 + 8.0, (src.y + 1 - run) * 16 + 8.0), (src.y + 1) * 16 - 3.0, true, true, false])
+			tries.append([src.y * 16 + 8.0, NAN, true, ty >= sy, false])
+		elif dst.y < src.x:
+			for run in [4, 1, 7]:
+				tries.append([minf(src.y * 16 + 8.0, (src.x + run) * 16 - 8.0), src.x * 16 + 3.0, true, true, false])
+			tries.append([src.x * 16 + 8.0, NAN, true, ty >= sy, false])
+		tries.append([clampf(land, src.x * 16 + 8.0, src.y * 16 + 8.0), NAN, false, true, false])
+		for side in [dst.x - 1, dst.y + 1, dst.x - 2, dst.y + 2]:
+			if side >= src.x and side <= src.y:
+				tries.append([side * 16 + 8.0, NAN, true, true, false])
+		tries.append([sx * 16 + 8.0, NAN, true, true, false])
+		# walk off either end of the ledge and steer down
+		tries.append([src.y * 16 - 8.0, (src.y + 1) * 16 + 6.0, true, false, false])
+		tries.append([src.x * 16 + 24.0, src.x * 16 - 6.0, true, false, false])
+	var p: Node = lvl.player
+	var best_d := 1e9
+	for t in tries:
+		if await _route_try(lvl, sy, ty, dst, land, t):
+			return true
+		var c := Vector2i(int(floor(p.global_position.x / 16.0)), int(round(p.global_position.y / 16.0)) - 1)
+		var d := absf(c.x - tx) + absf(c.y - ty) * 2.0
+		if p.is_on_floor() and _standable(lvl, c.x, c.y) and not seen.has(c) and d < best_d and abs(c.y - ty) <= 6:
+			best_d = d
+			_route_best = c
+	return false
+
+
+func _route_try(lvl: Node, sy: int, ty: int, dst: Vector2i, land: float, t: Array) -> bool:
+	var p: Node = lvl.player
+	_release_all()
+	for cb in _find(lvl, CrumbleBlock):
+		cb._state = 0
+		cb._shape.disabled = false
+		cb._sprite.position = Vector2.ZERO
+		cb._sprite.modulate.a = 1.0
+	p.hp = 99
+	p.invuln = 99.0
+	p.velocity = Vector2.ZERO
+	p.global_position = Vector2(t[0], (sy + 1) * 16 - (8.0 if t[4] else 1.0))
+	if not t[4]:
+		await _settle(p)
+		p.global_position.x = t[0]
+	var jump_at: float = t[1]
+	var dir := 0.0
+	if not is_nan(jump_at):
+		dir = signf(jump_at - t[0])
+	var jumped := is_nan(jump_at)
+	var top := (ty + 1) * 16.0
+	var air := 0
+	for f in 3:
+		await get_tree().physics_frame
+	if jumped and t[3] and not t[4]:
+		Input.action_press("jump")
+	if t[4] and t[3]:
+		Input.action_press("jump")
+	var held := 0
+	for f in 240:
+		var x: float = p.global_position.x
+		if not jumped:
+			Input.action_press("move_right" if dir > 0 else "move_left")
+			if (dir > 0 and x >= jump_at) or (dir < 0 and x <= jump_at):
+				jumped = true
+				if t[3]:
+					Input.action_press("jump")
+		else:
+			held += 1
+			if held > 30 and not t[4]:
+				Input.action_release("jump")
+			var above: bool = p.global_position.y < top - 1.0
+			var dx := land - x
+			if (t[2] or above) and absf(dx) > 3.0:
+				Input.action_press("move_right" if dx > 0 else "move_left")
+				Input.action_release("move_left" if dx > 0 else "move_right")
+			else:
+				Input.action_release("move_left")
+				Input.action_release("move_right")
+		await get_tree().physics_frame
+		if not p.is_on_floor():
+			air += 1
+		elif air > 4:
+			break
+	_release_all()
+	await _settle(p)
+	var cx := int(floor(p.global_position.x / 16.0))
+	var row := int(round(p.global_position.y / 16.0)) - 1
+	return row == ty and cx >= dst.x - 1 and cx <= dst.y + 1
 
 
 func _release_all() -> void:

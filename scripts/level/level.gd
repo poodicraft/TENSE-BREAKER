@@ -896,6 +896,11 @@ func bridge_challenge(sw: BridgeSwitch) -> void:
 	if not ok:
 		FX.float_text(entities, sw.global_position + Vector2(0, -40), "Try again!", Color("ff5d73"))
 		return
+	raise_bridge(sw)
+
+
+## Makes the bridge linked to a switch solid and draws it, piece by piece.
+func raise_bridge(sw: BridgeSwitch) -> void:
 	sw.activate()
 	Audio.sfx("bridge")
 	var body := StaticBody2D.new()
@@ -1097,29 +1102,9 @@ func _start_boss() -> void:
 	await get_tree().create_timer(2.6).timeout
 	if not is_inside_tree():
 		return
-	await show_boss_guide()
-	if not is_inside_tree():
-		return
 	player.controls_locked = false
 	hud.show_boss(boss.display_name, boss.max_hits)
 	boss.start()
-
-
-## The "How to win" card: explains the crystal loop before every boss fight.
-func show_boss_guide() -> void:
-	busy = true
-	get_tree().paused = true
-	var g := BossGuide.new()
-	g.boss_name = boss.display_name
-	g.hits = boss.max_hits
-	g.tip = boss.tip
-	overlay_layer.add_child(g)
-	await g.closed
-	if not is_inside_tree():
-		return
-	get_tree().paused = false
-	player.lock_jump_briefly()
-	busy = false
 
 
 func spawn_crystal() -> void:
@@ -1148,24 +1133,15 @@ func boss_crystal_touched(c: BossCrystal) -> void:
 	var ok := await ask("BOSS CHALLENGE", boss.question_tense(), lo, hi, boss.question_time(), 20 + 5 * hi)
 	if not is_instance_valid(boss):
 		return
-	# after every answer: clear the screen and give a short safe moment
-	boss.on_player_respawn()
-	if not player.dead:
-		player.invuln = maxf(player.invuln, 1.2)
 	if ok:
 		boss.take_hit()
 		hud.set_boss(boss.max_hits - boss.hits)
-		if not player.dead and player.hp < player.max_hp and not boss.defeated:
-			player.heal(1)
-			FX.float_text(entities, player.global_position + Vector2(0, -28), "+1 HEART", Color("ff5d73"), 11)
 	else:
 		boss.enrage()
-		hud.boss_hint("Wrong answer! The boss got a bit faster.", Color("ff8a9a"))
 
 
 func on_boss_defeated() -> void:
 	hud.hide_boss()
-	hud.boss_hint("")
 	if not player.hurt_this_stage:
 		Game.unlock("flawless")
 	var ach := {"routine": "boss1", "glitch": "boss2", "king": "boss3", "will": "boss4", "paradox": "final"}

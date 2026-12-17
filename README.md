@@ -76,10 +76,10 @@ headers (set in `website/vercel.json`).
   build platforms, bonus chests, Golden Scroll speed challenges and Grammar Guardians
   that can only be beaten with a correct answer.
 - **Five bosses** (Mr. Routine, Glitch the Livestreamer, King Yesterday, Commander Will
-  and PARADOX) with health bars and attack patterns. A "How to win" card explains the
-  rules first. After every attack the boss rests and a Grammar Crystal appears (with a
-  TOUCH! arrow); answer correctly to land a hit and win back a heart, while wrong
-  answers make the boss a little faster. Every attack is announced by a warning flash.
+  and PARADOX) with health bars and real attack patterns: lasers, shockwaves, homing
+  missiles, meteors and more. After every attack a Grammar Crystal appears somewhere in
+  the arena; reach it while dodging, answer correctly to land a hit, and a wrong answer
+  makes the boss faster. Most attacks are announced by a short warning flash.
 - **Progression**: XP and player levels, coins, an upgrade shop (extra hearts, double
   jump, coin magnet, more time, extra lives, hint tokens), seven skins, 3 Time Shards
   hidden in every stage, 25 achievements and autosave.
@@ -137,5 +137,5 @@ release/       ready-to-share setup file and zip
 
 ## Credits
 
-Fonts: Lexend (The Lexend Project Authors) and Press Start 2P (CodeMan38), both under the
-SIL Open Font License 1.1 (see `assets/fonts/`). Made with the Godot Engine (MIT).
+Fonts: Pixel Operator (Jayvee Enaguas, CC0 1.0) and Press Start 2P (CodeMan38, SIL Open
+Font License 1.1), see `assets/fonts/`. Made with the Godot Engine (MIT).

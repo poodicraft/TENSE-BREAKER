@@ -140,15 +140,10 @@ func _run(what: String) -> void:
 			game.current_stage_index = i
 			await scene("res://scenes/level.tscn")
 			var lvl: Node = get_tree().current_scene
-			await wait(4.2)
-			await shot("boss_%s_guide" % sid)
-			for g in lvl.overlay_layer.get_children():
-				if g is BossGuide:
-					g._close()
-			await wait(1.5)
-			await shot("boss_%s_rest" % sid)
+			await wait(4.5)
+			await shot("boss_%s_start" % sid)
 			lvl.player.invuln = 99.0
-			await wait(lvl.boss.rest_time() + 1.2)
+			await wait(3.0)
 			await shot("boss_%s_attack" % sid)
 			await wait(1.0)
 			await shot("boss_%s_attack2" % sid)

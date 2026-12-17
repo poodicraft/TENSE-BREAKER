@@ -177,9 +177,9 @@ func _build_channels() -> void:
 	add_child(lounge)
 	# friends online
 	var oc := UITheme.label("ONLINE - 5", 9, UITheme.COL_MUTED)
-	oc.position = Vector2(42, 218)
+	oc.position = Vector2(42, 214)
 	add_child(oc)
-	var yy := 232
+	var yy := 228
 	for id in ["mia", "leo", "zoe", "max"]:
 		var av := TextureRect.new()
 		av.texture = load("res://assets/home/avatar_%s.png" % id)
@@ -187,15 +187,15 @@ func _build_channels() -> void:
 		add_child(av)
 		_rect(self, UITheme.COL_GOOD, Vector2(54, yy + 12), Vector2(4, 4))
 		var nm := UITheme.label(String(friends.get(id, {}).get("name", id)), 12, Color(String(friends.get(id, {}).get("color", "#ffffff"))))
-		nm.position = Vector2(62, yy - 2)
+		nm.position = Vector2(62, yy - 4)
 		add_child(nm)
 		var st := UITheme.label(String(friends.get(id, {}).get("status", "")), 8, UITheme.COL_MUTED)
 		st.clip_text = true
 		st.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		add_child(st)
-		st.position = Vector2(62, yy + 9)
+		st.position = Vector2(62, yy + 11)
 		st.size = Vector2(86, 10)
-		yy += 22
+		yy += 25
 	# own user panel
 	_rect(self, Color("1a1734"), Vector2(36, 334), Vector2(116, 26))
 	var me := TextureRect.new()
@@ -204,10 +204,10 @@ func _build_channels() -> void:
 	add_child(me)
 	_rect(self, UITheme.COL_GOOD, Vector2(54, 351), Vector2(4, 4))
 	var mn := UITheme.label("Tempo", 12, UITheme.COL_GOLD)
-	mn.position = Vector2(62, 335)
+	mn.position = Vector2(62, 332)
 	add_child(mn)
 	var ms := UITheme.label("Online", 8, UITheme.COL_MUTED)
-	ms.position = Vector2(62, 346)
+	ms.position = Vector2(62, 348)
 	add_child(ms)
 
 

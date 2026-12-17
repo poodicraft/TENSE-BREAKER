@@ -17,6 +17,41 @@ SOLID = set('#xb')
 STAND_ON = set('#=xbJ')
 
 
+def jump_table(gravity_scale):
+    """How far (px) a full running jump travels sideways before the feet drop
+    below a ledge dy tiles above the take-off floor (dy < 0: below).
+    Mirrors scripts/entities/player.gd at 60 physics frames per second:
+    gravity 950 (x1.15 while falling), jump -350 (x0.92 in low gravity),
+    run speed 138. A ledge also needs 4 px of spare height to land on."""
+    dt = 1.0 / 60.0
+    g = 950.0 * gravity_scale
+    vy = -350.0 * (1.0 if gravity_scale >= 1.0 else 0.92)
+    y = x = 0.0
+    path = []
+    for _ in range(400):
+        vy += (g * 1.15 if vy > 0 else g) * dt
+        if not path:
+            vy = -350.0 * (1.0 if gravity_scale >= 1.0 else 0.92)
+        y += vy * dt
+        x += 138.0 * dt
+        path.append((x, -y))
+        if -y < -16 * 13:
+            break
+    apex = max(h for _, h in path)
+    out = {}
+    for dy in range(-12, 8):
+        need = dy * 16
+        if dy > 0 and apex < need + 4:
+            out[dy] = 0
+            continue
+        last = 0.0
+        for px, h in path:
+            if h >= need:
+                last = px
+        out[dy] = last
+    return out
+
+
 class Level:
     def __init__(self, name, w, h=23, **meta):
         self.name = name
@@ -100,6 +135,8 @@ class Level:
                 c = self.g[y][x]
                 if c in SOLID or c == '^':
                     continue
+                if y + 1 >= self.h:
+                    continue  # the bottom of a pit: falling there costs a heart
                 below = self.get(x, y + 1)
                 if below in STAND_ON:
                     cells.add((x, y))
@@ -125,49 +162,112 @@ class Level:
                             break
         return cells
 
-    def reach(self, jump_up=3, run=5):
-        stand = self.standable()
-        start = None
+    def _start(self):
         for y in range(self.h):
             for x in range(self.w):
                 if self.g[y][x] == 'P':
-                    start = (x, y)
-        assert start, 'no P'
-        seen = {start}
-        todo = [start]
-        while todo:
-            x, y = todo.pop()
-            spring = self.get(x, y + 1) == 'J' or self.get(x, y) == 'J'
-            up_max = 9 if spring else jump_up
-            for (tx, ty) in stand:
-                if (tx, ty) in seen:
+                    return (x, y)
+        raise AssertionError('no P')
+
+    def _moves(self, x, y, stand, jump_up, run, spring_up, reach_x):
+        """Every standable cell one jump (or step) away from (x, y)."""
+        spring = self.get(x, y + 1) == 'J' or self.get(x, y) == 'J'
+        up_max = spring_up if spring else jump_up
+        for (tx, ty) in stand:
+            dy = y - ty  # positive = target higher
+            dx = abs(tx - x)
+            if dy > up_max:
+                continue
+            if reach_x is not None and not spring:
+                # the gap between the two ledges must fit inside the arc
+                if dx > 1 and (dx - 1) * 16 + 2 > reach_x.get(max(dy, -12), 0):
                     continue
-                dy = y - ty  # positive = target higher
-                dx = abs(tx - x)
-                if dy > up_max:
-                    continue
+            else:
                 if dy >= 0:
                     lim = run - max(0, dy - 1) if not spring else run + 1
                 else:
                     lim = run + min(4, -dy)
                 if dx > lim:
                     continue
-                # crude path check: no solid wall at mid-height between
-                blocked = False
-                step = 1 if tx > x else -1
-                top = min(y, ty) - (1 if dy >= 0 else 0)
-                for xx in range(x + step, tx, step):
-                    if self.get(xx, top) in SOLID and self.get(xx, top - 1) in SOLID and dy <= 0:
-                        blocked = True
-                        break
-                if blocked:
-                    continue
-                seen.add((tx, ty))
-                todo.append((tx, ty))
+            # crude path check: no solid wall at mid-height between
+            blocked = False
+            step = 1 if tx > x else -1
+            top = min(y, ty) - (1 if dy >= 0 else 0)
+            for xx in range(x + step, tx, step):
+                if self.get(xx, top) in SOLID and self.get(xx, top - 1) in SOLID and dy <= 0:
+                    blocked = True
+                    break
+            if not blocked:
+                yield (tx, ty), spring
+
+    def reach(self, jump_up=3, run=5, spring_up=9, gravity=None):
+        """Cells the player can stand on. With `gravity` set, horizontal jump
+        limits come from a frame-by-frame copy of the real player physics
+        (jump_up still caps how many tiles a plain jump may climb)."""
+        reach_x = jump_table(gravity) if gravity else None
+        stand = self.standable()
+        start = self._start()
+        seen = {start}
+        todo = [start]
+        while todo:
+            x, y = todo.pop()
+            for t, _ in self._moves(x, y, stand, jump_up, run, spring_up, reach_x):
+                if t not in seen:
+                    seen.add(t)
+                    todo.append(t)
         return seen
 
-    def check(self, jump_up=3, run=5):
-        seen = self.reach(jump_up, run)
+    def route_jumps(self, jump_up=3, run=5, spring_up=9, gravity=None, goals='E*S'):
+        """The jumps on the easiest route from the start to every goal (fewest
+        jumps; walking along a floor is free). Returns [sx, sy, tx, ty, spring]
+        lists; jumps that start or end on a moving platform are left out."""
+        from collections import deque
+        reach_x = jump_table(gravity) if gravity else None
+        stand = self.standable()
+        start = self._start()
+        mover = set()
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.g[y][x] in 'M-V|':
+                    for k in range(-1, 4):
+                        for j in range(-3, 2):
+                            mover.add((x + k, y + j))
+        dist = {start: 0}
+        parent = {start: None}
+        dq = deque([start])
+        while dq:
+            c = dq.popleft()
+            x, y = c
+            for t, spring in self._moves(x, y, stand, jump_up, run, spring_up, reach_x):
+                walk = t[1] == y and abs(t[0] - x) == 1
+                nd = dist[c] + (0 if walk else 1)
+                if t not in dist or nd < dist[t]:
+                    dist[t] = nd
+                    parent[t] = (c, spring, walk)
+                    if walk:
+                        dq.appendleft(t)
+                    else:
+                        dq.append(t)
+        edges = []
+        for y in range(self.h):
+            for x in range(self.w):
+                if self.g[y][x] not in goals:
+                    continue
+                cands = [(x + dx, y + dy) for dy in (0, 1, -1, 2, 3) for dx in (0, -1, 1) if (x + dx, y + dy) in dist]
+                if not cands:
+                    continue
+                c = min(cands, key=lambda q: dist[q])
+                while parent[c] is not None:
+                    p, spring, walk = parent[c]
+                    if not walk and p not in mover and c not in mover:
+                        e = [p[0], p[1], c[0], c[1], spring]
+                        if e not in edges:
+                            edges.append(e)
+                    c = p
+        return edges
+
+    def check(self, jump_up=3, run=5, spring_up=9, gravity=None):
+        seen = self.reach(jump_up, run, spring_up, gravity)
         problems = []
         for y in range(self.h):
             for x in range(self.w):

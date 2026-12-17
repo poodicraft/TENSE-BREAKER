@@ -8,7 +8,6 @@ func _setup() -> void:
 	subtitle = "The Alarm Clock of Endless Habits"
 	sheet = "res://assets/sprites/boss_routine.png"
 	max_hits = 4
-	tip = "He jumps at you and sends shockwaves along the floor. Jump over them, or stand on a platform!"
 	question_seconds = 30.0
 	attacks = ["slam", "rings", "gears"]
 
